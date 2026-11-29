@@ -31,7 +31,7 @@ object GameState {
     private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
 
     /** System setting holding the user-added GameSpace game list. */
-    private const val GAMESPACE_LIST_KEY = "gamespace_game_list"
+    const val GAMESPACE_LIST_KEY = "gamespace_game_list"
 
     fun focusedPackage(context: Context): String? =
         runCatching {
