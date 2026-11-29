@@ -43,6 +43,7 @@ class LightService : Service() {
 
     companion object {
         private const val TAG = "LightService"
+        private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
 
         // Beat detector tuning. FFT magnitudes are signed 8-bit (AOSP
         // Visualizer.cpp clamps each sample into [-128,127] with 0 at rest),
@@ -59,8 +60,14 @@ class LightService : Service() {
         // locks onto discrete kicks, and the refractory window stops one
         // kick being counted as several.
         private const val ONSET_FLOOR = 6f
-        private const val ONSET_RATIO = 1.35f
-        private const val PEAK_DECAY = 0.12f
+        private const val ONSET_RATIO = 1.15f
+        // A kick's attack spans several FFT frames, so an instant-attack
+        // envelope only sees a small frame-to-frame rise and misses it.
+        // Use a slow-moving average instead: the bar cannot chase the
+        // signal, but it also does not jump to the peak of a single frame.
+        private const val PEAK_DECAY = 0.08f
+        // Guard the lower ratio against tiny jitters in quiet passages.
+        private const val ONSET_DELTA = 6f
         private const val ONSET_REFRACTORY_MS = 130L
         // Bass energy -> brightness. This is the primary feel knob: the
         // visualizer now spans the driver's full 0..255 instead of 0..80, so
@@ -712,6 +719,7 @@ class LightService : Service() {
         vizPending = false
         if (pendingVizGeneration != vizGeneration || !isVisualizerActive) return@Runnable
         val onset = pendingOnset
+        pendingOnset = false
         val brightness = pendingBrightness
         LedManager.setVisualizerActive()
         // Hue follows beats, not a timer: color steps only on onsets
@@ -745,6 +753,7 @@ class LightService : Service() {
         smoothLevel = 0f
         beatFlash = 0f
         lastOnsetMs = 0L
+        pendingOnset = false
         try {
             visualizer = Visualizer(0)
             visualizer?.captureSize = Visualizer.getCaptureSizeRange()[1]
@@ -771,19 +780,22 @@ class LightService : Service() {
                     }
                     val bass = if (wSum > 0f) bassSum / wSum else 0f
 
-                    // Onset: current energy clearly above the recent peak.
-                    // Compared against the envelope value from *before* this
-                    // frame is absorbed - otherwise the instant attack would
-                    // raise the bar past the very sample that crossed it.
+                    // Onset: current energy clearly above the recent level.
+                    // The reference moves slowly toward the signal so a kick
+                    // that rises over several frames still clears the bar;
+                    // the absolute delta keeps noise from counting as beats.
                     val prevPeak = bassPeak
-                    if (bass > prevPeak) bassPeak = bass
-                    else bassPeak += (bass - prevPeak) * PEAK_DECAY
+                    bassPeak += (bass - bassPeak) * PEAK_DECAY
 
                     val nowMs = android.os.SystemClock.uptimeMillis()
                     val onset = bass > ONSET_FLOOR &&
                             bass > prevPeak * ONSET_RATIO &&
+                            bass - prevPeak > ONSET_DELTA &&
                             nowMs - lastOnsetMs > ONSET_REFRACTORY_MS
-                    if (onset) lastOnsetMs = nowMs
+                    if (onset) {
+                        lastOnsetMs = nowMs
+                        if (DEBUG) Log.d(TAG, "onset bass=${bass.toInt()} ref=${prevPeak.toInt()}")
+                    }
 
                     // Level: fast attack so kicks pop, slow release so it
                     // breathes instead of flickering.
@@ -794,7 +806,9 @@ class LightService : Service() {
                         (smoothLevel + beatFlash * VISUALIZER_MAX * BEAT_FLASH)
                             .toInt().coerceIn(0, VISUALIZER_MAX.toInt())
 
-                    pendingOnset = onset
+                    // Latch: the handler may not have run yet, and a later
+                    // non-onset frame must not erase an onset still pending.
+                    if (onset) pendingOnset = true
                     pendingBrightness = brightness
                     val vh = visualizerHandler
                     val gen = vizGeneration
