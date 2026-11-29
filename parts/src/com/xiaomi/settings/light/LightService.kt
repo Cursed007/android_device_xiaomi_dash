@@ -29,7 +29,10 @@ import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.touch.GameState
+import java.util.Arrays
 import java.util.concurrent.Executor
+import kotlin.math.exp
+import kotlin.math.max
 import kotlin.math.sqrt
 
 /**
@@ -45,39 +48,35 @@ class LightService : Service() {
         private const val TAG = "LightService"
         private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
 
-        // Beat detector tuning. FFT magnitudes are signed 8-bit (AOSP
-        // Visualizer.cpp clamps each sample into [-128,127] with 0 at rest),
-        // so they run ~0..181 and no 128 offset is needed.
+        // Beat detector, adapted from DashDazz's BandSignal. FFT magnitudes
+        // are signed 8-bit (AOSP Visualizer.cpp clamps to [-128,127] with 0
+        // at rest), so they run ~0..181 and no 128 offset is needed.
         //
-        // Onset is peak-relative rather than floor-relative. The old build
-        // compared against an adaptive floor that moved up at 0.25/frame,
-        // so the bar tracked the music and only a 1.15x overshoot was needed -
-        // compressed pop (low crest factor, which is what YouTube Music and
-        // friends stream) crossed it almost continuously. That pinned the
-        // strip at max and flickered instead of tracking beats.
-        //
-        // A fast-attack/slow-decay peak envelope against a fixed ratio
-        // locks onto discrete kicks, and the refractory window stops one
-        // kick being counted as several.
-        private const val ONSET_FLOOR = 6f
-        private const val ONSET_RATIO = 1.15f
-        // A kick's attack spans several FFT frames, so an instant-attack
-        // envelope only sees a small frame-to-frame rise and misses it.
-        // Use a slow-moving average instead: the bar cannot chase the
-        // signal, but it also does not jump to the peak of a single frame.
-        private const val PEAK_DECAY = 0.08f
-        // Guard the lower ratio against tiny jitters in quiet passages.
-        private const val ONSET_DELTA = 6f
-        private const val ONSET_REFRACTORY_MS = 130L
-        // Bass energy -> brightness. This is the primary feel knob: the
-        // visualizer now spans the driver's full 0..255 instead of 0..80, so
-        // gain has to make up the ~3x or quiet passages sit almost black.
-        // Raise it to punch harder, lower it if loud tracks clip at the top.
-        private const val BRIGHT_GAIN = 2.0f
+        // The onset gate is a rolling 1s average of the (peak-normalised)
+        // bass level, not a single decaying frame value. A kick that rises
+        // over several frames still clears it, and a quiet passage lowers it
+        // so the next kick registers. Auto-sensitivity nudges the threshold
+        // toward ~2 beats/second, and the refractory follows the detected
+        // tempo instead of being a fixed number.
+        private const val FFT_MAG_MAX = 181f
+        private const val BEAT_WINDOW_MS = 1000L
+        private const val BEAT_GATE_FLOOR = 0.12f
+        private const val PEAK_FLOOR = 0.04f
+        private const val PEAK_TAU_MS = 9000f
+        private const val MIN_REFRACTORY_MS = 150L
+        private const val MAX_REFRACTORY_MS = 430L
+        private const val AUTO_CONTROL_MS = 2000L
+        private const val AUTO_WINDOW_MS = 4000L
+        private const val AUTO_TARGET_BPS_MIN = 1.2f
+        private const val AUTO_TARGET_BPS_MAX = 3.5f
+        private const val AUTO_STEP = 0.08f
+        private const val THRESHOLD_MIN = 1.05f
+        private const val THRESHOLD_MAX = 1.6f
+        // Bass energy -> brightness. Leave headroom for the beat spike:
+        // a smooth level at the ceiling makes onsets invisible.
+        private const val BRIGHT_GAIN = 0.55f
         private const val ATTACK = 0.55f
         private const val RELEASE = 0.06f
-        // Beat contribution: a decaying spike layered over the smoothed
-        // level, so a hit reads as a punch rather than a jump to the ceiling.
         private const val BEAT_FLASH = 0.45f
         private const val BEAT_FLASH_DECAY = 0.86f
         private const val VISUALIZER_MAX = 255f
@@ -671,14 +670,98 @@ class LightService : Service() {
     private var lastColorChangeTime = 0L
     @Volatile private var lastBeatColorHex = ""
 
-    // Beat detector state: peak-hold envelope (instant attack, slow decay)
-    // plus a smoothed level (fast attack, slow release). Reset per session.
-    @Volatile private var bassPeak = 0f
+    /** Rolling window used as the beat baseline (DashDazz BeatDetector). */
+    private class BeatHistory(private val capacity: Int = 48) {
+        private val values = FloatArray(capacity)
+        private val times = LongArray(capacity)
+        private var index = 0
+        private var filled = false
+
+        @Synchronized
+        fun push(value: Float, nowMs: Long) {
+            values[index] = value
+            times[index] = nowMs
+            index = (index + 1) % capacity
+            if (index == 0) filled = true
+        }
+
+        @Synchronized
+        fun averageWithin(windowMs: Long, nowMs: Long): Float {
+            val total = if (filled) capacity else index
+            var sum = 0f
+            var count = 0
+            for (i in 0 until total) {
+                if (nowMs - times[i] <= windowMs) {
+                    sum += values[i]
+                    count++
+                }
+            }
+            return if (count == 0) 0f else sum / count
+        }
+
+        @Synchronized
+        fun reset() {
+            index = 0
+            filled = false
+            Arrays.fill(values, 0f)
+        }
+    }
+
+    private val beatHistory = BeatHistory()
+    private val beatTimes = LongArray(8)
+    private var beatTimeIndex = 0
+    private var beatTimesSeen = 0
+    @Volatile private var beatThreshold = 1.18f
+    private var lastControlMs = 0L
+    private var peakNorm = PEAK_FLOOR
+    private var lastFrameMs = 0L
+
     @Volatile private var smoothLevel = 0f
     // Decaying spike on top of smoothLevel so a beat punches without
     // slamming brightness to maximum.
     @Volatile private var beatFlash = 0f
     @Volatile private var lastOnsetMs = 0L
+
+    @Synchronized
+    private fun recordBeat(nowMs: Long) {
+        beatTimes[beatTimeIndex] = nowMs
+        beatTimeIndex = (beatTimeIndex + 1) % beatTimes.size
+        beatTimesSeen++
+    }
+
+    /** Median interval between recent beats, for tempo-based refractory. */
+    @Synchronized
+    private fun medianBeatGap(): Float {
+        val count = minOf(beatTimesSeen, beatTimes.size)
+        if (count < 2) return 0f
+        val gaps = FloatArray(count - 1)
+        for (i in 1 until count) {
+            val cur = beatTimes[(beatTimeIndex - count + i + beatTimes.size * 2) % beatTimes.size]
+            val prev = beatTimes[(beatTimeIndex - count + i - 1 + beatTimes.size * 2) % beatTimes.size]
+            gaps[i - 1] = (cur - prev).toFloat()
+        }
+        Arrays.sort(gaps)
+        return gaps[gaps.size / 2]
+    }
+
+    @Synchronized
+    private fun maybeAdjustSensitivity(nowMs: Long) {
+        if (nowMs - lastControlMs < AUTO_CONTROL_MS) return
+        lastControlMs = nowMs
+        val count = minOf(beatTimesSeen, beatTimes.size)
+        var hits = 0
+        for (i in 0 until count) {
+            if (nowMs - beatTimes[i] <= AUTO_WINDOW_MS) hits++
+        }
+        val bps = hits / (AUTO_WINDOW_MS / 1000f)
+        beatThreshold = when {
+            bps < AUTO_TARGET_BPS_MIN ->
+                (beatThreshold * (1f - AUTO_STEP)).coerceAtLeast(THRESHOLD_MIN)
+            bps > AUTO_TARGET_BPS_MAX ->
+                (beatThreshold * (1f + AUTO_STEP)).coerceAtMost(THRESHOLD_MAX)
+            else -> beatThreshold
+        }
+    }
 
     // Visualizer color source: music pref by default, game pref while a
     // game is focused and audio is playing (game branch sets these).
@@ -749,7 +832,13 @@ class LightService : Service() {
         Log.i(TAG, "startVisualizer")
         vizGeneration++
         lastBeatColorHex = ""
-        bassPeak = 0f
+        beatHistory.reset()
+        peakNorm = PEAK_FLOOR
+        beatThreshold = 1.18f
+        beatTimesSeen = 0
+        beatTimeIndex = 0
+        lastControlMs = 0L
+        lastFrameMs = 0L
         smoothLevel = 0f
         beatFlash = 0f
         lastOnsetMs = 0L
@@ -780,29 +869,38 @@ class LightService : Service() {
                     }
                     val bass = if (wSum > 0f) bassSum / wSum else 0f
 
-                    // Onset: current energy clearly above the recent level.
-                    // The reference moves slowly toward the signal so a kick
-                    // that rises over several frames still clears the bar;
-                    // the absolute delta keeps noise from counting as beats.
-                    val prevPeak = bassPeak
-                    bassPeak += (bass - bassPeak) * PEAK_DECAY
-
                     val nowMs = android.os.SystemClock.uptimeMillis()
-                    val onset = bass > ONSET_FLOOR &&
-                            bass > prevPeak * ONSET_RATIO &&
-                            bass - prevPeak > ONSET_DELTA &&
-                            nowMs - lastOnsetMs > ONSET_REFRACTORY_MS
+                    val dtMs = if (lastFrameMs == 0L) 40f
+                               else (nowMs - lastFrameMs).coerceIn(1L, 200L).toFloat()
+                    lastFrameMs = nowMs
+
+                    // Peak-normalise so quiet tracks still register.
+                    peakNorm =
+                        max(peakNorm * exp(-dtMs / PEAK_TAU_MS), max(bass / FFT_MAG_MAX, PEAK_FLOOR))
+                    val norm = (bass / FFT_MAG_MAX / peakNorm).coerceIn(0f, 1f)
+
+                    // Rolling 1s baseline with auto-sensitivity, like DashDazz.
+                    val baseline = beatHistory.averageWithin(BEAT_WINDOW_MS, nowMs)
+                    beatHistory.push(norm, nowMs)
+                    maybeAdjustSensitivity(nowMs)
+                    val gate = max(baseline * beatThreshold, BEAT_GATE_FLOOR)
+
+                    val median = medianBeatGap()
+                    val refractory =
+                        if (median > 0f) (median * 0.42f).toLong()
+                            .coerceIn(MIN_REFRACTORY_MS, MAX_REFRACTORY_MS)
+                        else MIN_REFRACTORY_MS
+                    val onset = norm > gate && nowMs - lastOnsetMs >= refractory
                     if (onset) {
                         lastOnsetMs = nowMs
-                        if (DEBUG) Log.d(TAG, "onset bass=${bass.toInt()} ref=${prevPeak.toInt()}")
+                        recordBeat(nowMs)
+                        if (DEBUG) Log.d(TAG, "onset norm=$norm gate=$gate ref=$refractory")
                     }
 
                     // Level: fast attack so kicks pop, slow release so it
-                    // breathes instead of flickering.
-                    // Leave headroom for the beat spike: if the smooth level
-                    // already sits at the ceiling, onsets add nothing and the
-                    // strip looks pinned/stuttery instead of pulsing.
-                    val target = (bass * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX * 0.55f)
+                    // breathes instead of flickering. Leaves headroom for
+                    // the beat spike so onsets stay visible.
+                    val target = (norm * VISUALIZER_MAX * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX)
                     smoothLevel += (target - smoothLevel) * (if (target > smoothLevel) ATTACK else RELEASE)
                     beatFlash = if (onset) 1f else beatFlash * BEAT_FLASH_DECAY
                     val brightness =
