@@ -72,13 +72,13 @@ def blob_fixup_zero_wlan_wakelock_cfg(
         return
     if not data.endswith(b'\n'):
         data += b'\n'
-    data += (
+    data = (
         b'# Zero the per-event wake-lock grace periods so WLAN timeout never '
         b'blocks suspend\n'
         b'WakeLockThreadTO 0\n'
         b'WakeLockRxTO 0\n'
         b'WakeLockTimerTO 0\n'
-    )
+    ) + data
     with open(file_path, 'wb') as f:
         f.write(data)
 
