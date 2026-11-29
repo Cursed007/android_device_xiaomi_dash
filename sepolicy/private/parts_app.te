@@ -24,3 +24,18 @@ binder_call(parts_app, hal_touchfeature_xiaomi_default)
 
 # HTSR toggle drives the proc node and resets touchfeature game modes.
 allow parts_app proc_touch_file:file rw_file_perms;
+
+# Back light effects (AW21024 RGB LED)
+allow parts_app sysfs_leds_aw21024:dir search;
+allow parts_app sysfs_leds_aw21024:file rw_file_perms;
+allow parts_app sysfs_leds_aw21024:lnk_file rw_file_perms;
+# Traverse /sys/class/leds for the aw21024_led symlink.
+allow parts_app sysfs_leds:dir search;
+
+# Everyday service finds the trimmed app_domain lacks: camera status,
+# media sessions (rhythm), audio flinger (Visualizer), phone state.
+allow parts_app cameraserver_service:service_manager find;
+binder_call(parts_app, cameraserver)
+allow parts_app media_session_service:service_manager find;
+allow parts_app audioserver_service:service_manager find;
+allow parts_app radio_service:service_manager find;

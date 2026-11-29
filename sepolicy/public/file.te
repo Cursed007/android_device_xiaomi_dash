@@ -1,2 +1,6 @@
 # Touch
 type proc_touch_file, fs_type, proc_type;
+
+# Back light effects (AW21024 RGB LED). Public so both parts_app and
+# vendor file_contexts can see the label.
+type sysfs_leds_aw21024, fs_type, sysfs_type;
