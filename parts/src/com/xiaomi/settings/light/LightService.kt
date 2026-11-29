@@ -144,24 +144,17 @@ class LightService : Service() {
     }
 
     /**
-     * True when rhythmic mode (music or game beat) claims the strip.
-     *
-     * Mirrors the conditions in [updateLedState] rather than testing
-     * [isVisualizerActive]: during the moment playback starts the visualizer
-     * is not up yet, and keying off it would let a notification arriving in
-     * that window steal the LED instead of queueing.
-     *
-     * A notification landing while this holds is deferred rather than
-     * tearing the visualizer down: stopping it also released the Visualizer
-     * and reset the detector, so the strip went dark and then re-synced late
-     * from a cold noise floor when playback ended.
+     * Effects that outrank notifications in [updateLedState]. Keyed off the
+     * framework state rather than [isVisualizerActive]: during the moment
+     * playback starts the visualizer is not up yet, and testing it would let
+     * a notification steal the strip instead of being queued. Game mode
+     * counts even when it is a static effect (no music), not just the beat.
      */
-    private fun rhythmicOwnsLed(): Boolean {
-        if (isGameModeActive && sharedPreferences.getBoolean("light_game_mode_enable", false) &&
-            audioManager?.isMusicActive == true
-        ) return true
-        return isMusicActive && sharedPreferences.getBoolean("light_music_enable", false)
-    }
+    private fun gameOwnsLed(): Boolean =
+        isGameModeActive && sharedPreferences.getBoolean("light_game_mode_enable", false)
+
+    private fun musicOwnsLed(): Boolean =
+        isMusicActive && sharedPreferences.getBoolean("light_music_enable", false)
 
     /**
      * Owns the 5s pulse window and the wakelock for an *actively shown*
@@ -526,10 +519,10 @@ class LightService : Service() {
             // Rhythmic mode outranks notifications. Hold this one until the
             // strip is free instead of interrupting the beat; updateLedState
             // releases it as soon as playback stops.
-            notificationDeferred = rhythmicOwnsLed()
+            notificationDeferred = gameOwnsLed() || musicOwnsLed()
             if (notificationDeferred) {
                 isNotificationPulsing = true
-                Log.i(TAG, "Notification deferred: rhythmic mode active")
+                Log.i(TAG, "Notification deferred: game/music mode active")
             } else {
                 // Always refresh (not just on the false->true transition) so
                 // that dynamic notifications re-roll a fresh top/bottom color
@@ -715,11 +708,18 @@ class LightService : Service() {
     @Volatile private var vizGeneration = 0
     @Volatile private var pendingVizGeneration = 0
 
+    /** Consume a latched onset atomically so a concurrent frame cannot steal it. */
+    @Synchronized
+    private fun consumeOnset(): Boolean {
+        val onset = pendingOnset
+        pendingOnset = false
+        return onset
+    }
+
     private val vizUpdate = Runnable {
         vizPending = false
         if (pendingVizGeneration != vizGeneration || !isVisualizerActive) return@Runnable
-        val onset = pendingOnset
-        pendingOnset = false
+        val onset = consumeOnset()
         val brightness = pendingBrightness
         LedManager.setVisualizerActive()
         // Hue follows beats, not a timer: color steps only on onsets
@@ -799,7 +799,10 @@ class LightService : Service() {
 
                     // Level: fast attack so kicks pop, slow release so it
                     // breathes instead of flickering.
-                    val target = (bass * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX)
+                    // Leave headroom for the beat spike: if the smooth level
+                    // already sits at the ceiling, onsets add nothing and the
+                    // strip looks pinned/stuttery instead of pulsing.
+                    val target = (bass * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX * 0.55f)
                     smoothLevel += (target - smoothLevel) * (if (target > smoothLevel) ATTACK else RELEASE)
                     beatFlash = if (onset) 1f else beatFlash * BEAT_FLASH_DECAY
                     val brightness =
@@ -949,7 +952,9 @@ class LightService : Service() {
         // Deliberately below both rhythmic branches. Reaching this point means
         // nothing beat-driven owns the strip, so any notification that was
         // held back is released now and starts its 5s window here.
-        if (isNotificationPulsing && notificationDeferred && !rhythmicOwnsLed()) {
+        if (isNotificationPulsing && notificationDeferred &&
+            !gameOwnsLed() && !musicOwnsLed()
+        ) {
             Log.i(TAG, "Releasing deferred notification: rhythmic mode idle")
             notificationDeferred = false
             startPulseWindow()
