@@ -15,6 +15,7 @@ import android.view.Display;
 import android.view.Display.HdrCapabilities;
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.touch.TouchFeatureController
+import com.xiaomi.settings.touch.TouchReportRateService
 
 class BootCompletedReceiver : BroadcastReceiver() {
 
@@ -47,6 +48,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Touch
         TouchFeatureController.start(context.applicationContext)
+        TouchReportRateService.startService(context.applicationContext)
     }
 
     companion object {

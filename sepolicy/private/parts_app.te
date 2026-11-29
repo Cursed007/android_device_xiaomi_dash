@@ -21,3 +21,6 @@ binder_call(parts_app, vendor_hal_displayfeature_default)
 # Touchfeature
 allow parts_app hal_touchfeature_xiaomi_service:service_manager find;
 binder_call(parts_app, hal_touchfeature_xiaomi_default)
+
+# HTSR toggle drives the proc node and resets touchfeature game modes.
+allow parts_app proc_touch_file:file rw_file_perms;
