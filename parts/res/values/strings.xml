@@ -19,6 +19,7 @@
     <string name="led_controls_title">LED Controls</string>
     <string name="led_brightness_control_title">LED Brightness Control</string>
     <string name="led_gradient_speed_title">LED Gradient Speed</string>
+    <string name="light_reset_default">Reset to default</string>
     <string name="led_color_title">Color</string>
     <string name="light_settings_summary">Visual notifications and personalized light effects</string>
     <string name="light_enable_title">Enable back light effects</string>

@@ -75,10 +75,13 @@ class LightService : Service() {
         // Bass energy -> brightness. Leave headroom for the beat spike:
         // a smooth level at the ceiling makes onsets invisible.
         private const val BRIGHT_GAIN = 0.55f
-        private const val ATTACK = 0.55f
-        private const val RELEASE = 0.06f
+        // Time-based smoothing: the capture rate can vary between devices,
+        // so a fixed per-frame factor made the pulse faster or slower with
+        // the frame rate. These are tau values in milliseconds.
+        private const val ATTACK_MS = 40f
+        private const val RELEASE_MS = 260f
         private const val BEAT_FLASH = 0.45f
-        private const val BEAT_FLASH_DECAY = 0.86f
+        private const val BEAT_FLASH_DECAY_MS = 260f
         private const val VISUALIZER_MAX = 255f
 
         fun isEnabled(context: Context): Boolean =
@@ -901,8 +904,9 @@ class LightService : Service() {
                     // breathes instead of flickering. Leaves headroom for
                     // the beat spike so onsets stay visible.
                     val target = (norm * VISUALIZER_MAX * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX)
-                    smoothLevel += (target - smoothLevel) * (if (target > smoothLevel) ATTACK else RELEASE)
-                    beatFlash = if (onset) 1f else beatFlash * BEAT_FLASH_DECAY
+                    val tau = if (target > smoothLevel) ATTACK_MS else RELEASE_MS
+                    smoothLevel += (target - smoothLevel) * (1f - exp(-dtMs / tau))
+                    beatFlash = if (onset) 1f else beatFlash * exp(-dtMs / BEAT_FLASH_DECAY_MS)
                     val brightness =
                         (smoothLevel + beatFlash * VISUALIZER_MAX * BEAT_FLASH)
                             .toInt().coerceIn(0, VISUALIZER_MAX.toInt())

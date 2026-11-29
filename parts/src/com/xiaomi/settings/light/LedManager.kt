@@ -182,7 +182,7 @@ object LedManager {
                     Integer.toHexString(
                         Color.HSVToColor(floatArrayOf(sweepHue, 1f, 1f)) and 0xFFFFFF,
                     ).padStart(6, '0')
-                writeRgbPair(hex)
+                writeRgbPairSweep(hex)
 
                 if (sweepLastScale != brightnessScale) {
                     sweepLastScale = brightnessScale
@@ -196,12 +196,12 @@ object LedManager {
     private fun sweepCycleMs(): Long = ((105 - gradientSpeed.coerceIn(1, 100)) * 100L).coerceAtLeast(500L)
 
     /**
-     * ~30Hz. The old 100ms (10Hz) was visibly steppy next to Game mode,
-     * which updates at the audio capture rate and lets the driver
-     * interpolate. 33ms matches that cadence closely enough that the two
-     * modes look consistent.
+     * ~60Hz. Hue advances by real elapsed time, so a delayed frame does
+     * not stretch the cycle. 16ms keeps the step between frames small
+     * enough that the wheel reads as a continuous fade rather than
+     * discrete hops; writes use the allocation-free fast path.
      */
-    private const val SWEEP_TICK_MS = 33L
+    private const val SWEEP_TICK_MS = 16L
 
     @Synchronized
     private fun cancelSweep() {
@@ -255,6 +255,13 @@ object LedManager {
 
     @Synchronized
     private fun writeRgbPair(colorHex: String) {
+        val hex = normalize(colorHex)
+        writeFast(RGBCOLOR_NODE, "0x04 0x$hex")
+        writeFast(RGBCOLOR_NODE, "0x03 0x$hex")
+    }
+
+    /** Sweep-only colour write: no synchronization (already on the sweep thread). */
+    private fun writeRgbPairSweep(colorHex: String) {
         val hex = normalize(colorHex)
         writeFast(RGBCOLOR_NODE, "0x04 0x$hex")
         writeFast(RGBCOLOR_NODE, "0x03 0x$hex")
