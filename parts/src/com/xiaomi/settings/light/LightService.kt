@@ -5,6 +5,7 @@
 
 package com.xiaomi.settings.light
 
+import android.app.KeyguardManager
 import android.app.Service
 import android.app.AppOpsManager
 import android.content.BroadcastReceiver
@@ -15,6 +16,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.media.MediaMetadata
 import android.media.audiofx.Visualizer
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -25,6 +27,8 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.UserHandle
+import android.provider.Settings
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import android.util.Log
@@ -101,6 +105,8 @@ class LightService : Service() {
         private const val MUSIC_STOP_GRACE_MS = 4000L
         // If the global Visualizer goes silent without releasing, restart it.
         private const val VIZ_STALE_MS = 2500L
+        private const val PULSE_RESTART_DELAY_MS = 1500L
+        private const val PULSE_RESTART_MAX_ATTEMPTS = 6
 
         fun isEnabled(context: Context): Boolean =
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -117,6 +123,7 @@ class LightService : Service() {
     private var telephonyManager: TelephonyManager? = null
     private var audioManager: AudioManager? = null
     private var cameraManager: CameraManager? = null
+    private var keyguardManager: KeyguardManager? = null
     private lateinit var sharedPreferences: SharedPreferences
     private var mediaSessionManager: MediaSessionManager? = null
 
@@ -187,6 +194,84 @@ class LightService : Service() {
 
     private fun musicOwnsLed(): Boolean =
         isMusicActive && sharedPreferences.getBoolean("light_music_enable", false)
+
+    /**
+     * SystemUI Pulse only exists on the lockscreen. The LED and Pulse can
+     * share the lockscreen until the player session changes; transitions
+     * yield the global Visualizer through [yieldToPulseForTransition].
+     */
+    private fun pulseOwnsVisualizer(): Boolean {
+        if (keyguardManager?.isKeyguardLocked != true) return false
+        return Settings.Secure.getIntForUser(
+            contentResolver,
+            "lockscreen_pulse_enabled",
+            0,
+            UserHandle.USER_CURRENT,
+        ) != 0
+    }
+
+    // Set once the LED has handed the global Visualizer to Pulse during a
+    // track transition. Cleared only after our visualizer is running again.
+    @Volatile private var pulseYielded = false
+    private var pulseRestartAttempts = 0
+
+    private val pulseRestartRunnable =
+        object : Runnable {
+            override fun run() {
+                if (!pulseYielded) return
+                // Still on the lockscreen and the new track has not started:
+                // keep the effect with Pulse; the PLAYING callback re-arms us.
+                if (pulseOwnsVisualizer() && !isMusicPlayingNow(null)) return
+                if (isVisualizerActive) {
+                    pulseYielded = false
+                    pulseRestartAttempts = 0
+                    return
+                }
+                Log.i(TAG, "Music up again, reclaiming LED visualizer")
+                updateLedState()
+                if (isVisualizerActive) {
+                    pulseYielded = false
+                    pulseRestartAttempts = 0
+                    Log.i(TAG, "LED visualizer reclaimed")
+                } else {
+                    pulseRestartAttempts++
+                    if (pulseRestartAttempts < PULSE_RESTART_MAX_ATTEMPTS) {
+                        ledHandler?.postDelayed(this, PULSE_RESTART_DELAY_MS)
+                    } else {
+                        // Pulse still owns the effect; leave the LED yielded.
+                        // The poller retries as soon as Pulse lets go. If it
+                        // is not Pulse, hand recovery back to the watchdog.
+                        if (!pulseOwnsVisualizer()) pulseYielded = false
+                        Log.w(TAG, "LED visualizer still held by Pulse")
+                    }
+                }
+            }
+        }
+
+    private fun schedulePulseRestart() {
+        if (!pulseYielded) return
+        ledHandler?.removeCallbacks(pulseRestartRunnable)
+        ledHandler?.postDelayed(pulseRestartRunnable, PULSE_RESTART_DELAY_MS)
+    }
+
+    /**
+     * On the lockscreen Pulse and the LED can run side by side until the
+     * player session changes. Release the global Visualizer for the skip,
+     * let Pulse re-attach, then reclaim it once the new track is playing.
+     */
+    private fun yieldToPulseForTransition() {
+        if (!pulseOwnsVisualizer()) return
+        pulseYielded = true
+        pulseRestartAttempts = 0
+        ledHandler?.post {
+            if (isVisualizerActive) {
+                Log.i(TAG, "Track transition: yielding LED visualizer to Pulse")
+                stopVisualizer()
+                LedManager.turnOff()
+            }
+            schedulePulseRestart()
+        }
+    }
 
     /**
      * Owns the 5s pulse window and the wakelock for an *actively shown*
@@ -376,7 +461,17 @@ class LightService : Service() {
     private val mediaControllerCallback = object : MediaController.Callback() {
         override fun onPlaybackStateChanged(state: PlaybackState?) {
             Log.i(TAG, "MediaController.Callback: onPlaybackStateChanged state=${state?.state}")
+            if (state?.state == PlaybackState.STATE_PLAYING) {
+                if (pulseYielded) schedulePulseRestart()
+            } else if (pulseOwnsVisualizer()) {
+                yieldToPulseForTransition()
+            }
             checkMusicState()
+        }
+
+        override fun onMetadataChanged(metadata: MediaMetadata?) {
+            Log.i(TAG, "MediaController.Callback: onMetadataChanged")
+            if (pulseOwnsVisualizer()) yieldToPulseForTransition()
         }
     }
 
@@ -447,7 +542,9 @@ class LightService : Service() {
         val musicEnabled = sharedPreferences.getBoolean("light_music_enable", false)
         if (!musicEnabled) {
             musicStopPending = false
+            pulseYielded = false
             mainHandler.removeCallbacks(musicStopConfirm)
+            ledHandler?.removeCallbacks(pulseRestartRunnable)
             if (isMusicActive) {
                 Log.i(TAG, "checkMusicState: Music disabled, but isMusicActive was true")
                 isMusicActive = false
@@ -523,6 +620,7 @@ class LightService : Service() {
         telephonyManager = getSystemService(TelephonyManager::class.java)
         audioManager = getSystemService(AudioManager::class.java)
         cameraManager = getSystemService(CameraManager::class.java)
+        keyguardManager = getSystemService(KeyguardManager::class.java)
         mediaSessionManager = getSystemService(MediaSessionManager::class.java)
         wakeLock = getSystemService(PowerManager::class.java)
             ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightService:NotificationPulse")
@@ -709,12 +807,21 @@ class LightService : Service() {
             // Self-posts an LED update on change, so no stateChanged here.
             checkMusicState(foreground)
 
+            if (pulseYielded &&
+                (!pulseOwnsVisualizer() || isMusicPlayingNow(null))
+            ) {
+                // Keyguard gone, Pulse disabled, or the new track is up:
+                // reclaim immediately (or retry if Pulse still holds it).
+                ledHandler?.removeCallbacks(pulseRestartRunnable)
+                ledHandler?.post(pulseRestartRunnable)
+            }
+
             // The global Visualizer can go silent after a track bypass or
             // audio-route change without releasing. Restart it if FFT frames
             // stop while rhythm should still own the strip.
             val rhythmActive =
                 (gameOwnsLed() && audioManager?.isMusicActive == true) || musicOwnsLed()
-            if (rhythmActive &&
+            if (!pulseYielded && rhythmActive &&
                 (!isVisualizerActive ||
                     android.os.SystemClock.uptimeMillis() - lastFftMs > VIZ_STALE_MS)
             ) {
@@ -1028,6 +1135,10 @@ class LightService : Service() {
         } catch (e: Exception) {
             Log.w(TAG, "startVisualizer failed", e)
             isVisualizerActive = false
+            // On the lockscreen this usually means Pulse owns the effect.
+            // Hand it over instead of fighting it; the restart ladder will
+            // reclaim it once Pulse lets go.
+            if (pulseOwnsVisualizer()) pulseYielded = true
         }
     }
 
@@ -1076,7 +1187,9 @@ class LightService : Service() {
             // later update to replay it into, so it would fire on re-enable.
             isNotificationPulsing = false
             notificationDeferred = false
+            pulseYielded = false
             mainHandler.removeCallbacks(notificationTimeoutRunnable)
+            ledHandler?.removeCallbacks(pulseRestartRunnable)
             stopAllEffects()
             return
         }
