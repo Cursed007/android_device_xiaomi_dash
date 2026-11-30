@@ -941,7 +941,8 @@ class LightService : Service() {
                     // is stable across capture sizes.
                     val bins = fft.size / 2
                     if (samplingRate <= 0) return
-                    val hzPerBin = samplingRate.toFloat() / fft.size
+                    // Visualizer reports samplingRate in milliHertz.
+                    val hzPerBin = (samplingRate / 1000f) / fft.size
                     var bassSum = 0f
                     var wSum = 0f
                     for (i in 0 until bins) {
