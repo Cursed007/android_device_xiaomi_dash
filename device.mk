@@ -121,6 +121,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml
 
+# Charger
+PRODUCT_PACKAGES += \
+    charger_res_images
+
 # Connectivity
 PRODUCT_PACKAGES += \
     conninfra_loader
