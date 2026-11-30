@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.database.ContentObserver
 import android.graphics.Color
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
@@ -106,6 +107,7 @@ class LightService : Service() {
         // If the global Visualizer goes silent without releasing, restart it.
         private const val VIZ_STALE_MS = 2500L
         private const val PULSE_RESTART_DELAY_MS = 1500L
+        private const val PULSE_RESTART_SLOW_DELAY_MS = 15000L
         private const val PULSE_RESTART_MAX_ATTEMPTS = 6
 
         fun isEnabled(context: Context): Boolean =
@@ -123,7 +125,7 @@ class LightService : Service() {
     private var telephonyManager: TelephonyManager? = null
     private var audioManager: AudioManager? = null
     private var cameraManager: CameraManager? = null
-    private var keyguardManager: KeyguardManager? = null
+    @Volatile private var keyguardManager: KeyguardManager? = null
     private lateinit var sharedPreferences: SharedPreferences
     private var mediaSessionManager: MediaSessionManager? = null
 
@@ -178,6 +180,8 @@ class LightService : Service() {
         if (isMusicActive) {
             Log.i(TAG, "checkMusicState: music stayed stopped after grace")
             isMusicActive = false
+            pulseYielded = false
+            ledHandler?.removeCallbacks(pulseRestartRunnable)
             postUpdateLedState()
         }
     }
@@ -201,19 +205,38 @@ class LightService : Service() {
      * yield the global Visualizer through [yieldToPulseForTransition].
      */
     private fun pulseOwnsVisualizer(): Boolean {
-        if (keyguardManager?.isKeyguardLocked != true) return false
-        return Settings.Secure.getIntForUser(
-            contentResolver,
-            "lockscreen_pulse_enabled",
-            0,
-            UserHandle.USER_CURRENT,
-        ) != 0
+        // KeyguardManager may not be published yet when the persistent parts
+        // process starts at locked boot; resolve it lazily.
+        if (keyguardManager == null) {
+            keyguardManager = getSystemService(KeyguardManager::class.java)
+            if (keyguardManager != null) Log.i(TAG, "KeyguardManager resolved lazily")
+        }
+        keyguardManager?.let { registerKeyguardListener(it) }
+        val locked = keyguardManager?.isKeyguardLocked == true
+        val enabled =
+            Settings.Secure.getIntForUser(
+                contentResolver,
+                "lockscreen_pulse_enabled",
+                0,
+                UserHandle.USER_CURRENT,
+            ) != 0
+        if (DEBUG) Log.d(TAG, "pulseOwns: locked=$locked enabled=$enabled")
+        return locked && enabled
+    }
+
+    private fun registerKeyguardListener(km: KeyguardManager) {
+        if (keyguardListenerRegistered) return
+        keyguardListenerRegistered =
+            runCatching {
+                km.addKeyguardLockedStateListener(mainExecutor, keyguardListener)
+            }.isSuccess
     }
 
     // Set once the LED has handed the global Visualizer to Pulse during a
     // track transition. Cleared only after our visualizer is running again.
     @Volatile private var pulseYielded = false
-    private var pulseRestartAttempts = 0
+    @Volatile private var keyguardListenerRegistered = false
+    @Volatile private var pulseRestartAttempts = 0
 
     private val pulseRestartRunnable =
         object : Runnable {
@@ -235,15 +258,20 @@ class LightService : Service() {
                     Log.i(TAG, "LED visualizer reclaimed")
                 } else {
                     pulseRestartAttempts++
-                    if (pulseRestartAttempts < PULSE_RESTART_MAX_ATTEMPTS) {
-                        ledHandler?.postDelayed(this, PULSE_RESTART_DELAY_MS)
-                    } else {
-                        // Pulse still owns the effect; leave the LED yielded.
-                        // The poller retries as soon as Pulse lets go. If it
-                        // is not Pulse, hand recovery back to the watchdog.
-                        if (!pulseOwnsVisualizer()) pulseYielded = false
-                        Log.w(TAG, "LED visualizer still held by Pulse")
+                    if (pulseRestartAttempts == PULSE_RESTART_MAX_ATTEMPTS) {
+                        Log.w(TAG, "LED visualizer still held by Pulse; backing off")
                     }
+                    // Keep trying even while Pulse holds the effect: it may
+                    // let go mid-track without a playback event.
+                    val delay =
+                        if (pulseRestartAttempts >= PULSE_RESTART_MAX_ATTEMPTS &&
+                            pulseOwnsVisualizer()
+                        ) {
+                            PULSE_RESTART_SLOW_DELAY_MS
+                        } else {
+                            PULSE_RESTART_DELAY_MS
+                        }
+                    ledHandler?.postDelayed(this, delay)
                 }
             }
         }
@@ -264,7 +292,7 @@ class LightService : Service() {
         pulseYielded = true
         pulseRestartAttempts = 0
         ledHandler?.post {
-            if (isVisualizerActive) {
+            if (isVisualizerActive || visualizer != null) {
                 Log.i(TAG, "Track transition: yielding LED visualizer to Pulse")
                 stopVisualizer()
                 LedManager.turnOff()
@@ -272,6 +300,26 @@ class LightService : Service() {
             schedulePulseRestart()
         }
     }
+
+    /** Keyguard is gone or Pulse was disabled: reclaim without waiting. */
+    private fun reclaimFromPulse() {
+        if (!pulseYielded) return
+        pulseRestartAttempts = 0
+        ledHandler?.removeCallbacks(pulseRestartRunnable)
+        ledHandler?.post(pulseRestartRunnable)
+    }
+
+    private val keyguardListener =
+        KeyguardManager.KeyguardLockedStateListener { locked ->
+            if (!locked) reclaimFromPulse()
+        }
+
+    private val pulseSettingObserver =
+        object : ContentObserver(mainHandler) {
+            override fun onChange(selfChange: Boolean) {
+                if (!pulseOwnsVisualizer()) reclaimFromPulse()
+            }
+        }
 
     /**
      * Owns the 5s pulse window and the wakelock for an *actively shown*
@@ -462,7 +510,10 @@ class LightService : Service() {
         override fun onPlaybackStateChanged(state: PlaybackState?) {
             Log.i(TAG, "MediaController.Callback: onPlaybackStateChanged state=${state?.state}")
             if (state?.state == PlaybackState.STATE_PLAYING) {
-                if (pulseYielded) schedulePulseRestart()
+                if (pulseYielded) {
+                    pulseRestartAttempts = 0
+                    schedulePulseRestart()
+                }
             } else if (pulseOwnsVisualizer()) {
                 yieldToPulseForTransition()
             }
@@ -621,6 +672,15 @@ class LightService : Service() {
         audioManager = getSystemService(AudioManager::class.java)
         cameraManager = getSystemService(CameraManager::class.java)
         keyguardManager = getSystemService(KeyguardManager::class.java)
+        keyguardManager?.let { registerKeyguardListener(it) }
+        runCatching {
+            contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("lockscreen_pulse_enabled"),
+                false,
+                pulseSettingObserver,
+                UserHandle.USER_CURRENT,
+            )
+        }.onFailure { Log.w(TAG, "Failed to observe Pulse setting", it) }
         mediaSessionManager = getSystemService(MediaSessionManager::class.java)
         wakeLock = getSystemService(PowerManager::class.java)
             ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightService:NotificationPulse")
@@ -692,6 +752,9 @@ class LightService : Service() {
         runCatching { appOpsManager?.stopWatchingActive(cameraOpListener) }
         unregisterReceiver(batteryReceiver)
         sharedPreferences.unregisterOnSharedPreferenceChangeListener(prefListener)
+        runCatching { keyguardManager?.removeKeyguardLockedStateListener(keyguardListener) }
+        runCatching { contentResolver.unregisterContentObserver(pulseSettingObserver) }
+        keyguardListenerRegistered = false
 
         try {
             mediaSessionManager?.removeOnActiveSessionsChangedListener(activeSessionsListener)
@@ -807,13 +870,16 @@ class LightService : Service() {
             // Self-posts an LED update on change, so no stateChanged here.
             checkMusicState(foreground)
 
-            if (pulseYielded &&
-                (!pulseOwnsVisualizer() || isMusicPlayingNow(null))
-            ) {
-                // Keyguard gone, Pulse disabled, or the new track is up:
-                // reclaim immediately (or retry if Pulse still holds it).
-                ledHandler?.removeCallbacks(pulseRestartRunnable)
-                ledHandler?.post(pulseRestartRunnable)
+            if (pulseYielded) {
+                val pulseOwns = pulseOwnsVisualizer()
+                val retryPending = ledHandler?.hasCallbacks(pulseRestartRunnable) == true
+                if (!pulseOwns || (isMusicPlayingNow(null) && !retryPending)) {
+                    // Keyguard gone, Pulse disabled, or playback resumed and
+                    // the ladder already gave up: reclaim now.
+                    if (!pulseOwns) pulseRestartAttempts = 0
+                    ledHandler?.removeCallbacks(pulseRestartRunnable)
+                    ledHandler?.post(pulseRestartRunnable)
+                }
             }
 
             // The global Visualizer can go silent after a track bypass or
@@ -1135,9 +1201,13 @@ class LightService : Service() {
         } catch (e: Exception) {
             Log.w(TAG, "startVisualizer failed", e)
             isVisualizerActive = false
-            // On the lockscreen this usually means Pulse owns the effect.
-            // Hand it over instead of fighting it; the restart ladder will
-            // reclaim it once Pulse lets go.
+            // Release the half-open instance so retries do not pile up
+            // wrappers (and stale ENABLED state) on the global effect.
+            runCatching { visualizer?.release() }
+            visualizer = null
+            // setCaptureSize() in the ENABLED state means another client
+            // (Pulse) already owns the global effect. Hand it over instead
+            // of fighting it; the restart ladder reclaims it later.
             if (pulseOwnsVisualizer()) pulseYielded = true
         }
     }
@@ -1147,19 +1217,22 @@ class LightService : Service() {
         // callback racing the teardown can post after removeCallbacks(),
         // and that update must be recognised as stale.
         vizGeneration++
-        if (!isVisualizerActive) return
+        // A failed start leaves a half-open Visualizer behind. Release it
+        // even though it never reached isVisualizerActive, or the next
+        // attach finds the global effect ENABLED.
+        if (!isVisualizerActive && visualizer == null) return
         Log.i(TAG, "stopVisualizer")
         // Drop any queued vizUpdate: it would re-power the LEDs through
         // setVisualizerActive right after we turned everything off.
         visualizerHandler?.removeCallbacks(vizUpdate)
         vizPending = false
+        runCatching { visualizer?.enabled = false }
         try {
-            visualizer?.enabled = false
             visualizer?.release()
-            visualizer = null
         } catch (e: Exception) {
             Log.w(TAG, "stopVisualizer failed", e)
         }
+        visualizer = null
         isVisualizerActive = false
     }
 
