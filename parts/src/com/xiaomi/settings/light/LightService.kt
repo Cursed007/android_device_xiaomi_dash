@@ -88,6 +88,12 @@ class LightService : Service() {
         // rendered hue eases toward it instead of jumping.
         private const val BEAT_HUE_STEP = 45f
         private const val BEAT_HUE_TAU_MS = 220f
+        // Track skips and lockscreen transport changes briefly leave the
+        // controller in BUFFERING/IDLE. Do not tear the visualizer down on
+        // that blip; confirm the stop after this grace period.
+        private const val MUSIC_STOP_GRACE_MS = 1500L
+        // If the global Visualizer goes silent without releasing, restart it.
+        private const val VIZ_STALE_MS = 2500L
 
         fun isEnabled(context: Context): Boolean =
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -112,6 +118,8 @@ class LightService : Service() {
     @Volatile private var isCameraActive = false
     @Volatile private var isMusicActive = false
     @Volatile private var isGameModeActive = false
+    @Volatile private var musicStopPending = false
+    @Volatile private var lastFftMs = 0L
     @Volatile private var isCharging = false
     @Volatile private var batteryPct = -1f
     @Volatile private var isServiceRunning = false
@@ -147,6 +155,16 @@ class LightService : Service() {
         postUpdateLedState()
         if (wakeLock?.isHeld == true) {
             wakeLock?.release()
+        }
+    }
+
+    private val musicStopConfirm = Runnable {
+        musicStopPending = false
+        if (isMusicPlayingNow(null)) return@Runnable
+        if (isMusicActive) {
+            Log.i(TAG, "checkMusicState: music stayed stopped after grace")
+            isMusicActive = false
+            postUpdateLedState()
         }
     }
 
@@ -383,17 +401,7 @@ class LightService : Service() {
      * up. The periodic poller passes its own lookup so a tick costs one
      * `getTasks` binder call instead of two.
      */
-    private fun checkMusicState(foreground: String?) {
-        val musicEnabled = sharedPreferences.getBoolean("light_music_enable", false)
-        if (!musicEnabled) {
-            if (isMusicActive) {
-                Log.i(TAG, "checkMusicState: Music disabled, but isMusicActive was true")
-                isMusicActive = false
-                postUpdateLedState()
-            }
-            return
-        }
-
+    private fun isMusicPlayingNow(foreground: String?): Boolean {
         val musicApps = sharedPreferences.getStringSet("light_music_apps", emptySet<String>()) ?: emptySet()
 
         var controllerPlaying = false
@@ -421,12 +429,36 @@ class LightService : Service() {
             val fg = foreground ?: GameState.focusedPackage(this)
             fallbackPlaying = fg != null && musicApps.contains(fg)
         }
+        return controllerPlaying || fallbackPlaying
+    }
 
-        val playing = controllerPlaying || fallbackPlaying
-        if (playing != isMusicActive) {
-            Log.i(TAG, "checkMusicState: isMusicActive changed from $isMusicActive to $playing")
-            isMusicActive = playing
-            postUpdateLedState()
+    private fun checkMusicState(foreground: String?) {
+        val musicEnabled = sharedPreferences.getBoolean("light_music_enable", false)
+        if (!musicEnabled) {
+            musicStopPending = false
+            mainHandler.removeCallbacks(musicStopConfirm)
+            if (isMusicActive) {
+                Log.i(TAG, "checkMusicState: Music disabled, but isMusicActive was true")
+                isMusicActive = false
+                postUpdateLedState()
+            }
+            return
+        }
+
+        if (isMusicPlayingNow(foreground)) {
+            musicStopPending = false
+            mainHandler.removeCallbacks(musicStopConfirm)
+            if (!isMusicActive) {
+                Log.i(TAG, "checkMusicState: isMusicActive changed from false to true")
+                isMusicActive = true
+                postUpdateLedState()
+            }
+        } else if (isMusicActive && !musicStopPending) {
+            // A track skip, seek or lockscreen transport change can briefly
+            // report IDLE/BUFFERING. Keep the visualizer alive until the
+            // grace period confirms that playback really stopped.
+            musicStopPending = true
+            mainHandler.postDelayed(musicStopConfirm, MUSIC_STOP_GRACE_MS)
         }
     }
 
@@ -666,6 +698,19 @@ class LightService : Service() {
             // Self-posts an LED update on change, so no stateChanged here.
             checkMusicState(foreground)
 
+            // The global Visualizer can go silent after a track bypass or
+            // audio-route change without releasing. Restart it if FFT frames
+            // stop while rhythm should still own the strip.
+            val rhythmActive =
+                (gameOwnsLed() && audioManager?.isMusicActive == true) || musicOwnsLed()
+            if (rhythmActive && isVisualizerActive &&
+                android.os.SystemClock.uptimeMillis() - lastFftMs > VIZ_STALE_MS
+            ) {
+                Log.w(TAG, "Visualizer stale, restarting")
+                stopVisualizer()
+                startVisualizer()
+            }
+
             if (stateChanged) {
                 updateLedState() // since this runnable runs on ledHandler
             }
@@ -864,6 +909,7 @@ class LightService : Service() {
         beatFlash = 0f
         lastOnsetMs = 0L
         pendingOnset = false
+        lastFftMs = android.os.SystemClock.uptimeMillis()
         try {
             visualizer = Visualizer(0)
             visualizer?.captureSize = Visualizer.getCaptureSizeRange()[1]
@@ -871,6 +917,7 @@ class LightService : Service() {
                 override fun onWaveFormDataCapture(v: Visualizer?, waveform: ByteArray?, samplingRate: Int) {}
 
                 override fun onFftDataCapture(v: Visualizer?, fft: ByteArray?, samplingRate: Int) {
+                    lastFftMs = android.os.SystemClock.uptimeMillis()
                     if (fft == null || fft.isEmpty()) return
 
                     // Bass energy. A kick concentrates in the lowest 2-4
