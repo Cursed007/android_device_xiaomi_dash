@@ -32,6 +32,7 @@ import androidx.preference.PreferenceManager
 import com.xiaomi.settings.touch.GameState
 import java.util.Arrays
 import java.util.concurrent.Executor
+import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.sqrt
@@ -60,6 +61,12 @@ class LightService : Service() {
         // toward ~2 beats/second, and the refractory follows the detected
         // tempo instead of being a fixed number.
         private const val FFT_MAG_MAX = 181f
+        // Kick band. The onset uses positive spectral flux inside this
+        // range, so sustained bass and vocals do not count as beats.
+        private const val KICK_LOW_HZ = 35f
+        private const val KICK_HIGH_HZ = 180f
+        private const val KICK_CENTER_HZ = 80f
+        private const val KICK_HALF_WIDTH_HZ = 100f
         private const val BEAT_WINDOW_MS = 1000L
         private const val BEAT_GATE_FLOOR = 0.12f
         private const val PEAK_FLOOR = 0.04f
@@ -770,6 +777,8 @@ class LightService : Service() {
     @Volatile private var beatThreshold = 1.18f
     private var lastControlMs = 0L
     private var peakNorm = PEAK_FLOOR
+    private var fluxPeak = PEAK_FLOOR
+    private var prevBass = 0f
     private var lastFrameMs = 0L
 
     @Volatile private var smoothLevel = 0f
@@ -900,6 +909,8 @@ class LightService : Service() {
         lastColorMs = 0L
         beatHistory.reset()
         peakNorm = PEAK_FLOOR
+        fluxPeak = PEAK_FLOOR
+        prevBass = 0f
         beatThreshold = 1.18f
         beatTimesSeen = 0
         beatTimeIndex = 0
@@ -920,18 +931,23 @@ class LightService : Service() {
                     lastFftMs = android.os.SystemClock.uptimeMillis()
                     if (fft == null || fft.isEmpty()) return
 
-                    // Bass energy. A kick concentrates in the lowest 2-4
-                    // bins, so a flat mean over a wider window just dilutes
-                    // the transient and reports onsets late. Taper the
-                    // weights instead of averaging flat.
+                    // Kick-band energy. Frequencies come from the real
+                    // capture rate, not fixed bin indexes, so the detector
+                    // is stable across capture sizes.
                     val bins = fft.size / 2
-                    val bassBins = minOf(4, bins)
+                    if (samplingRate <= 0) return
+                    val hzPerBin = samplingRate.toFloat() / fft.size
                     var bassSum = 0f
                     var wSum = 0f
-                    for (i in 0 until bassBins) {
+                    for (i in 0 until bins) {
+                        val hz = i * hzPerBin
+                        if (hz < KICK_LOW_HZ || hz > KICK_HIGH_HZ) continue
                         val re = fft[i * 2].toFloat()
                         val im = fft[i * 2 + 1].toFloat()
-                        val w = 1f - 0.15f * i
+                        // Taper away from the kick centre: the 60-100 Hz
+                        // thump must dominate upper-bass harmonics.
+                        val w = (1f - abs(hz - KICK_CENTER_HZ) / KICK_HALF_WIDTH_HZ)
+                            .coerceAtLeast(0.2f)
                         bassSum += sqrt(re * re + im * im) * w
                         wSum += w
                     }
@@ -942,14 +958,22 @@ class LightService : Service() {
                                else (nowMs - lastFrameMs).coerceIn(1L, 200L).toFloat()
                     lastFrameMs = nowMs
 
-                    // Peak-normalise so quiet tracks still register.
+                    // Positive flux is the attack of the kick; sustained
+                    // bass and vocals produce ~0.
+                    val flux = max(0f, bass - prevBass)
+                    prevBass = bass
+
+                    // Peak-normalise both so quiet tracks still register.
                     peakNorm =
                         max(peakNorm * exp(-dtMs / PEAK_TAU_MS), max(bass / FFT_MAG_MAX, PEAK_FLOOR))
-                    val norm = (bass / FFT_MAG_MAX / peakNorm).coerceIn(0f, 1f)
+                    fluxPeak =
+                        max(fluxPeak * exp(-dtMs / PEAK_TAU_MS), max(flux / FFT_MAG_MAX, PEAK_FLOOR))
+                    val bassNorm = (bass / FFT_MAG_MAX / peakNorm).coerceIn(0f, 1f)
+                    val fluxNorm = (flux / FFT_MAG_MAX / fluxPeak).coerceIn(0f, 1f)
 
                     // Rolling 1s baseline with auto-sensitivity, like DashDazz.
                     val baseline = beatHistory.averageWithin(BEAT_WINDOW_MS, nowMs)
-                    beatHistory.push(norm, nowMs)
+                    beatHistory.push(fluxNorm, nowMs)
                     maybeAdjustSensitivity(nowMs)
                     val gate = max(baseline * beatThreshold, BEAT_GATE_FLOOR)
 
@@ -958,17 +982,17 @@ class LightService : Service() {
                         if (median > 0f) (median * 0.42f).toLong()
                             .coerceIn(MIN_REFRACTORY_MS, MAX_REFRACTORY_MS)
                         else MIN_REFRACTORY_MS
-                    val onset = norm > gate && nowMs - lastOnsetMs >= refractory
+                    val onset = fluxNorm > gate && nowMs - lastOnsetMs >= refractory
                     if (onset) {
                         lastOnsetMs = nowMs
                         recordBeat(nowMs)
-                        if (DEBUG) Log.d(TAG, "onset norm=$norm gate=$gate ref=$refractory")
+                        if (DEBUG) Log.d(TAG, "onset flux=$fluxNorm gate=$gate bass=$bassNorm")
                     }
 
-                    // Level: fast attack so kicks pop, slow release so it
-                    // breathes instead of flickering. Leaves headroom for
-                    // the beat spike so onsets stay visible.
-                    val target = (norm * VISUALIZER_MAX * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX)
+                    // Level follows both the kick body and its attack. Fast
+                    // attack so kicks pop, slow release so it breathes.
+                    val level = (bassNorm * 0.7f + fluxNorm * 0.5f).coerceIn(0f, 1f)
+                    val target = (level * VISUALIZER_MAX * BRIGHT_GAIN).coerceIn(0f, VISUALIZER_MAX)
                     val tau = if (target > smoothLevel) ATTACK_MS else RELEASE_MS
                     smoothLevel += (target - smoothLevel) * (1f - exp(-dtMs / tau))
                     beatFlash = if (onset) 1f else beatFlash * exp(-dtMs / BEAT_FLASH_DECAY_MS)
