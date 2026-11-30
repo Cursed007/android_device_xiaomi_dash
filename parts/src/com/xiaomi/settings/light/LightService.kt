@@ -98,7 +98,7 @@ class LightService : Service() {
         // Track skips and lockscreen transport changes briefly leave the
         // controller in BUFFERING/IDLE. Do not tear the visualizer down on
         // that blip; confirm the stop after this grace period.
-        private const val MUSIC_STOP_GRACE_MS = 1500L
+        private const val MUSIC_STOP_GRACE_MS = 4000L
         // If the global Visualizer goes silent without releasing, restart it.
         private const val VIZ_STALE_MS = 2500L
 
@@ -148,7 +148,7 @@ class LightService : Service() {
     private val activeCameras = mutableSetOf<String>()
 
     private var visualizer: Visualizer? = null
-    private var isVisualizerActive = false
+    @Volatile private var isVisualizerActive = false
 
     private var wakeLock: PowerManager.WakeLock? = null
 
@@ -714,10 +714,14 @@ class LightService : Service() {
             // stop while rhythm should still own the strip.
             val rhythmActive =
                 (gameOwnsLed() && audioManager?.isMusicActive == true) || musicOwnsLed()
-            if (rhythmActive && isVisualizerActive &&
-                android.os.SystemClock.uptimeMillis() - lastFftMs > VIZ_STALE_MS
+            if (rhythmActive &&
+                (!isVisualizerActive ||
+                    android.os.SystemClock.uptimeMillis() - lastFftMs > VIZ_STALE_MS)
             ) {
-                Log.w(TAG, "Visualizer stale, restarting")
+                Log.w(
+                    TAG,
+                    "Visualizer ${if (!isVisualizerActive) "inactive" else "stale"}, restarting",
+                )
                 stopVisualizer()
                 startVisualizer()
             }
