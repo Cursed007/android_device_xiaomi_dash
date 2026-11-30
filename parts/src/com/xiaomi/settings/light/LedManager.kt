@@ -89,6 +89,7 @@ object LedManager {
 
     private var isActive = false
     private var visualizerSteady = false
+    private var lastVizBrightness = -1
     private var lastRunMode = -1
     private var lastColorHex = ""
     private var lastGradientSpeed = -1
@@ -222,6 +223,7 @@ object LedManager {
         isActive = false
         lastRunMode = -1
         lastColorHex = ""
+        lastVizBrightness = -1
         lastOffTimeMs = System.currentTimeMillis()
     }
 
@@ -234,18 +236,19 @@ object LedManager {
         cancelSweep()
         powerOnIfNeeded(1) // 1 = always-on (dynamic brightness)
         FileUtils.writeLine(GRADIENT_NODE, "0")
+        lastVizBrightness = -1
         visualizerSteady = true
     }
 
     @Synchronized
     fun setVisualizerBrightness(level: Int) {
-        // Always write at the capture rate; FileOutputStream is lightweight
-        // enough and consecutive onsets must never be dropped. Range is the
-        // driver's own 0..255, not BASE_BRIGHTNESS - see VISUALIZER_MAX_BRIGHTNESS.
-        writeFast(
-            BRIGHTNESS_NODE,
-            (level * brightnessScale).toInt().coerceIn(0, VISUALIZER_MAX_BRIGHTNESS).toString(),
-        )
+        // Range is the driver's own 0..255, not BASE_BRIGHTNESS - see
+        // VISUALIZER_MAX_BRIGHTNESS. Skip unchanged values: the visualizer
+        // publishes at capture rate and most frames between beats repeat.
+        val scaled = (level * brightnessScale).toInt().coerceIn(0, VISUALIZER_MAX_BRIGHTNESS)
+        if (scaled == lastVizBrightness) return
+        lastVizBrightness = scaled
+        writeFast(BRIGHTNESS_NODE, scaled.toString())
     }
 
     @Synchronized

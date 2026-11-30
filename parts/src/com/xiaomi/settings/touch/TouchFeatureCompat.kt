@@ -43,20 +43,25 @@ object TouchFeatureCompat {
     private val retryThread = HandlerThread(TAG).apply { start() }
     private val retryHandler = Handler(retryThread.looper)
 
+    private val lock = Any()
     private var pendingEnabled = false
     private var retryAttempt = 0
 
     private val retry =
         object : Runnable {
             override fun run() {
-                if (apply(pendingEnabled)) return
-                retryAttempt++
-                if (retryAttempt > RETRY_MAX_ATTEMPTS) {
-                    Log.e(TAG, "giving up: touchfeature service never appeared")
-                    return
+                val enabled = synchronized(lock) { pendingEnabled }
+                if (apply(enabled)) return
+                synchronized(lock) {
+                    retryAttempt++
+                    if (retryAttempt > RETRY_MAX_ATTEMPTS) {
+                        Log.e(TAG, "giving up: touchfeature service never appeared")
+                        return
+                    }
+                    val delay =
+                        (RETRY_DELAY_MS shl (retryAttempt - 1)).coerceAtMost(RETRY_MAX_DELAY_MS)
+                    retryHandler.postDelayed(this, delay)
                 }
-                val delay = (RETRY_DELAY_MS shl (retryAttempt - 1)).coerceAtMost(RETRY_MAX_DELAY_MS)
-                retryHandler.postDelayed(this, delay)
             }
         }
 
@@ -64,10 +69,12 @@ object TouchFeatureCompat {
         // Always runs off-caller: the two setModeValue binders would
         // otherwise stretch the Settings toggle round-trip (switch stays
         // greyed) and block the service main thread on boot/screen-on.
-        retryHandler.removeCallbacks(retry)
-        pendingEnabled = enabled
-        retryAttempt = 0
-        retryHandler.post(retry)
+        synchronized(lock) {
+            retryHandler.removeCallbacks(retry)
+            pendingEnabled = enabled
+            retryAttempt = 0
+            retryHandler.post(retry)
+        }
     }
 
     private fun apply(enabled: Boolean): Boolean {

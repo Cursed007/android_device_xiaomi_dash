@@ -209,6 +209,7 @@ class LightService : Service() {
     private var ledHandler: Handler? = null
 
     private val activeMediaControllers = mutableListOf<MediaController>()
+    private val mediaControllersLock = Any()
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
@@ -385,16 +386,20 @@ class LightService : Service() {
     }
 
     private fun updateMediaControllers(controllers: List<MediaController>?) {
-        // unregister from old
-        for (controller in activeMediaControllers) {
-            controller.unregisterCallback(mediaControllerCallback)
+        // Swap the list under the lock, then touch the binders outside it.
+        val old = synchronized(mediaControllersLock) {
+            val copy = activeMediaControllers.toList()
+            activeMediaControllers.clear()
+            copy
         }
-        activeMediaControllers.clear()
-
-        // register to new
+        for (controller in old) {
+            runCatching { controller.unregisterCallback(mediaControllerCallback) }
+        }
         controllers?.forEach { controller ->
-            controller.registerCallback(mediaControllerCallback)
-            activeMediaControllers.add(controller)
+            runCatching { controller.registerCallback(mediaControllerCallback) }
+        }
+        synchronized(mediaControllersLock) {
+            if (controllers != null) activeMediaControllers.addAll(controllers)
         }
         checkMusicState()
     }
@@ -410,14 +415,15 @@ class LightService : Service() {
      */
     private fun isMusicPlayingNow(foreground: String?): Boolean {
         val musicApps = sharedPreferences.getStringSet("light_music_apps", emptySet<String>()) ?: emptySet()
+        val controllers = synchronized(mediaControllersLock) { activeMediaControllers.toList() }
 
         var controllerPlaying = false
         try {
-            for (controller in activeMediaControllers) {
+            for (controller in controllers) {
                 if (controller.playbackState?.state == PlaybackState.STATE_PLAYING) {
                     if (musicApps.contains(controller.packageName)) {
                         controllerPlaying = true
-                        Log.i(TAG, "checkMusicState: Valid music playing from ${controller.packageName}")
+                        if (DEBUG) Log.d(TAG, "checkMusicState: playing from ${controller.packageName}")
                         break
                     }
                 }
@@ -430,9 +436,7 @@ class LightService : Service() {
         // registered) and, crucially, also clears a stuck-true when
         // playback stops — the old shape could only ever set true.
         var fallbackPlaying = false
-        if (!controllerPlaying && activeMediaControllers.isEmpty() &&
-            audioManager?.isMusicActive == true
-        ) {
+        if (!controllerPlaying && controllers.isEmpty() && audioManager?.isMusicActive == true) {
             val fg = foreground ?: GameState.focusedPackage(this)
             fallbackPlaying = fg != null && musicApps.contains(fg)
         }
@@ -772,6 +776,7 @@ class LightService : Service() {
 
     private val beatHistory = BeatHistory()
     private val beatTimes = LongArray(8)
+    private val beatGapScratch = FloatArray(7)
     private var beatTimeIndex = 0
     private var beatTimesSeen = 0
     @Volatile private var beatThreshold = 1.18f
@@ -799,14 +804,14 @@ class LightService : Service() {
     private fun medianBeatGap(): Float {
         val count = minOf(beatTimesSeen, beatTimes.size)
         if (count < 2) return 0f
-        val gaps = FloatArray(count - 1)
+        val n = count - 1
         for (i in 1 until count) {
             val cur = beatTimes[(beatTimeIndex - count + i + beatTimes.size * 2) % beatTimes.size]
             val prev = beatTimes[(beatTimeIndex - count + i - 1 + beatTimes.size * 2) % beatTimes.size]
-            gaps[i - 1] = (cur - prev).toFloat()
+            beatGapScratch[i - 1] = (cur - prev).toFloat()
         }
-        Arrays.sort(gaps)
-        return gaps[gaps.size / 2]
+        Arrays.sort(beatGapScratch, 0, n)
+        return beatGapScratch[n / 2]
     }
 
     @Synchronized
