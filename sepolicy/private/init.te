@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# init.off-mode-charge.rc sets the bootloader's off-mode charging flag
+# through the stock battery driver at user shutdown.
+allow init sysfs_batteryinfo:dir search;
+allow init sysfs_batteryinfo:file { open write };

@@ -52,6 +52,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.off-mode-charge.rc",
+    src: "init.off-mode-charge.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
     name: "init.fingerprint.rc",
     src: "init.fingerprint.rc",
     relative_install_path: "init/hw",
