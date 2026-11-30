@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.graphics.Color
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.media.audiofx.Visualizer
@@ -83,6 +84,10 @@ class LightService : Service() {
         private const val BEAT_FLASH = 0.45f
         private const val BEAT_FLASH_DECAY_MS = 260f
         private const val VISUALIZER_MAX = 255f
+        // Gradient colour: each onset advances the target hue, then the
+        // rendered hue eases toward it instead of jumping.
+        private const val BEAT_HUE_STEP = 45f
+        private const val BEAT_HUE_TAU_MS = 220f
 
         fun isEnabled(context: Context): Boolean =
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -669,9 +674,12 @@ class LightService : Service() {
         }
     }
 
-    private val availableColors = arrayOf("ff0000", "ff7f00", "ffff00", "00ff00", "00ffff", "0000ff", "800080")
-    private var lastColorChangeTime = 0L
     @Volatile private var lastBeatColorHex = ""
+    // Smooth gradient state: onsets move the target hue, every visualizer
+    // tick eases the current hue toward it. Reset per session.
+    @Volatile private var beatHue = 0f
+    @Volatile private var beatTargetHue = 0f
+    private var lastColorMs = 0L
 
     /** Rolling window used as the beat baseline (DashDazz BeatDetector). */
     private class BeatHistory(private val capacity: Int = 48) {
@@ -808,24 +816,31 @@ class LightService : Service() {
         val onset = consumeOnset()
         val brightness = pendingBrightness
         LedManager.setVisualizerActive()
-        // Hue follows beats, not a timer: color steps only on onsets
-        // (musical), at most ~7Hz. Clock and prefs stay out of the hot
-        // path otherwise.
-        if (onset) {
+        val beatPref = if (beatUseGameColor) beatGameColorHex
+        else sharedPreferences.getString("light_music_color", "gradient") ?: "gradient"
+
+        if (beatPref == "gradient") {
+            // Beat-locked hue: an onset moves the target by a step, and every
+            // tick eases the rendered hue toward it over ~220 ms. The old
+            // path picked a random palette colour on each beat, which read as
+            // a hard jump.
             val now = System.currentTimeMillis()
-            if (now - lastColorChangeTime > 150) {
-                val beatPref = if (beatUseGameColor) beatGameColorHex
-                else sharedPreferences.getString("light_music_color", "gradient")
-                    ?: "gradient"
-                val beatColor =
-                    if (beatPref == "gradient") availableColors.random()
-                    else beatPref
-                if (beatColor != lastBeatColorHex) {
-                    LedManager.setVisualizerColor(beatColor)
-                    lastBeatColorHex = beatColor
-                }
-                lastColorChangeTime = now
+            val dt = if (lastColorMs == 0L) 40f
+                     else (now - lastColorMs).coerceIn(1L, 200L).toFloat()
+            lastColorMs = now
+            if (onset) beatTargetHue = (beatTargetHue + BEAT_HUE_STEP) % 360f
+            val delta = ((beatTargetHue - beatHue + 540f) % 360f) - 180f
+            beatHue = (beatHue + delta * (1f - exp(-dt / BEAT_HUE_TAU_MS)) + 360f) % 360f
+            val hex = Integer.toHexString(
+                Color.HSVToColor(floatArrayOf(beatHue, 1f, 1f)) and 0xFFFFFF,
+            ).padStart(6, '0')
+            if (hex != lastBeatColorHex) {
+                LedManager.setVisualizerColor(hex)
+                lastBeatColorHex = hex
             }
+        } else if (beatPref != lastBeatColorHex) {
+            LedManager.setVisualizerColor(beatPref)
+            lastBeatColorHex = beatPref
         }
         LedManager.setVisualizerBrightness(brightness)
     }
@@ -835,6 +850,9 @@ class LightService : Service() {
         Log.i(TAG, "startVisualizer")
         vizGeneration++
         lastBeatColorHex = ""
+        beatHue = 0f
+        beatTargetHue = 0f
+        lastColorMs = 0L
         beatHistory.reset()
         peakNorm = PEAK_FLOOR
         beatThreshold = 1.18f
