@@ -266,9 +266,6 @@ vendor.mtk.vdec.decode.error.handle.mode=3
 vendor.mtk.vdec.waitkeyframeforplay=11
 vendor.video.framework.thumbnail.SurfaceMode=1
 
-# MTE
-ro.arm64.memtag.bootctl_supported=1
-
 # Netflix
 ro.netflix.bsp_rev=MT6991-39322-1
 

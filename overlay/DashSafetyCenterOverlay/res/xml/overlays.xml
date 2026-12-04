@@ -1,0 +1,3 @@
+<overlay>
+    <item target="raw/safety_center_config" value="@raw/dash_safety_center_config" />
+</overlay>

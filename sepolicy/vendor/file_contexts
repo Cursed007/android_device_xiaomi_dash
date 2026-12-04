@@ -119,3 +119,6 @@
 
 # PQ HAL fast-MML device, same label as the other gz device nodes
 /dev/gz_ffa_dev u:object_r:gz_device:s0
+
+# Device-owned stable Lineage charging interfaces
+/vendor/bin/hw/vendor\.lineage\.health-service\.dash u:object_r:hal_lineage_health_default_exec:s0

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+runtime_resource_overlay {
+    name: "DashSafetyCenterOverlay",
+    product_specific: true,
+    // Preserve raw-v37 as a distinct configuration when linking the overlay.
+    min_sdk_version: "30",
+}

@@ -40,3 +40,6 @@ ro.opa.eligible_device=true
 
 # zRAM
 ro.zram_backing_device_min_free_mb=1536
+
+# Indian HyperOS uses the Connac3 UART data path for LE unicast offload.
+bluetooth.leaudio.offload.connac3_uart.enabled=true

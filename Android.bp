@@ -8,3 +8,123 @@ soong_namespace {
         "hardware/xiaomi",
     ],
 }
+
+// Existing Xiaomi blobs, isolated from their normal odm image variants.
+
+cc_prebuilt_binary {
+    name: "dash_recovery_touch_report",
+    stem: "touch_report_debug",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_touch_report_src"],
+    shared_libs: [
+        "dash_recovery_libtouchreport",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "dash_recovery_libtouchreport",
+    stem: "libtouchreport",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_src"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+        "libc",
+        "libm",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "dash_recovery_libtouchreport_alg",
+    stem: "libtouchreport_alg",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_alg_src"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+        "libc",
+        "libm",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "dash_recovery_libtouchreport_hal",
+    stem: "libtouchreport_hal",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_hal_src"],
+    shared_libs: [
+        "libcutils",
+        "libdl",
+        "liblog",
+        "libc",
+        "libm",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "dash_recovery_libtouchreport_sensor",
+    stem: "libtouchreport_sensor",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_sensor_src"],
+    shared_libs: [
+        "dash_recovery_libtensorflowlite_touch_c",
+        "libdl",
+        "liblog",
+        "libc",
+        "libm",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "dash_recovery_libtensorflowlite_touch_c",
+    stem: "libtensorflowlite_touch_c",
+    owner: "xiaomi",
+    recovery: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtensorflowlite_touch_c_src"],
+    shared_libs: [
+        "libm",
+        "liblog",
+        "libdl",
+        "libc",
+    ],
+}
+
+// Wait for the existing controller firmware before starting the matched runtime.
+sh_binary {
+    name: "dash_recovery_touch_start",
+    filename: "dash-recovery-touch-start",
+    src: "init/dash-recovery-touch-start.sh",
+    recovery: true,
+}

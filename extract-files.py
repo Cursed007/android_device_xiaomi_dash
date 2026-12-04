@@ -320,13 +320,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libnbaio_mono.so', 'libnbaio_mono-dash.so'),
     'vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V5-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
-    # WiFi: remove wowlan_triggers=disconnect from wpa_supplicant
-    # overlays so the firmware won't wake the system on disconnect
-    # events, which causes WLAN wakelocks during idle.
-    'vendor/etc/wifi/p2p_supplicant_overlay.conf': blob_fixup()
-        .regex_replace('wowlan_triggers=disconnect\n', ''),
-    'vendor/etc/wifi/wpa_supplicant_overlay.conf': blob_fixup()
-        .regex_replace('wowlan_triggers=disconnect\n', ''),
+    # Keep stock supplicant WoWLAN triggers: cfg80211 otherwise leaves the
+    # network before suspend when no wake triggers are configured.
     # WLAN: stock wifi.cfg carries no WakeLock* keys, so the driver's
     # per-event wake-lock grace periods stay at the compiled defaults
     # (WakeLockThreadTO 50 ms / WakeLockRxTO 300 ms) and every radio event

@@ -201,13 +201,13 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek-recovery
 
 PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
+    vendor.lineage.health-service.dash
 
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/night_charging)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
+# night_charging requests fixed 80/75 protection; it does not directly toggle
+# charging or establish electrical bypass. Disable these explicit capabilities
+# in the generic implementation. Dash uses a separate LIMIT-only backend.
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
 
 # Init
 PRODUCT_PACKAGES += \
@@ -295,6 +295,9 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 
 PRODUCT_PACKAGES += \
+    DashPhoneFactoryOverlay \
+    dash-radio-factory \
+    DashRadioProvider \
     DashCarrierConfigOverlay \
     DashFrameworksOverlay \
     DashNfcOverlay \
@@ -304,7 +307,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     DashApertureOverlay \
-    DashLineageSettingsOverlay
+    DashLineageSettingsOverlay \
+    DashLineageFrameworkOverlay
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
@@ -321,7 +325,8 @@ PRODUCT_PACKAGES += \
 
 # Parts
 PRODUCT_PACKAGES += \
-    XiaomiParts
+    XiaomiParts \
+    dash-power-probe
 
 # Platform
 TARGET_BOARD_PLATFORM := mt6991
@@ -481,3 +486,10 @@ PRODUCT_COPY_FILES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/dash/dash-vendor.mk)
+
+# Enable on engineering and test builds while production qualification is pending.
+ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
+PRODUCT_VENDOR_PROPERTIES += persist.vendor.dash.charging.speed_enabled=true
+else
+PRODUCT_VENDOR_PROPERTIES += persist.vendor.dash.charging.speed_enabled=false
+endif
