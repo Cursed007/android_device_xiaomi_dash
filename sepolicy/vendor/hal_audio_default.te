@@ -10,3 +10,6 @@ allow hal_audio_default hf_manager_device:chr_file rw_file_perms;
 # SmartPA calibration sysfs and audio log tag
 allow hal_audio_default sysfs_re25_calib:file rw_file_perms;
 set_prop(hal_audio_default, log_tag_prop)
+
+# The vendor DSP game-mode path reads Bluetooth performance settings.
+get_prop(hal_audio_default, vendor_mtk_bt_perf_prop)
