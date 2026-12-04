@@ -1,0 +1,5 @@
+<injection package="org.dash.radio.DashPhoneFactory" jar="/system_ext/framework/dash-radio-factory.jar">
+    <components>
+        <component>com.android.internal.telephony.GsmCdmaPhone</component>
+    </components>
+</injection>

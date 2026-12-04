@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+java_library {
+    name: "dash-radio-factory",
+    srcs: ["common/*.java", "factory/*.java"],
+    libs: ["telephony-common"],
+    installable: true,
+    system_ext_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app {
+    name: "DashRadioProvider",
+    srcs: ["common/*.java", "provider/*.java"],
+    libs: ["telephony-common"],
+    platform_apis: true,
+    privileged: true,
+    certificate: "platform",
+    system_ext_specific: true,
+}

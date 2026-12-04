@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.dash.radio.overlay">
+    <overlay android:targetPackage="com.android.phone" android:isStatic="true" android:priority="200"/>
+</manifest>

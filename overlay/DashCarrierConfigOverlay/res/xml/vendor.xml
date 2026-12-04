@@ -7159,4 +7159,3155 @@
     <carrier_config mcc="901" mnc="18">
         <boolean name="carrier_volte_available_bool" value="true" />
     </carrier_config>
+    <!-- Dash radio controls: Indian HyperOS 3.0.304.0 carrier policy.
+         AOSP uses exact MCC and MNC filters. Keep the narrower SPN rules last. -->
+    <carrier_config mcc="202" mnc="001">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="202" mnc="01">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="015">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="016">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="020">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="15">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="16">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="20">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="003" spn="Orange">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="004">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="005">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="007">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="03" spn="Orange">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="07">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="38">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="14">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="19">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="010">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="244" mnc="005">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="244" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="244" mnc="21">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="248" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="248" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="007">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="009">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="011">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="023">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="07">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="08">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="09">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="11">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="17">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="23">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="77">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="268" mnc="006">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="268" mnc="06">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="274" mnc="011">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="274" mnc="11">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="120">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="150">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="160">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="170">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="200">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="210">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="220">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="230">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="240">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="250">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="260">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="270">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="280">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="30">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="310">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="380">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="410">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="490">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="560">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="590">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="650">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="660">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="680">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="70">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="800">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="890">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="90">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="980">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="180">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="250">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="270">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="480">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="481">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="490">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="660">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="311" mnc="882">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="312" mnc="190">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="312" mnc="530">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="312" mnc="770">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="16">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="31">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="40">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="45">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="49">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="70">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="90">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="92">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="93">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="94">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="95">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="96">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="97">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="98">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="51">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="52">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="53">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="54">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="55">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="56">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="840">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="854">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="855">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="856">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="857">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="858">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="859">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="860">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="861">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="862">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="863">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="864">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="865">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="866">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="867">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="868">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="869">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="870">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="871">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="872">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="873">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="405" mnc="874">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="424" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="424" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="424" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="424" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="452" mnc="004">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="452" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="00">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="000">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="010">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="012">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="013">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="016">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="018">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="019">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="030">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="06">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="12">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="13">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="15">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="16">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="17">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="18">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="19">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="30">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="455" mnc="007">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="455" mnc="01">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="455" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="455" mnc="07">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="457" mnc="007">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="457" mnc="07">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="460">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="00">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="01">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="06">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="07">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="08">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="09">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="11">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="12">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="13">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="460" mnc="15">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="005">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="01">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="012">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="089">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="097">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="099">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="11">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="12">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="89">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="92">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="97">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="99">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="012">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="013">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="016">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="018">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="019">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="12">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="13">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="16">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="18">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="19">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="false" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="515" mnc="066">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="515" mnc="66">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="00">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="000">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="004">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="true" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="001">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="005">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="01">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="010">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="false" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="712" mnc="020">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="712" mnc="20">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="002">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="003">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="004">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="005">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="006">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="010">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="011">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="02">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="023">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="029">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="03">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="04">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="05">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="06">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="077">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="10">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="11">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="23">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="29">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="77">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="true" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+        <boolean name="vonr_on_by_default_bool" value="true" />
+        <boolean name="vonr_setting_visibility_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="901" mnc="018">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="901" mnc="18">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="true" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="999" mnc="029">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="999" mnc="29">
+        <boolean name="carrier_disable_sa_mode_bool" value="false" />
+        <boolean name="carrier_disable_vice_sa_mode_bool" value="true" />
+        <boolean name="carrier_sa_mode_available_bool" value="false" />
+        <boolean name="config_is_show_vonr_switch" value="false" />
+        <boolean name="config_vonr_on_by_defalut_bool" value="false" />
+    </carrier_config>
+    <!-- Explicit stock Wi-Fi calling rules, scoped to the home network. -->
+    <carrier_config mcc="202" mnc="001">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="202" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="202" mnc="010">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="004">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="008">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="016">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="069">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="16">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="204" mnc="20">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="206" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="206" mnc="010">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="015">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="020">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="208" mnc="027">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="006">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="014">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="015">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="022">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="03">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="04">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="05">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="06">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="07">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="14">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="214" mnc="22">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="216" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="216" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="216" mnc="030">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="216" mnc="070">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="219" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="222" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="222" mnc="050">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="222" mnc="056">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="226" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="226" mnc="003">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="226" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="226" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="228" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="228" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="228" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="228" mnc="071">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="230" mnc="001">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="230" mnc="002">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="230" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="231" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="231" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="231" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="231" mnc="006">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="231" mnc="02">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="004">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="017">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="232" mnc="028">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="010">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="015">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="020">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="038">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="040">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="087">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="234" mnc="30">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="235" mnc="094">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="238" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="238" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="238" mnc="006">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="238" mnc="020">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="238" mnc="06">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="002">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="007">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="008">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="050">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="240" mnc="07">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="242" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="242" mnc="014">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="244" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="244" mnc="091">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="246" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="246" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="246" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="247" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="247" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="247" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="248" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="248" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="248" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="011">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="016">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="02">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="020">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="035">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="050">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="099">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="250" mnc="16">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="255" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="255" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="255" mnc="006">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="257" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="257" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="260" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="260" mnc="002">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="260" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="260" mnc="006">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="009">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="01">
+        <boolean name="editable_wfc_mode_bool" value="false" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="014">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="02">
+        <boolean name="editable_wfc_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="021">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="023">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="03">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="07">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="09">
+        <boolean name="editable_wfc_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="098">
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="262" mnc="11">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="268" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="268" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="268" mnc="006">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="270" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="270" mnc="077">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="270" mnc="099">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="272" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="272" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="272" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="272" mnc="025">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="274" mnc="001">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="274" mnc="011">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="276" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="280" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="280" mnc="020">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="283" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="283" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="283" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="284" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="284" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="286" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="286" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="286" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="288" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="293" mnc="040">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="293" mnc="041">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="293" mnc="064">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="293" mnc="070">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="297" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="000">
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="04">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="05">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="06">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="310" mnc="09">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="334" mnc="20">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="340" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="370" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="370" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="400" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="400" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="400" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="400" mnc="01">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="400" mnc="02">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="401" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="401" mnc="007">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="401" mnc="07">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="401" mnc="077">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="401" mnc="77">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="404" mnc="000">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="410" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="410" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="410" mnc="006">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="412" mnc="050">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="413" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="416" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="418" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="418" mnc="05">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="009">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="419" mnc="02">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="004">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="009">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="01">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="05">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="422" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="424" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="007">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="009">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="019">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="021">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="425" mnc="026">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="426" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="426" mnc="02">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="428" mnc="033">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="428" mnc="33">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="429" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="429" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="429" mnc="01">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="429" mnc="02">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="007">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="008">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="04">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="434" mnc="07">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="437" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="437" mnc="009">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="437" mnc="01">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="437" mnc="09">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="452" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="452" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="452" mnc="02">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="004">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="007">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="010">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="014">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="030">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="04">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="05">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="10">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="454" mnc="14">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="456" mnc="008">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="005">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="466" mnc="097">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="012">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="016">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="018">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="019">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="502" mnc="19">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="505" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="510" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="515" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="515" mnc="003">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="515" mnc="066">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="520" mnc="017">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="525" mnc="010">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="024">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="05">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="099">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="530" mnc="99">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="547" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="602" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="602" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="602" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="602" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="604" mnc="000">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="639" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="647" mnc="000">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="655" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="655" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="655" mnc="010">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="704" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="706" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="708" mnc="01">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="712" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="712" mnc="004">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="714" mnc="001">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="714" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="714" mnc="20">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="716" mnc="006">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="716" mnc="010">
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="716" mnc="017">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="722" mnc="034">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="722" mnc="310">
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="005">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="010">
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="10">
+        <int name="carrier_default_wfc_ims_mode_int" value="1" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="29">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="77">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="730" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="730" mnc="002">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="730" mnc="003">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="730" mnc="009">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="730" mnc="02">
+        <int name="carrier_default_wfc_ims_mode_int" value="2" />
+    </carrier_config>
+    <carrier_config mcc="740" mnc="001">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="744" mnc="002">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="748" mnc="007">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="748" mnc="010">
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="748" mnc="10">
+        <boolean name="editable_wfc_mode_bool" value="false" />
+    </carrier_config>
 </carrier_config_list>

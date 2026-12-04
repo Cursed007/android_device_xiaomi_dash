@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.dash.radio.provider" android:sharedUserId="android.uid.phone">
+    <application android:process="com.android.phone" android:hasCode="true"
+        android:defaultToDeviceProtectedStorage="true" android:directBootAware="true">
+        <provider android:name="org.dash.radio.StandaloneRadioProvider"
+            android:authorities="com.android.phone.standalone_radio"
+            android:exported="true" android:permission="android.permission.MODIFY_PHONE_STATE"/>
+    </application>
+</manifest>
