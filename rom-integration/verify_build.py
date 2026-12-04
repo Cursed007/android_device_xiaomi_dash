@@ -7,7 +7,12 @@ import zipfile
 from pathlib import Path
 
 state, start = Path(sys.argv[1]), int(sys.argv[2])
-out = Path("out/target/product/dash")
+out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("out/target/product/dash")
+if len(sys.argv) > 4:
+    system_props = (out / "system/build.prop").read_text().splitlines()
+    expected_type = "ro.build.type=" + sys.argv[4]
+    if expected_type not in system_props:
+        raise ValueError(f"{out}: missing {expected_type}")
 overlay, = (out / "product/overlay").rglob("DashSafetyCenterOverlay.apk")
 contexts = "system_ext_file_contexts"
 normal = (out / "system_ext/etc/selinux" / contexts).read_text()

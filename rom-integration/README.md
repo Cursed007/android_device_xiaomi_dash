@@ -18,6 +18,17 @@ Add `--verify-only` to check the complete source view without compiling. The sel
 
 Inspect or develop a component using its private Git checkout, e.g. `git -C ../dash-component-test/components/frameworks/av show HEAD`. Develop in a separate branch or checkout so the verified state remains reproducible. To port to another ROM, compare its component revisions and APIs, and qualify a profile for that ROM. This profile is specific to crDroid 17.
 
+On ServerHive and other hosts without mount namespaces, use the in-place mode in a checkout dedicated to the build. It selects the component commits with Git and updates the three vendor text files. It keeps those selections in the checkout after compilation. A repeat with the same profile reuses them. Use a directory outside the checkout for the receipt.
+
+```sh
+python3 -B device/xiaomi/dash/rom-integration/select_components.py \
+    --build . --state ../dash-user-run --variant user --in-place --verify-only
+python3 -B device/xiaomi/dash/rom-integration/select_components.py \
+    --build . --state ../dash-user-run --variant user --in-place
+```
+
+For a clean compilation, set `OUT_DIR` to a new empty output directory before running the selector.
+
 After building, run the resource regression inside the selected scope or point it at a completed Dash product.
 
 ```sh
