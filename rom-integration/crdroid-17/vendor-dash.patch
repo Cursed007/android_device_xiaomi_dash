@@ -1,0 +1,64 @@
+diff --git a/Android.bp b/Android.bp
+index 1e871a047ffaaf85c16a566e397ac140d840aaba..5a7a28bd56782997b687408de4f340da485a217a 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -43613,3 +43613,41 @@ install_symlink {
+     installed_location: "lib64/mtk000_mipi_raw_tuning.so",
+     symlink_target: "/vendor/lib64/mt6991/mtk000_mipi_raw_tuning.so",
+ }
++
++// Raw sources only: keep normal Android cc module image variants untouched.
++
++filegroup {
++    name: "dash_recovery_touch_report_src",
++    srcs: ["proprietary/odm/bin/touch_report_debug"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
++
++filegroup {
++    name: "dash_recovery_libtouchreport_src",
++    srcs: ["proprietary/odm/lib64/libtouchreport.so"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
++
++filegroup {
++    name: "dash_recovery_libtouchreport_alg_src",
++    srcs: ["proprietary/odm/lib64/libtouchreport_alg.so"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
++
++filegroup {
++    name: "dash_recovery_libtouchreport_hal_src",
++    srcs: ["proprietary/odm/lib64/libtouchreport_hal.so"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
++
++filegroup {
++    name: "dash_recovery_libtouchreport_sensor_src",
++    srcs: ["proprietary/odm/lib64/libtouchreport_sensor.so"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
++
++filegroup {
++    name: "dash_recovery_libtensorflowlite_touch_c_src",
++    srcs: ["proprietary/odm/lib64/libtensorflowlite_touch_c.so"],
++    visibility: ["//device/xiaomi/dash:__pkg__"],
++}
+diff --git a/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf b/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf
+index deb9b5d3749efac60cede3120ce4b0ab9665bd3e..0f3ba45bef2030ee546297a0fa2e22e66eeb82a8 100644
+--- a/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf
++++ b/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf
+@@ -4,3 +4,4 @@ bss_expiration_scan_count=1
+ p2p_search_delay=50
+ p2p_go_he=1
+ p2p_add_cli_chan=1
++wowlan_triggers=disconnect
+diff --git a/proprietary/vendor/etc/wifi/wpa_supplicant_overlay.conf b/proprietary/vendor/etc/wifi/wpa_supplicant_overlay.conf
+index 545682568bf1abfc534b058ca1c2b5a3a2dfb484..c64eeb343b74887e9abf4d61d89d499e18c778be 100644
+--- a/proprietary/vendor/etc/wifi/wpa_supplicant_overlay.conf
++++ b/proprietary/vendor/etc/wifi/wpa_supplicant_overlay.conf
+@@ -2,3 +2,4 @@ p2p_no_group_iface=1
+ driver_param=use_p2p_group_interface=1
+ p2p_disabled=1
+ bss_no_flush_when_down=1
++wowlan_triggers=disconnect

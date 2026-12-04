@@ -1,0 +1,138 @@
+[
+  {
+    "path": "packages/modules/Wifi",
+    "upstream": "crdroidandroid/android_packages_modules_Wifi",
+    "base": "98177c3867e10bab36737e2c4d375be80459763f",
+    "revision": "22ad7257064e5ac77d301d957c23276ea48cfff5",
+    "bundle": "packages-modules-Wifi.bundle",
+    "sha256": "4693adb4f0786ac358bc701eb112a45b0dbc544ed6ba844d4192d02740287adb",
+    "files": {
+      "framework/java/android/net/wifi/WifiConfiguration.java": "a09e5913661d8ba6547c61714ea1a9c11d240ff675a761e9effe953290bc3101",
+      "service/java/com/android/server/wifi/WifiConfigurationUtil.java": "367f9ac66d59dd52c521867965b3666cf51d401be49c0455312d5a761f886cf2"
+    }
+  },
+  {
+    "path": "packages/apps/Settings",
+    "upstream": "crdroidandroid/android_packages_apps_Settings",
+    "base": "35c88afd1f1b8214253c5e6268d7dad605a4bae2",
+    "revision": "602ae3e28c21cb9271e9a52945b6df3acf034c85",
+    "bundle": "packages-apps-Settings.bundle",
+    "sha256": "e885a58a3f91976b4ee0a440259ca0a00c4a49b0b9a73acb179cd0daad388d63",
+    "files": {
+      "res/values/arrays.xml": "69c1addb334cccbfa4214b3ec5f8af599b9f1e7eb39e053558ecae489877ac6a",
+      "res/values/strings.xml": "57da051c89e30770b6a6793a8e243ee4a66b51be369442a48de7396ed5a450e4",
+      "res/xml/mobile_network_settings.xml": "a13999ba75cd4050e77a0fa2f7195540c9bf9436760d309418dc4b6cbfd0a1fb",
+      "src/com/android/settings/network/telephony/MobileNetworkSettings.java": "15cf69734f810fc08fc49e76311beda9eca719b252b3fe3aad3ede7335f11cf2",
+      "src/com/android/settings/network/telephony/NrAdvancedCallingPreferenceController.kt": "393c5c1a4c54c4ee2e13b15b623a1034be662eef9062d7cf7915244cb9f7fb0c",
+      "src/com/android/settings/network/telephony/NrStandalonePreferenceController.kt": "2e96b055df4b39c4ff28fabdfe9ca84178499f332daed165a75d26abdcbeb6af",
+      "src/com/android/settings/network/telephony/StandaloneRadioRepository.kt": "ef12f5c61c38dd8fe6cee091ab79fa9d05fe5d57c53501caf5d1f910adefac73",
+      "src/com/android/settings/network/telephony/VoNrRepository.kt": "d4d0859530abe2ea3d6551578b3cdd9df05ba25dbe835354103f37267ea6765d",
+      "src/com/android/settings/wifi/WifiConfigController.java": "3ef76289d4132aa5b6ea4ac2cda8aa200678793b54d0cca7376968cbd3c3d191",
+      "src/com/android/settings/wifi/WifiConfigController2.java": "36bea1497d10419d667782cbedad65921200aeb56d9a4a88bc8258aadd5714b7",
+      "src/com/android/settings/wifi/details2/WifiPrivacyPreferenceController2.java": "fb7528bed3b35c02b27d655dfb98c2815888d5d7685a304ae6f645cd8dd42cef",
+      "tests/robotests/src/com/android/settings/wifi/WifiConfigControllerTest.java": "ace37f436544d3075f298fff3198cf7ca69568cc5659bc36b990908c798bc0ad",
+      "tests/spa_unit/src/com/android/settings/network/telephony/NrAdvancedCallingPreferenceControllerTest.kt": "ed141c054a83b5a7b066c47246ffede3bb161ce0291e11b0790bb9390018e4b1",
+      "tests/spa_unit/src/com/android/settings/network/telephony/VoNrRepositoryTest.kt": "340efbc90563b9f157418495a1b095a8168a4a71de95bb69147a7642cc6af610"
+    }
+  },
+  {
+    "path": "build/soong",
+    "upstream": "crdroidandroid/android_build_soong",
+    "base": "c69c4dfcbbf2f14b22f8c7475b84a1b318590687",
+    "revision": "87d0bf32852f0fa005249b179f0b7d93d8e1cdd9",
+    "bundle": "build-soong.bundle",
+    "sha256": "20622bfd2622ec03a2f994d62a99d58411885cdeb256afee8f0ed2a0fd361c03",
+    "files": {
+      "scripts/check_boot_jars/package_allowed_list.txt": "ff1dcfc9195d5e23f54a91411d0bbe71de123b926c321baf148aa965d4490c38",
+      "scripts/gen_build_prop.py": "e814793c6b327ffcaf5b0c2a7b86196604af7de53e4d8f140e82deeb6453e0b1"
+    }
+  },
+  {
+    "path": "system/core",
+    "upstream": "crdroidandroid/android_system_core",
+    "base": "5247f33f4e9ebc8ce132ed170c6b9b9ba1cade59",
+    "revision": "a7df5e8fa8e3b6cd016627ceda6704ed224b83cc",
+    "bundle": "system-core.bundle",
+    "sha256": "7da73bd508cf637223b5e0f98534a37b7154c09b929fa874976facfdc2cb79a6",
+    "files": {
+      "init/Android.bp": "8099e80390c62dfacc5a98ab5ba2a470aec73e97b6589f2b98807f7ec02f7461"
+    },
+    "variants": [
+      "userdebug"
+    ]
+  },
+  {
+    "path": "lineage-sdk",
+    "upstream": "crdroidandroid/android_lineage-sdk",
+    "base": "f68b5640ae85a3b33e7654092fb3c943bc09eed6",
+    "revision": "decba66c32c2f7a312003c2eab9ae1a3aea9698b",
+    "bundle": "lineage-sdk.bundle",
+    "sha256": "97128e5574b50aa8efea1be062f027623dfc1bd949397dbe9b514caed7b70e33",
+    "files": {
+      "lineage/lib/main/java/org/lineageos/platform/internal/health/ChargingControlController.java": "b5d1863e9ada0976d56ea205f850f946645c91ff9afaae8b6983d1474dced9e3",
+      "lineage/lib/main/java/org/lineageos/platform/internal/health/FastChargeController.java": "58299446982c57c8aac6fbfaf79290da75de36aa2910b5853dda0f0f87bfb02a",
+      "lineage/lib/main/java/org/lineageos/platform/internal/health/ccprovider/ChargingControlProvider.java": "8d7f1d8d8f5e0aff9c087ec238aacf25c18d2f86fded33f285fe41c8e991c5bd",
+      "lineage/lib/main/java/org/lineageos/platform/internal/health/ccprovider/Limit.java": "3e41bec48e6b7051ed560d038ad146d08f904217ddeacc0a28e1adfa66d25e51"
+    }
+  },
+  {
+    "path": "packages/modules/Bluetooth",
+    "upstream": "crdroidandroid/android_packages_modules_Bluetooth",
+    "base": "f931ae142d015d9e73ab675687ee4f70b10f60b2",
+    "revision": "497a32802fc6c4ea7eedcacdb6b9ae2a60985815",
+    "bundle": "packages-modules-Bluetooth.bundle",
+    "sha256": "8a70b78f4a45ba099d944cb52414aa0ee0bde72ef774e9bb9f4669e7c3767ac4",
+    "files": {
+      "system/audio_hal_interface/aidl/client_interface_aidl.cc": "b3f2fcebd6b343f2d6cb5924e5a68bcc1849c8a98b5e50550882533e9cc3f1af",
+      "system/bta/Android.bp": "2c13a1578ba894f24634c3a4d94bf06f23027bfb71576ff71f45dacd364972cc",
+      "system/bta/include/bta_vap_server_api.h": "e20b56ab70726425e8154788b62362f76909392bdfc10071e9ec0a3b61a3bca9",
+      "system/bta/le_audio/audio_context_type_manager.cc": "5c55b5e557f4d7eb821e115b83f9dcdab7e37a81bc4bad11e33a4591161b1cb5",
+      "system/bta/le_audio/client.cc": "efa66ee47bff9737b940f1f9eb033b62bb0e9327e9e123fb4e604a23c8f54449",
+      "system/bta/le_audio/devices_test.cc": "71188edfd05a7b359d99220ae12424fd45fc996203840c8af6ed5de8cd33c506",
+      "system/bta/le_audio/le_audio_client_test.cc": "7be5e0607888d1d279d4bba451573095bf294f9d4b86a25a34efbd4249cb1bfb",
+      "system/bta/le_audio/mock_test_sync_main_handler.cc": "58accf31261c13daeb3078c310f1c6cb3aa5464f8b0d2ede436d5ef17a339647",
+      "system/bta/le_audio/mock_test_sync_main_handler.h": "dbbab26341505af5437ebe22425beb8f7e86fc1eb1a0f24f965fe6e54e13df1c",
+      "system/bta/le_audio/state_machine.cc": "16f1e564c5e4c517aff54e10a5ebaf7efd1201a96836dd0ad6faa74262276e55",
+      "system/bta/le_audio/state_machine_test.cc": "6ae7943cc337a73be7d3a45426266d9fde8ea24d80801f507a8c58c6eb31455d",
+      "system/bta/mock/mock_bta_vap_server.cc": "592927affa4cb332ebb83063436976f87cf7023870be02466be6c0791b63523b",
+      "system/bta/vap/vap_server.cc": "dfd04679b87bb18af930ae4ffd0e2ff0794100d1e1775dba4b2993a745cccfbc",
+      "system/bta/vap/vap_server_test.cc": "6a91976caace6a7b0bddd6c024054d45c2a1694c163e7a899973329dbf99bb83"
+    }
+  },
+  {
+    "path": "frameworks/av",
+    "upstream": "crdroidandroid/android_frameworks_av",
+    "base": "c1b90a5c5f9524527c0e78da627cfcf0c2771412",
+    "revision": "9333fc3b4afa7f8d1ec136638f90c45fbb328477",
+    "bundle": "frameworks-av.bundle",
+    "sha256": "c2a1f775902aa2066e9b1d91458b59ba8364faf0852bdf68487556f42d3872d2",
+    "files": {
+      "media/libaudiohal/impl/DeviceHalAidl.cpp": "35e03dcfea9aa971ee1c75318f635b0ed933c6d6c8463553b0351e12d115998f",
+      "media/libaudiohal/impl/Hal2AidlMapper.cpp": "e3e5f71213ac35ce9db605007b7a2fa5b577595ccb269dd2c60a730deb31f83d",
+      "media/libaudiohal/impl/Hal2AidlMapper.h": "a89580ccf149901c6eb99783d78e8b5971f544efe24799cad53542d4973fbe4a",
+      "media/libaudiohal/tests/CoreAudioHalAidl_test.cpp": "03bb0207bbb8a3b8e9fee18b257ed05619cc41fba645c6ecf9bd035f40f9b55f",
+      "services/audioflinger/PatchPanel.cpp": "3ceeea2a8eb15c4c94781f2c9ae5134c999a9b52268600a5a6bf644895fec47f",
+      "services/audiopolicy/managerdefault/AudioPolicyManager.cpp": "f12ee82f45d64af8fa19f9ff8e5cc147bb05a73f3571413077a4b1780fbcbe73"
+    }
+  },
+  {
+    "path": "frameworks/opt/telephony",
+    "upstream": "crdroidandroid/android_frameworks_opt_telephony",
+    "base": "3c170487f491c285b0447d4f7ff38ba37624e714"
+  },
+  {
+    "path": "packages/services/Telephony",
+    "upstream": "crdroidandroid/android_packages_services_Telephony",
+    "base": "f641f3e965542775dc523a9328d78fe16a3e76ed"
+  },
+  {
+    "path": "system/sepolicy",
+    "upstream": "crdroidandroid/android_system_sepolicy",
+    "base": "96cb3333cc4ff6f5a3811c8c84a0baca6a03cdb2"
+  },
+  {
+    "path": "packages/modules/Permission",
+    "upstream": "crdroidandroid/android_packages_modules_Permission",
+    "base": "6a48230452a7f839ee222ce4ee185046c7dd10b2"
+  }
+]
