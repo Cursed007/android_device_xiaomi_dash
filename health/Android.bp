@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_library_static {
+    name: "libdash_charging",
+    vendor: true,
+    cpp_std: "c++17",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    srcs: ["NodeIO.cpp", "ChargingLimit.cpp", "ChargingSpeed.cpp"],
+    export_include_dirs: ["."],
+}
+
+cc_binary {
+    name: "vendor.lineage.health-service.dash",
+    vendor: true,
+    relative_install_path: "hw",
+    cpp_std: "c++17",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    srcs: ["service.cpp"],
+    static_libs: ["libdash_charging"],
+    shared_libs: ["libbase", "libbinder_ndk", "libcutils", "vendor.lineage.health-V2-ndk"],
+    init_rc: ["vendor.lineage.health-service.dash.rc"],
+    vintf_fragments: ["vendor.lineage.health-service.dash.xml"],
+}

@@ -1,0 +1,10 @@
+# Each invocation samples one kernel value and publishes a nonce-bound reply.
+service dash-power-probe /system_ext/bin/dash-power-probe
+    class late_start
+    user nobody
+    group nobody
+    disabled
+    oneshot
+
+on property:sys.dash.power_probe.request=*
+    start dash-power-probe

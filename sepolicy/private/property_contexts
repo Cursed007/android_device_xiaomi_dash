@@ -6,3 +6,6 @@ ro.mi.os.                u:object_r:exported_system_prop:s0
 ro.miui.                 u:object_r:exported_system_prop:s0
 ro.product.marketname    u:object_r:build_prop:s0 exact string
 ro.product.mod_device    u:object_r:exported_default_prop:s0 exact string
+
+sys.dash.power_probe.request u:object_r:dash_power_probe_request_prop:s0 exact string
+sys.dash.power_probe.reply   u:object_r:dash_power_probe_reply_prop:s0 exact string

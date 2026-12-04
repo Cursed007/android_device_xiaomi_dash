@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+service vendor.lineage-health /vendor/bin/hw/vendor.lineage.health-service.dash
+    class hal
+    user system
+    group system
+    interface aidl vendor.lineage.health.IChargingControl/default
+    interface aidl vendor.lineage.health.IFastCharge/default

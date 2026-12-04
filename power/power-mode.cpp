@@ -8,10 +8,12 @@
 #include <aidl/vendor/xiaomi/hw/touchfeature/ITouchFeature.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/unique_fd.h>
 #include <android/binder_manager.h>
 
-#include <mutex>
+#include <fcntl.h>
 #include <string>
+#include <unistd.h>
 #include <sys/ioctl.h>
 
 #define CMD_DATA_BUF_SIZE 256
@@ -47,14 +49,8 @@ using ::aidl::android::hardware::power::Mode;
 using ::aidl::vendor::xiaomi::hw::touchfeature::ITouchFeature;
 
 static std::shared_ptr<ITouchFeature> getTouchFeatureService() {
-  static std::mutex service_mutex;
-  static std::shared_ptr<ITouchFeature> service;
-
-  std::lock_guard<std::mutex> lock(service_mutex);
-  if (service != nullptr) {
-    return service;
-  }
-
+  // Resolve each request so a restarted service receives the latest GAME/HTSR state.
+  // checkService is nonblocking; never retain a failed or replaced interface.
   ndk::SpAIBinder binder(AServiceManager_checkService(
       "vendor.xiaomi.hw.touchfeature.ITouchFeature/default"));
   if (!binder.get()) {
@@ -62,7 +58,7 @@ static std::shared_ptr<ITouchFeature> getTouchFeatureService() {
     return nullptr;
   }
 
-  service = ITouchFeature::fromBinder(binder);
+  auto service = ITouchFeature::fromBinder(binder);
   if (service == nullptr) {
     LOG(ERROR) << "Failed to convert touchfeature binder to interface";
   }
@@ -84,16 +80,25 @@ bool isDeviceSpecificModeSupported(Mode type, bool* _aidl_return) {
 bool setDeviceSpecificMode(Mode type, bool enabled) {
     switch (type) {
         case Mode::DOUBLE_TAP_TO_WAKE: {
-            int fd = open(TOUCH_DEV_PATH, O_RDWR);
-            ioctl(fd, TOUCH_IOC_SELECT_TOUCH_ID, TOUCH_ID);
+            ::android::base::unique_fd fd(open(TOUCH_DEV_PATH, O_RDWR | O_CLOEXEC));
+            if (fd.get() < 0) {
+                PLOG(ERROR) << "Failed to open touch device for DT2W";
+                return false;
+            }
+            if (ioctl(fd.get(), TOUCH_IOC_SELECT_TOUCH_ID, TOUCH_ID) < 0) {
+                PLOG(ERROR) << "Failed to select touch device for DT2W";
+                return false;
+            }
             touch_data data = {};
             data.touch_id = TOUCH_ID;
             data.cmd = SET_CUR_VALUE;
             data.mode = TOUCH_DOUBLETAP_MODE;
             data.data_len = 1;
             data.data_buf[0] = enabled ? 1 : 0;
-            ioctl(fd, TOUCH_IOC_COMMON_DATA, &data);
-            close(fd);
+            if (ioctl(fd.get(), TOUCH_IOC_COMMON_DATA, &data) < 0) {
+                PLOG(ERROR) << "Failed to set DT2W";
+                return false;
+            }
             return true;
         }
         case Mode::GAME: {

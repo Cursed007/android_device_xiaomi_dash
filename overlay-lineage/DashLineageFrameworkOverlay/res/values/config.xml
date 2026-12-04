@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The kernel exposes a fixed five-point recharge margin. -->
+    <integer name="config_chargingControlBatteryRechargeMargin">5</integer>
+    <!-- The selected SDK defaults to the last supported array entry. -->
+    <string name="charging_speed_fast">Balanced</string>
+    <string name="charging_speed_super_fast">Top speed</string>
+    <string-array name="charging_speed_entries" translatable="false">
+        <item>@string/charging_speed_super_fast</item>
+        <item>@string/charging_speed_fast</item>
+    </string-array>
+    <string-array name="charging_speed_values" translatable="false">
+        <item>4</item>
+        <item>2</item>
+    </string-array>
+</resources>

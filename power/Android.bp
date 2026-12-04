@@ -15,3 +15,11 @@ cc_library_static {
         "libbinder_ndk",
     ],
 }
+
+cc_binary {
+    name: "dash-power-probe",
+    system_ext_specific: true,
+    srcs: ["clamp-probe.cpp"],
+    init_rc: ["dash-power-probe.rc"],
+    shared_libs: ["libbase"],
+}

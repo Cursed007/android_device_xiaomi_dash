@@ -1,0 +1,15 @@
+# Parts can request one measurement. Only this fixed-path helper publishes replies.
+system_internal_prop(dash_power_probe_request_prop)
+system_internal_prop(dash_power_probe_reply_prop)
+
+type dash_power_probe, domain, coredomain;
+type dash_power_probe_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(dash_power_probe)
+
+get_prop(dash_power_probe, dash_power_probe_request_prop)
+set_prop(dash_power_probe, dash_power_probe_reply_prop)
+allow dash_power_probe cgroup:dir search;
+allow dash_power_probe cgroup:file { open read getattr };
+
+set_prop(parts_app, dash_power_probe_request_prop)
+get_prop(parts_app, dash_power_probe_reply_prop)

@@ -20,3 +20,6 @@ vendor_restricted_prop(vendor_mtdservice_prop)
 vendor_public_prop(vendor_panel_info_prop)
 vendor_restricted_prop(vendor_touch_hostprocess_prop)
 vendor_restricted_prop(vendor_touchfeature_prop)
+
+# Development activation gate for the speed adapter
+vendor_internal_prop(vendor_dash_charging_prop)
