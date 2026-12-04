@@ -19,13 +19,17 @@ import android.os.SystemProperties
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
-import androidx.core.os.postDelayed
 
 class ColorService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var ambientConfig: AmbientDisplayConfiguration
     private var isDozing = false
+    private var destroyed = false
+    private val restoreColorMode = Runnable {
+        if (DEBUG) Log.d(TAG, "Was in AOD, restore color mode")
+        setCurrentColorMode()
+    }
 
     private val settingObserver =
         object : ContentObserver(handler) {
@@ -38,16 +42,14 @@ class ColorService : Service() {
     private val screenStateReceiver =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
+                if (destroyed) return
                 if (DEBUG) Log.d(TAG, "onReceive: ${intent.action}")
                 when (intent.action) {
                     Intent.ACTION_SCREEN_ON -> {
                         if (isDozing) {
                             isDozing = false
-                            handler.removeCallbacksAndMessages(null)
-                            handler.postDelayed(100) {
-                                if (DEBUG) Log.d(TAG, "Was in AOD, restore color mode")
-                                setCurrentColorMode()
-                            }
+                            handler.removeCallbacks(restoreColorMode)
+                            handler.postDelayed(restoreColorMode, 100)
                         }
                     }
                     Intent.ACTION_SCREEN_OFF -> {
@@ -61,7 +63,7 @@ class ColorService : Service() {
                          * thus reducing power consumption.
                          */
                         isDozing = true
-                        handler.removeCallbacksAndMessages(null)
+                        handler.removeCallbacks(restoreColorMode)
                         if (DEBUG) Log.d(TAG, "Entered AOD, set color mode to standard")
                         ColorMode.STANDARD.setCurrent()
                     }
@@ -95,6 +97,9 @@ class ColorService : Service() {
 
     override fun onDestroy() {
         if (DEBUG) Log.d(TAG, "onDestroy")
+        destroyed = true
+        handler.removeCallbacksAndMessages(null)
+        DisplayFeatureWrapper.clear()
         contentResolver.unregisterContentObserver(settingObserver)
         unregisterReceiver(screenStateReceiver)
         super.onDestroy()
@@ -103,6 +108,7 @@ class ColorService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     private fun setCurrentColorMode() {
+        if (destroyed) return
         if (isDozing) {
             if (DEBUG) Log.d(TAG, "setCurrentColorMode: skip in AOD")
             return
@@ -140,10 +146,11 @@ class ColorService : Service() {
 
         fun setCurrent() {
             if (DEBUG) Log.d(TAG, "set current mode $this")
-            DisplayFeatureWrapper.setFeature(mode, value, cookie)
+            val features = mutableListOf(Triple(mode, value, cookie))
             if (isExpert) {
-                DisplayFeatureWrapper.setFeature(EXPERT_MODE, EXPERT_VALUE, EXPERT_COOKIE)
+                features.add(Triple(EXPERT_MODE, EXPERT_VALUE, EXPERT_COOKIE))
             }
+            DisplayFeatureWrapper.setFeatures(features)
         }
 
         companion object {

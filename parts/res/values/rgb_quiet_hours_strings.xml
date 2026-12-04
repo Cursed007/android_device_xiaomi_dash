@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 DashROM contributors
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="light_quiet_hours_title">Quiet hours</string>
+    <string name="light_quiet_hours_enable_title">Pause back light effects</string>
+    <string name="light_quiet_hours_summary">Turn off decorative lights during these local hours. Matching start and end times leave lights unpaused.</string>
+    <string name="light_quiet_hours_start_title">Start time</string>
+    <string name="light_quiet_hours_end_title">End time</string>
+</resources>

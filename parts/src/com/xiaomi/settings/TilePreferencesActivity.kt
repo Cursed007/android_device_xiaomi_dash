@@ -6,22 +6,22 @@
 package com.xiaomi.settings
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
+import com.xiaomi.settings.light.BacklightTileService
+import com.xiaomi.settings.light.LightSettingsActivity
 
-/**
- * SystemUI resolves this activity for ACTION_QS_TILE_PREFERENCES when a tile
- * from this package is long-pressed. Without it the fallback is app info.
- * Both QS tiles (HTSR and backlight) are configured in Display settings.
- */
 class TilePreferencesActivity : Activity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        startActivity(
-            Intent(Settings.ACTION_DISPLAY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
+        val tile = intent.getParcelableExtra(Intent.EXTRA_COMPONENT_NAME, ComponentName::class.java)
+        val destination = if (tile == ComponentName(this, BacklightTileService::class.java)) {
+            LightSettingsActivity::class.java
+        } else {
+            DashPartsActivity::class.java
+        }
+        startActivity(Intent(this, destination))
         finish()
     }
 }

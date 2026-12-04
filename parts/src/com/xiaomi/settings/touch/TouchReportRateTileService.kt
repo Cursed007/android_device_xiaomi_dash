@@ -11,7 +11,6 @@ import android.content.Context
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
-import android.os.UserHandle
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -71,26 +70,11 @@ class TouchReportRateTileService : TileService() {
             refresh()
             return
         }
-        val forced = isForced()
+        val forced = TouchReportRateService.isForced(this)
         if (DEBUG) Log.d(TAG, "onClick: forced=$forced")
-        Settings.System.putIntForUser(
-            contentResolver,
-            TouchReportRateService.SETTING_KEY,
-            if (forced) 0 else 1,
-            UserHandle.USER_CURRENT,
-        )
-        // User just tapped the tile — apply immediately.
-        TouchReportRateService.applyReportRate(this)
+        TouchReportRateService.setForced(this, !forced)
         refresh()
     }
-
-    private fun isForced(): Boolean =
-        Settings.System.getIntForUser(
-            contentResolver,
-            TouchReportRateService.SETTING_KEY,
-            1,
-            UserHandle.USER_CURRENT,
-        ) == 1
 
     private fun refresh() {
         qsTile?.let {
@@ -98,7 +82,7 @@ class TouchReportRateTileService : TileService() {
                 it.state = Tile.STATE_UNAVAILABLE
                 it.subtitle = getString(R.string.touch_tile_gaming)
             } else {
-                val forced = isForced()
+                val forced = TouchReportRateService.isForced(this)
                 it.state = if (forced) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
                 it.subtitle =
                     if (forced) getString(R.string.touch_tile_forced)

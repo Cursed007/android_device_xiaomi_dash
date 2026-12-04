@@ -12,21 +12,11 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
-import android.os.UserHandle
-import android.provider.Settings
 import android.util.Log
 
 /**
- * Exposes forced HTSR as a pure inline switch (Settings Injection v2).
- *
- * This is a [ProviderTile], not an [android.app.Activity] tile, so the
- * dashboard renders a plain [androidx.preference.SwitchPreferenceCompat]
- * with no chevron or divider — like the neighboring toggles. The wire
- * protocol mirrors AOSP SettingsLib (getEntryData / isChecked /
- * onCheckedChanged) by hand so no SettingsLib drawer dependency is needed.
- *
- * Persistence across reboot and screen-off is always on (no toggle):
- * [TouchReportRateService] restores on boot and screen-on.
+ * Keeps the original HTSR provider URI and SettingsLib switch protocol available
+ * to existing callers after moving the visible control into Dash Parts.
  */
 class HtsrSwitchProvider : ContentProvider() {
 
@@ -46,17 +36,17 @@ class HtsrSwitchProvider : ContentProvider() {
             if (!key.isNullOrEmpty() && key != ENTRY_KEY) return checkedError()
             return when (method) {
                 METHOD_IS_CHECKED ->
-                    Bundle().apply { putBoolean(EXTRA_CHECKED, isForced(ctx)) }
+                    Bundle().apply { putBoolean(EXTRA_CHECKED, TouchReportRateService.isForced(ctx)) }
                 else -> {
                     val ok =
                         runCatching {
-                            applyFlip(ctx, extras?.getBoolean(EXTRA_CHECKED) ?: !isForced(ctx))
-                        }.onFailure { e -> Log.w(TAG, "flip failed", e) }.isSuccess
+                            val checked = extras?.getBoolean(EXTRA_CHECKED) ?: !TouchReportRateService.isForced(ctx)
+                            TouchReportRateService.setForced(ctx, checked)
+                        }.onFailure { e -> Log.w(TAG, "flip failed", e) }.getOrDefault(false)
                     Bundle().apply { putBoolean(EXTRA_ERROR, !ok) }
                 }
             }
         }
-        val ctx = context ?: return null
         // Settings omits the keyhint on the list call; keyed calls carry it.
         val key = extras?.getString(KEY_HINT)
         if (!key.isNullOrEmpty() && key != ENTRY_KEY) return null
@@ -64,26 +54,26 @@ class HtsrSwitchProvider : ContentProvider() {
             METHOD_GET_ENTRY_DATA ->
                 if (key.isNullOrEmpty()) {
                     Bundle().apply {
-                        putParcelableArrayList(EXTRA_ENTRY_DATA, arrayListOf(entryBundle(ctx)))
+                        putParcelableArrayList(EXTRA_ENTRY_DATA, arrayListOf(entryBundle()))
                     }
                 } else {
-                    entryBundle(ctx)
+                    entryBundle()
                 }
             // Legacy fallback, kept since TileUtils queries it when
             // getEntryData returns null.
             METHOD_GET_SWITCH_DATA ->
                 if (key.isNullOrEmpty()) {
                     Bundle().apply {
-                        putParcelableArrayList(EXTRA_SWITCH_DATA, arrayListOf(entryBundle(ctx)))
+                        putParcelableArrayList(EXTRA_SWITCH_DATA, arrayListOf(entryBundle()))
                     }
                 } else {
-                    entryBundle(ctx)
+                    entryBundle()
                 }
             else -> null
         }
     }
 
-    private fun entryBundle(ctx: Context): Bundle =
+    private fun entryBundle(): Bundle =
         Bundle().apply {
             putString(EXTRA_CATEGORY, CATEGORY_DISPLAY)
             putInt(META_ORDER, ORDER)
@@ -92,18 +82,6 @@ class HtsrSwitchProvider : ContentProvider() {
             putInt(META_SUMMARY, com.xiaomi.settings.R.string.touch_row_summary)
             putString(META_SWITCH_URI, BASE_URI.toString())
         }
-
-    private fun applyFlip(ctx: Context, checked: Boolean) {
-        if (DEBUG) Log.d(TAG, "flip: $checked")
-        Settings.System.putIntForUser(
-            ctx.contentResolver,
-            TouchReportRateService.SETTING_KEY,
-            if (checked) 1 else 0,
-            UserHandle.USER_CURRENT,
-        )
-        // User just flipped the switch — apply immediately.
-        TouchReportRateService.applyReportRate(ctx)
-    }
 
     override fun query(
         uri: Uri,
@@ -128,7 +106,6 @@ class HtsrSwitchProvider : ContentProvider() {
 
     companion object {
         private const val TAG = "HtsrSwitch"
-        private val DEBUG = Log.isLoggable(TAG, Log.DEBUG)
 
         const val AUTHORITY = "com.xiaomi.settings.touch"
         const val ENTRY_KEY = "htsr"
@@ -153,14 +130,6 @@ class HtsrSwitchProvider : ContentProvider() {
         private const val META_SUMMARY = "com.android.settings.summary"
         private const val META_SWITCH_URI = "com.android.settings.switch_uri"
 
-        private fun isForced(ctx: Context): Boolean =
-            Settings.System.getIntForUser(
-                ctx.contentResolver,
-                TouchReportRateService.SETTING_KEY,
-                1,
-                UserHandle.USER_CURRENT,
-            ) == 1
-
         private fun checkedError(): Bundle = Bundle().apply { putBoolean(EXTRA_ERROR, true) }
 
         @Volatile
@@ -172,7 +141,7 @@ class HtsrSwitchProvider : ContentProvider() {
             // is static; notifying it would rebind the whole row and blink.
             // Dedupe: a flip fires putInt (service observer) + direct apply;
             // without this the row refreshes twice and flickers.
-            val checked = isForced(ctx)
+            val checked = TouchReportRateService.isForced(ctx)
             if (lastNotifiedChecked == checked) return
             lastNotifiedChecked = checked
             ctx.contentResolver.notifyChange(

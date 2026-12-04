@@ -13,6 +13,27 @@
         android:defaultValue="false" />
 
     <PreferenceCategory
+        android:key="light_category_quiet_hours"
+        android:title="@string/light_quiet_hours_title"
+        android:dependency="light_enable">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="light_quiet_hours_enable"
+            android:title="@string/light_quiet_hours_enable_title"
+            android:summary="@string/light_quiet_hours_summary"
+            android:defaultValue="false" />
+        <com.xiaomi.settings.light.RgbTimePreference
+            android:key="light_quiet_hours_start"
+            android:title="@string/light_quiet_hours_start_title"
+            android:dependency="light_quiet_hours_enable"
+            android:defaultValue="1320" />
+        <com.xiaomi.settings.light.RgbTimePreference
+            android:key="light_quiet_hours_end"
+            android:title="@string/light_quiet_hours_end_title"
+            android:dependency="light_quiet_hours_enable"
+            android:defaultValue="420" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="light_category_controls"
         android:title="@string/led_controls_title"
         android:dependency="light_enable">

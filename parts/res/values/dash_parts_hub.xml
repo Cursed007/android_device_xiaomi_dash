@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dash_parts_battery_performance">Battery and performance</string>
+    <string name="dash_parts_profiles_summary">Choose how your phone balances speed and battery life</string>
+    <string name="dash_parts_lights_touch">Lights and touch</string>
+    <string name="dash_parts_lights_summary">Rear light effects for calls, notifications and charging</string>
+    <string name="dash_parts_touch_title">High touch sampling rate</string>
+    <string name="dash_parts_touch_summary">Use 240 Hz in all apps. When off, only games use the higher rate.</string>
+</resources>

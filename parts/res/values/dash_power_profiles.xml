@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_power_profile_title">Power profiles</string>
+    <string name="dash_power_eco">Eco</string>
+    <string name="dash_power_eco_summary">Limits peak CPU speeds to save battery.</string>
+    <string name="dash_power_balanced">Balanced</string>
+    <string name="dash_power_balanced_summary">Uses the standard CPU settings for everyday use.</string>
+    <string name="dash_power_performance">Performance</string>
+    <string name="dash_power_performance_summary">Raises minimum CPU speeds and prioritizes foreground apps.</string>
+    <string name="dash_power_option_status">%1$s\n%2$s</string>
+    <string name="dash_power_waiting">Waiting to send your selection.</string>
+    <string name="dash_power_unavailable">Couldn’t reach the power service. Retrying automatically.</string>
+    <string name="dash_power_checking">Checking system limits…</string>
+    <string name="dash_power_matched">Verified against current system limits.</string>
+    <string name="dash_power_different">Current limits differ. Heat or system activity can change them.</string>
+    <string name="dash_power_unreadable">Couldn’t verify all system limits.</string>
+    <string name="dash_power_selection_unknown">Couldn’t read the selected profile.</string>
+    <string name="dash_power_owner_only">%1$s Only the device owner can change this setting.</string>
+    <string name="dash_power_save_failed">Couldn’t save the profile</string>
+</resources>

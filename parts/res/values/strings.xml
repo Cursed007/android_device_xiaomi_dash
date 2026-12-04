@@ -5,7 +5,10 @@
 -->
 <resources>
     <!-- App Name -->
-    <string name="app_name">Xiaomi Parts</string>
+    <string name="app_name">Dash Parts</string>
+    <string name="dash_parts_summary">Charging, power profiles, lights, and touch</string>
+    <string name="dash_parts_lights">Lights</string>
+    <string name="dash_parts_display_touch">Display and touch</string>
 
     <!-- Touch settings -->
     <string name="touch_title">High Touch Sampling Rate</string>

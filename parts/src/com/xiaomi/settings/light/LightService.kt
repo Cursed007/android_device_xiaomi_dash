@@ -5,6 +5,7 @@
 
 package com.xiaomi.settings.light
 
+import android.app.AlarmManager
 import android.app.KeyguardManager
 import android.app.Service
 import android.app.AppOpsManager
@@ -27,6 +28,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.os.UserHandle
 import android.provider.Settings
 import android.telephony.TelephonyCallback
@@ -34,6 +36,7 @@ import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.touch.GameState
+import java.time.ZonedDateTime
 import java.util.Arrays
 import java.util.concurrent.Executor
 import kotlin.math.abs
@@ -157,19 +160,94 @@ class LightService : Service() {
     private var visualizer: Visualizer? = null
     @Volatile private var isVisualizerActive = false
 
+    // Keep output ownership separate from FFT/beat-data callbacks during native release.
+    private val effectsLock = Any()
     private var wakeLock: PowerManager.WakeLock? = null
+    private var notificationDeadlineMs = 0L
+    private lateinit var quietHours: RgbQuietHours
+    private var quietBoundaryAlarm: AlarmManager.OnAlarmListener? = null
+    private var quietClockRegistered = false
+
+    private val quietClockReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            ledHandler?.post { if (isServiceRunning) refreshQuietHours() }
+        }
+    }
+
+    @Synchronized
+    private fun updateQuietClockReceiver(enabled: Boolean) {
+        val register = enabled && isServiceRunning
+        if (register == quietClockRegistered) return
+        if (register) {
+            registerReceiver(quietClockReceiver, IntentFilter().apply {
+                addAction(Intent.ACTION_TIME_CHANGED)
+                addAction(Intent.ACTION_TIMEZONE_CHANGED)
+                addAction(Intent.ACTION_CONFIGURATION_CHANGED)
+            }, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            unregisterReceiver(quietClockReceiver)
+        }
+        quietClockRegistered = register
+    }
+
+    private fun refreshQuietHours() {
+        if (!isServiceRunning) return
+        val master = sharedPreferences.getBoolean("light_enable", false)
+        val enabled = sharedPreferences.getBoolean(RgbQuietHours.ENABLED_KEY, false)
+        val start = sharedPreferences.getInt(RgbQuietHours.START_KEY, RgbQuietHours.DEFAULT_START)
+        val end = sharedPreferences.getInt(RgbQuietHours.END_KEY, RgbQuietHours.DEFAULT_END)
+        updateQuietClockReceiver(master && enabled && start != end)
+        quietHours.update(master, enabled, start, end)
+    }
+
+    private fun isDecorativeSuppressed(): Boolean =
+        !isServiceRunning || !sharedPreferences.getBoolean("light_enable", false) ||
+            !::quietHours.isInitialized || quietHours.isSuppressed()
+
+    private fun createNotificationWakeLock(): PowerManager.WakeLock? {
+        return getSystemService(PowerManager::class.java)
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightService:NotificationPulse")
+            ?.apply {
+                // One service-owned pulse window, including framework timeout release.
+                setReferenceCounted(false)
+            }
+    }
+
+    @Synchronized
+    private fun releaseNotificationWakeLock() {
+        if (wakeLock?.isHeld == true) wakeLock?.release()
+    }
+
+    /** Suppressed notifications expire here; they must never be replayed after quiet hours. */
+    @Synchronized
+    private fun clearNotificationPulse() {
+        notificationDeadlineMs = 0L
+        isNotificationPulsing = false
+        isDynamicNotification = false
+        notificationDeferred = false
+        pulseYielded = false
+        mainHandler.removeCallbacks(notificationTimeoutRunnable)
+        ledHandler?.removeCallbacks(pulseRestartRunnable)
+        releaseNotificationWakeLock()
+    }
+
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val mainExecutor = Executor { mainHandler.post(it) }
-    private val notificationTimeoutRunnable = Runnable {
-        Log.i(TAG, "Notification pulse timeout reached")
+    private val notificationTimeoutRunnable = Runnable { finishNotificationPulse() }
+
+    @Synchronized
+    private fun finishNotificationPulse() {
+        // removeCallbacks cannot recall a timeout already dispatched by the main looper.
+        // A renewed pulse owns a later monotonic deadline and the same binary wake lock.
+        if (!isServiceRunning || !isNotificationPulsing || notificationDeferred ||
+            SystemClock.elapsedRealtime() < notificationDeadlineMs) return
+        notificationDeadlineMs = 0L
         isNotificationPulsing = false
         isDynamicNotification = false
         notificationDeferred = false
         postUpdateLedState()
-        if (wakeLock?.isHeld == true) {
-            wakeLock?.release()
-        }
+        releaseNotificationWakeLock()
     }
 
     private val musicStopConfirm = Runnable {
@@ -218,7 +296,7 @@ class LightService : Service() {
     private val pulseRestartRunnable =
         object : Runnable {
             override fun run() {
-                if (!pulseYielded) return
+                if (!pulseYielded || isDecorativeSuppressed()) return
                 // Still on the lockscreen and the new track has not started:
                 // keep the effect with Pulse; the PLAYING callback re-arms us.
                 if (pulseOwnsVisualizer() && !isMusicPlayingNow(null)) return
@@ -263,14 +341,17 @@ class LightService : Service() {
         if (!pulseOwnsVisualizer()) return
         pulseYielded = true
         pulseRestartAttempts = 0
-        ledHandler?.post {
-            if (isVisualizerActive) {
-                Log.i(TAG, "Track transition: yielding LED visualizer to Pulse")
-                stopVisualizer()
-                LedManager.turnOff()
-            }
-            schedulePulseRestart()
+        ledHandler?.post { yieldVisualizerToPulse() }
+    }
+
+    private fun yieldVisualizerToPulse(): Unit = synchronized(effectsLock) {
+        if (!isServiceRunning) return
+        if (isVisualizerActive) {
+            Log.i(TAG, "Track transition: yielding LED visualizer to Pulse")
+            stopVisualizer()
+            LedManager.turnOff()
         }
+        schedulePulseRestart()
     }
 
     /**
@@ -278,10 +359,12 @@ class LightService : Service() {
      * notification. Kept separate from [onStartCommand] so a deferred
      * notification can start its window the moment the strip frees up.
      */
+    @Synchronized
     private fun startPulseWindow() {
-        if (wakeLock?.isHeld == false) {
-            wakeLock?.acquire(6000)
-        }
+        if (isDecorativeSuppressed()) return
+        // A new pulse replaces the binary lock's timeout instead of adding another reference.
+        wakeLock?.acquire(6000)
+        notificationDeadlineMs = SystemClock.elapsedRealtime() + 5000L
         isNotificationPulsing = true
         mainHandler.removeCallbacks(notificationTimeoutRunnable)
         mainHandler.postDelayed(notificationTimeoutRunnable, 5000)
@@ -298,6 +381,9 @@ class LightService : Service() {
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
+            RgbQuietHours.ENABLED_KEY, RgbQuietHours.START_KEY, RgbQuietHours.END_KEY -> {
+                ledHandler?.post { refreshQuietHours() }
+            }
             "light_enable",
             "light_music_enable",
             "light_game_mode_enable",
@@ -318,6 +404,7 @@ class LightService : Service() {
             "light_charging_mode",
             "light_dynamic_notifications_enable" -> {
                 Log.i(TAG, "Preference changed: $key")
+                if (key == "light_enable") ledHandler?.post { refreshQuietHours() }
                 if (key == "light_music_enable" || key == "light_music_apps") {
                     checkMusicState()
                 }
@@ -349,7 +436,8 @@ class LightService : Service() {
      * slider changes that answer - only its intensity or rate. Re-running it
      * per drag step is what made the backlight thrash.
      */
-    private fun onLedScaleChanged(key: String) {
+    private fun onLedScaleChanged(key: String): Unit = synchronized(effectsLock) {
+        if (!isServiceRunning) return
         when (key) {
             // Read by sweepCycleMs() on every sweep tick, so it retunes live.
             "light_gradient_speed" ->
@@ -622,8 +710,7 @@ class LightService : Service() {
         cameraManager = getSystemService(CameraManager::class.java)
         keyguardManager = getSystemService(KeyguardManager::class.java)
         mediaSessionManager = getSystemService(MediaSessionManager::class.java)
-        wakeLock = getSystemService(PowerManager::class.java)
-            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LightService:NotificationPulse")
+        wakeLock = createNotificationWakeLock()
 
         telephonyRegistered = tryRegisterTelephony(verbose = true)
         cameraRegistered = tryRegisterCamera(verbose = true)
@@ -640,6 +727,42 @@ class LightService : Service() {
         ledHandler = Handler(ledHandlerThread!!.looper)
 
         isServiceRunning = true
+        LedManager.setSuppressed(true)
+        val alarms = getSystemService(AlarmManager::class.java)
+        quietHours = RgbQuietHours(
+            now = { ZonedDateTime.now() },
+            schedule = { at, callback ->
+                val listener = AlarmManager.OnAlarmListener { callback() }
+                quietBoundaryAlarm = listener
+                // API 37's listener form needs no PendingIntent/exact-alarm permission.
+                // Its lifetime is this existing service; onDestroy cancels it.
+                runCatching {
+                    checkNotNull(alarms).setExactAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP, at, "DashRgbQuietHours",
+                        Executor { command -> ledHandler?.post(command) }, listener,
+                    )
+                }.onFailure { error ->
+                    Log.e(TAG, "Quiet-hours alarm unavailable; decorative lights paused", error)
+                }.isSuccess
+            },
+            cancelAlarm = {
+                quietBoundaryAlarm?.let { alarms?.cancel(it) }
+                quietBoundaryAlarm = null
+            },
+            onChanged = {
+                ledHandler?.post {
+                    if (isServiceRunning) {
+                        if (!quietHours.isSuppressed()) {
+                            refreshGameState()
+                            checkMusicState()
+                        }
+                        updateLedState()
+                    }
+                }
+            },
+        )
+        // Initialize the policy before onStartCommand can receive the first notification.
+        refreshQuietHours()
 
         try {
             val sessions = mediaSessionManager?.getActiveSessions(null)
@@ -661,32 +784,32 @@ class LightService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == "ACTION_PULSE_NOTIFICATION") {
-            Log.i(TAG, "Received ACTION_PULSE_NOTIFICATION")
-            isDynamicNotification = intent.getBooleanExtra("dynamic", false)
-            // Rhythmic mode outranks notifications. Hold this one until the
-            // strip is free instead of interrupting the beat; updateLedState
-            // releases it as soon as playback stops.
-            notificationDeferred = gameOwnsLed() || musicOwnsLed()
-            if (notificationDeferred) {
-                isNotificationPulsing = true
-                Log.i(TAG, "Notification deferred: game/music mode active")
-            } else {
-                // Always refresh (not just on the false->true transition) so
-                // that dynamic notifications re-roll a fresh top/bottom color
-                // pair on every new notification, even while still pulsing.
-                startPulseWindow()
+        // Check receipt as well as dispatch time: a delayed handler must not replay a quiet-time alert.
+        val notification = intent?.action == "ACTION_PULSE_NOTIFICATION" && !isDecorativeSuppressed()
+        val dynamic = intent?.getBooleanExtra("dynamic", false) ?: false
+        ledHandler?.post {
+            if (!isServiceRunning) return@post
+            if (notification && !isDecorativeSuppressed()) {
+                isDynamicNotification = dynamic
+                // Preserve existing rhythmic priority; quiet time never queues a pulse.
+                notificationDeferred = gameOwnsLed() || musicOwnsLed()
+                if (notificationDeferred) {
+                    isNotificationPulsing = true
+                } else {
+                    startPulseWindow()
+                }
             }
-            postUpdateLedState()
-        } else {
-            postUpdateLedState()
+            updateLedState()
         }
         return START_STICKY
     }
 
     override fun onDestroy() {
         Log.i(TAG, "onDestroy: stopping service")
-        isServiceRunning = false
+        shutdownEffects()
+        if (::quietHours.isInitialized) quietHours.stop()
+        updateQuietClockReceiver(false)
+        ledHandler?.removeCallbacksAndMessages(null)
         runCatching { telephonyManager?.unregisterTelephonyCallback(telephonyCallback) }
         runCatching { cameraManager?.unregisterAvailabilityCallback(cameraCallback) }
         runCatching { appOpsManager?.stopWatchingActive(cameraOpListener) }
@@ -702,13 +825,21 @@ class LightService : Service() {
 
         visualizerHandlerThread?.quitSafely()
         ledHandlerThread?.quitSafely()
-        stopVisualizer()
-        LedManager.turnOff()
         synchronized(cameraOpLock) {
             activeCameras.clear()
             cameraOpUsers.clear()
         }
         super.onDestroy()
+    }
+
+    /** The same output monitor covers transitions and final teardown, including in-flight frames. */
+    private fun shutdownEffects(): Unit = synchronized(effectsLock) {
+        if (!isServiceRunning) return
+        isServiceRunning = false
+        clearNotificationPulse()
+        LedManager.setSuppressed(true)
+        stopVisualizer()
+        LedManager.turnOff()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -821,7 +952,7 @@ class LightService : Service() {
             // stop while rhythm should still own the strip.
             val rhythmActive =
                 (gameOwnsLed() && audioManager?.isMusicActive == true) || musicOwnsLed()
-            if (!pulseYielded && rhythmActive &&
+            if (!isDecorativeSuppressed() && !pulseYielded && rhythmActive &&
                 (!isVisualizerActive ||
                     android.os.SystemClock.uptimeMillis() - lastFftMs > VIZ_STALE_MS)
             ) {
@@ -980,9 +1111,11 @@ class LightService : Service() {
         return onset
     }
 
-    private val vizUpdate = Runnable {
+    private val vizUpdate = Runnable { applyVisualizerFrame() }
+
+    private fun applyVisualizerFrame(): Unit = synchronized(effectsLock) {
         vizPending = false
-        if (pendingVizGeneration != vizGeneration || !isVisualizerActive) return@Runnable
+        if (pendingVizGeneration != vizGeneration || !isVisualizerActive || isDecorativeSuppressed()) return
         val onset = consumeOnset()
         val brightness = pendingBrightness
         LedManager.setVisualizerActive()
@@ -1015,8 +1148,8 @@ class LightService : Service() {
         LedManager.setVisualizerBrightness(brightness)
     }
 
-    private fun startVisualizer() {
-        if (isVisualizerActive) return
+    private fun startVisualizer(): Unit = synchronized(effectsLock) {
+        if (isVisualizerActive || isDecorativeSuppressed()) return
         Log.i(TAG, "startVisualizer")
         vizGeneration++
         lastBeatColorHex = ""
@@ -1142,24 +1275,25 @@ class LightService : Service() {
         }
     }
 
-    private fun stopVisualizer() {
+    private fun stopVisualizer(): Unit = synchronized(effectsLock) {
         // Invalidate first, and do it even when already inactive: an FFT
         // callback racing the teardown can post after removeCallbacks(),
         // and that update must be recognised as stale.
         vizGeneration++
-        if (!isVisualizerActive) return
+        // Half-open cleanup adapted from oss-dash/android_device_xiaomi_dash 13bc94279fdb.
+        if (!isVisualizerActive && visualizer == null) return
         Log.i(TAG, "stopVisualizer")
         // Drop any queued vizUpdate: it would re-power the LEDs through
         // setVisualizerActive right after we turned everything off.
         visualizerHandler?.removeCallbacks(vizUpdate)
         vizPending = false
+        runCatching { visualizer?.enabled = false }
         try {
-            visualizer?.enabled = false
             visualizer?.release()
-            visualizer = null
         } catch (e: Exception) {
             Log.w(TAG, "stopVisualizer failed", e)
         }
+        visualizer = null
         isVisualizerActive = false
     }
 
@@ -1179,20 +1313,18 @@ class LightService : Service() {
         else solid(color)
     }
 
-    private fun updateLedState() {
-        val masterEnabled = sharedPreferences.getBoolean("light_enable", false)
-        if (!masterEnabled) {
-            Log.d(TAG, "updateLedState: Master toggle disabled, stopping all effects")
-            // Drop anything still queued: with the feature off there is no
-            // later update to replay it into, so it would fire on re-enable.
-            isNotificationPulsing = false
-            notificationDeferred = false
-            pulseYielded = false
-            mainHandler.removeCallbacks(notificationTimeoutRunnable)
-            ledHandler?.removeCallbacks(pulseRestartRunnable)
+    private fun updateLedState(): Unit = synchronized(effectsLock) {
+        // Old queued callbacks must not change a replacement service's shared LED writer.
+        if (!isServiceRunning) return
+        val suppressed = isDecorativeSuppressed()
+        LedManager.setSuppressed(suppressed)
+        if (suppressed) {
+            clearNotificationPulse()
             stopAllEffects()
             return
         }
+        // Re-read current call state when quiet time ends, rather than replaying an old scene.
+        isRinging = isCellRinging || audioManager?.mode == AudioManager.MODE_RINGTONE
 
         LedManager.brightnessScale = sharedPreferences.getInt("light_brightness", 100) / 100f
         LedManager.gradientSpeed = sharedPreferences.getInt("light_gradient_speed", 50)

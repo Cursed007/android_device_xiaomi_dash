@@ -72,13 +72,7 @@ class TouchReportRateService : Service() {
      * high. Silent: the toggle did not change, only its applicability.
      */
     private fun reconcileGameList(context: Context) {
-        val forced =
-            Settings.System.getIntForUser(
-                context.contentResolver,
-                SETTING_KEY,
-                DEFAULT_VALUE,
-                UserHandle.USER_CURRENT,
-            ) == 1
+        val forced = isForced(context)
         if (!forced && !GameState.isGameActive(context)) {
             if (DEBUG) Log.d(TAG, "game list changed, re-asserting baseline")
             applyReportRate(context, notify = false)
@@ -172,6 +166,19 @@ class TouchReportRateService : Service() {
 
         fun isReportRateWritable(): Boolean = FileUtils.isFileWritable(PROC_PATH)
 
+        fun isForced(context: Context): Boolean =
+            Settings.System.getIntForUser(
+                context.contentResolver, SETTING_KEY, DEFAULT_VALUE, UserHandle.USER_CURRENT,
+            ) == 1
+
+        fun setForced(context: Context, forced: Boolean): Boolean {
+            val saved = Settings.System.putIntForUser(
+                context.contentResolver, SETTING_KEY, if (forced) 1 else 0, UserHandle.USER_CURRENT,
+            )
+            if (saved) applyReportRate(context)
+            return saved
+        }
+
         /**
          * Apply the current setting to both HTSR channels.
          *
@@ -193,18 +200,12 @@ class TouchReportRateService : Service() {
          * Settings page does not blink.
          */
         fun applyReportRate(context: Context, notify: Boolean = true) {
-            val value =
-                Settings.System.getIntForUser(
-                    context.contentResolver,
-                    SETTING_KEY,
-                    DEFAULT_VALUE,
-                    UserHandle.USER_CURRENT,
-                )
+            val forced = isForced(context)
             val gameActive = GameState.isGameActive(context)
-            if (DEBUG) Log.d(TAG, "applyReportRate: $value notify=$notify game=$gameActive")
-            FileUtils.writeLine(PROC_PATH, if (value == 1) VALUE_HIGH else VALUE_NORMAL)
+            if (DEBUG) Log.d(TAG, "applyReportRate: $forced notify=$notify game=$gameActive")
+            FileUtils.writeLine(PROC_PATH, if (forced) VALUE_HIGH else VALUE_NORMAL)
             if (!gameActive) {
-                TouchFeatureCompat.setGameMode(value == 1)
+                TouchFeatureCompat.setGameMode(forced)
             }
             if (notify) {
                 HtsrSwitchProvider.notifyChanged(context)

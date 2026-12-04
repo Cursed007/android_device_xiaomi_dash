@@ -12,10 +12,12 @@ android_app {
     privileged: true,
     system_ext_specific: true,
     static_libs: [
+        "//hardware/google/interfaces:pixel-power-ext-V1-java",
         "SettingsLib",
         "androidx.core_core",
         "androidx.fragment_fragment",
         "androidx.preference_preference",
+        "org.lineageos.platform.internal",
         "org.lineageos.settings.resources",
         "vendor.xiaomi.hardware.displayfeature_aidl-V2-java",
         "vendor.xiaomi.hw.touchfeature-V1-java",

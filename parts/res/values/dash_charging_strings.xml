@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dash_charging_title">Charging speed</string>
+    <string name="dash_speed_balanced">Balanced</string>
+    <string name="dash_speed_top">Top speed</string>
+    <string name="dash_charging_unavailable">Unavailable</string>
+    <string name="dash_speed_failed">Could not apply charging speed</string>
+</resources>

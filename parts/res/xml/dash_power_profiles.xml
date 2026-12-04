@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="eco"
+        android:title="@string/dash_power_eco"
+        android:summary="@string/dash_power_eco_summary"
+        android:persistent="false" />
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="balanced"
+        android:title="@string/dash_power_balanced"
+        android:summary="@string/dash_power_balanced_summary"
+        android:persistent="false" />
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="performance"
+        android:title="@string/dash_power_performance"
+        android:summary="@string/dash_power_performance_summary"
+        android:persistent="false" />
+</PreferenceScreen>

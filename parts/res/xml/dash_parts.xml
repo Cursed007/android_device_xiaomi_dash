@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/app_name">
+
+    <PreferenceCategory android:title="@string/dash_parts_battery_performance">
+        <ListPreference
+            android:key="charging_speed"
+            android:icon="@drawable/ic_dash_charging"
+            android:title="@string/dash_charging_title"
+            android:enabled="false"
+            android:persistent="false" />
+
+        <Preference
+            android:icon="@drawable/ic_dash_performance"
+            android:title="@string/dash_power_profile_title"
+            android:summary="@string/dash_parts_profiles_summary">
+            <intent
+                android:targetPackage="com.xiaomi.settings"
+                android:targetClass="com.xiaomi.settings.power.PowerProfileActivity" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dash_parts_lights_touch">
+        <Preference
+            android:icon="@drawable/ic_dash_lights"
+            android:title="@string/dash_parts_lights"
+            android:summary="@string/dash_parts_lights_summary">
+            <intent
+                android:targetPackage="com.xiaomi.settings"
+                android:targetClass="com.xiaomi.settings.light.LightSettingsActivity" />
+        </Preference>
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="htsr"
+            android:icon="@drawable/ic_touch_rate"
+            android:title="@string/dash_parts_touch_title"
+            android:summary="@string/dash_parts_touch_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

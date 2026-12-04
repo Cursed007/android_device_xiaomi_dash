@@ -87,6 +87,15 @@ object LedManager {
             .onFailure { Log.w(TAG, "write $node failed: ${it.message}") }
     }
 
+    private var suppressed = false
+
+    /** Shares the writer lock so an in-flight visualizer cannot re-light a suppressed strip. */
+    @Synchronized
+    fun setSuppressed(value: Boolean) {
+        suppressed = value
+        if (value) turnOff()
+    }
+
     private var isActive = false
     private var visualizerSteady = false
     private var lastVizBrightness = -1
@@ -166,9 +175,8 @@ object LedManager {
     private var sweepLastScale = -1f
     private val sweepTick =
         object : Runnable {
-            @Synchronized
-            override fun run() {
-                if (!sweepActive) return
+            override fun run(): Unit = synchronized(this@LedManager) {
+                if (!sweepActive || suppressed) return
 
                 // Advance by real elapsed time, not the nominal tick, so a
                 // busy CPU delays a frame instead of stretching the cycle.
@@ -229,6 +237,7 @@ object LedManager {
 
     @Synchronized
     fun setVisualizerActive() {
+        if (suppressed) return
         // Steady state: the FFT path calls this every tick (~10Hz);
         // only the transition does work.
         if (isActive && lastRunMode == 1 && visualizerSteady) return
@@ -242,6 +251,7 @@ object LedManager {
 
     @Synchronized
     fun setVisualizerBrightness(level: Int) {
+        if (suppressed) return
         // Range is the driver's own 0..255, not BASE_BRIGHTNESS - see
         // VISUALIZER_MAX_BRIGHTNESS. Skip unchanged values: the visualizer
         // publishes at capture rate and most frames between beats repeat.
@@ -253,6 +263,7 @@ object LedManager {
 
     @Synchronized
     fun setVisualizerColor(colorHex: String) {
+        if (suppressed) return
         writeRgbPair(colorHex)
     }
 
@@ -272,6 +283,7 @@ object LedManager {
 
     @Synchronized
     fun setStaticColor(colorHex: String) {
+        if (suppressed) return
         if (isActive && lastRunMode == 1 && lastColorHex == colorHex && lastScale == brightnessScale) {
             return
         }
@@ -285,6 +297,7 @@ object LedManager {
 
     @Synchronized
     fun setBlink(colorHex: String, riseMs: Int, onMs: Int, fallMs: Int, offMs: Int, repeat: Boolean) {
+        if (suppressed) return
         if (isActive && lastRunMode == 2 && lastColorHex == colorHex &&
             lastRiseMs == riseMs && lastOnMs == onMs && lastFallMs == fallMs &&
             lastOffMs == offMs && lastRepeat == repeat && lastScale == brightnessScale) {
@@ -308,6 +321,7 @@ object LedManager {
 
     @Synchronized
     fun setDynamicBlink(riseMs: Int, onMs: Int, fallMs: Int, offMs: Int, repeat: Boolean) {
+        if (suppressed) return
         Log.i(TAG, "setDynamicBlink")
         cancelSweep()
         powerOnIfNeeded(2) // 2 = blink/breathe
@@ -343,6 +357,7 @@ object LedManager {
      */
     @Synchronized
     fun refreshBrightness() {
+        if (suppressed) return
         lastScale = brightnessScale
         if (!isActive) return
         // The visualizer publishes its own 0..255 level on every FFT tick and
@@ -359,6 +374,7 @@ object LedManager {
 
     @Synchronized
     fun setGradientSweep(enable: Boolean) {
+        if (suppressed) { turnOff(); return }
         if (!enable) {
             turnOff()
             return

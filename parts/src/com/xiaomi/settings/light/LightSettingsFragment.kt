@@ -92,6 +92,8 @@ class LightSettingsFragment : SettingsBasePreferenceFragment(), Preference.OnPre
     override fun onResume() {
         super.onResume()
         updateNotifAccessSummary()
+        findPreference<RgbTimePreference>(RgbQuietHours.START_KEY)?.refreshTimeSummary()
+        findPreference<RgbTimePreference>(RgbQuietHours.END_KEY)?.refreshTimeSummary()
     }
 
     private fun openAppSelector(title: String, prefKey: String): Boolean {
