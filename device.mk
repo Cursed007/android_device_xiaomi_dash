@@ -485,6 +485,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
 # Inherit the proprietary files
+# The first copy for each destination supplies the stock disconnect wake trigger.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/dash/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+    device/xiaomi/dash/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
+
 $(call inherit-product, vendor/xiaomi/dash/dash-vendor.mk)
 
 # Enable on engineering and test builds while production qualification is pending.

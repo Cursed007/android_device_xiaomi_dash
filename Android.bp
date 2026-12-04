@@ -20,7 +20,7 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_touch_report_src"],
+    srcs: ["recovery/touch/touch_report_debug"],
     shared_libs: [
         "dash_recovery_libtouchreport",
         "libc",
@@ -38,7 +38,7 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_src"],
+    srcs: ["recovery/touch/libtouchreport.so"],
     shared_libs: [
         "libdl",
         "liblog",
@@ -56,7 +56,7 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_alg_src"],
+    srcs: ["recovery/touch/libtouchreport_alg.so"],
     shared_libs: [
         "libdl",
         "liblog",
@@ -74,7 +74,7 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_hal_src"],
+    srcs: ["recovery/touch/libtouchreport_hal.so"],
     shared_libs: [
         "libcutils",
         "libdl",
@@ -93,7 +93,7 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtouchreport_sensor_src"],
+    srcs: ["recovery/touch/libtouchreport_sensor.so"],
     shared_libs: [
         "dash_recovery_libtensorflowlite_touch_c",
         "libdl",
@@ -112,7 +112,7 @@ cc_prebuilt_library_shared {
     strip: {
         none: true,
     },
-    srcs: ["//vendor/xiaomi/dash:dash_recovery_libtensorflowlite_touch_c_src"],
+    srcs: ["recovery/touch/libtensorflowlite_touch_c.so"],
     shared_libs: [
         "libm",
         "liblog",

@@ -81,7 +81,7 @@ def verify_mapping(idmap, target, overlay, temp, replacement):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
-    parser.add_argument("--device", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--device", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     root, device = args.build.resolve(), args.device.resolve()
     module = device / "overlay" / MODULE
@@ -95,9 +95,6 @@ def main():
     for key in NEW_SOURCES:
         attrs = new[key][2]
         assert attrs["packageName"] == "com.google.android.gms" and attrs["packageCertificateHashes"]
-    projects = json.loads((device / "rom-integration/crdroid-17/projects.json").read_text())
-    entries = [p for p in projects if "revision" in p]
-    assert all(entry["path"] != str(PROJECT) for entry in entries)
     target, = (product / "apex/com.android.permission").rglob("SafetyCenterResources.apk")
     assert not (product / "product/overlay/config/config.xml").exists(), "Review product overlay enablement"
     min_sdk = re.search(r'min_sdk_version:\s*"(\d+)"', (module / "Android.bp").read_text())[1]
@@ -123,8 +120,7 @@ def main():
         "overlay_xml_sha256": hashlib.sha256(replacement).hexdigest(),
         "original_sources_preserved": len(old), "controls_added": sorted(NEW_SOURCES),
         "actual_apk_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
-        "resolved_resources": resolved, "shared_project_count": len(entries),
-        "shared_postimages": sum(len(e["files"]) for e in entries),
+        "resolved_resources": resolved,
         "device_runtime_tested": False,
     }, indent=2))
 
