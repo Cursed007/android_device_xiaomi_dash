@@ -1,0 +1,8 @@
+# Init creates only these recovery-local targets through generated ODM stubs.
+/vendor/odm -d u:object_r:rootfs:s0
+/vendor/odm/lib64 -d u:object_r:rootfs:s0
+/vendor/odm/firmware -d u:object_r:rootfs:s0
+/odm/lib64/(libtouchreport(_(alg|hal|sensor))?|libtensorflowlite_touch_c)\.so -l u:object_r:rootfs:s0
+/vendor/odm/lib64/(libtouchreport(_(alg|hal|sensor))?|libtensorflowlite_touch_c)\.so -l u:object_r:rootfs:s0
+/odm/firmware/(p10u_nova_(tm|csot)_thp_config\.ini|(film_model|smooth|water_check)\.tflite) -l u:object_r:rootfs:s0
+/vendor/odm/firmware/(p10u_nova_(tm|csot)_thp_config\.ini|(film_model|smooth|water_check)\.tflite) -l u:object_r:rootfs:s0

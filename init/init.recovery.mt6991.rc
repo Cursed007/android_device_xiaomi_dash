@@ -2,3 +2,33 @@ on init
     setprop sys.usb.configfs 1
     setprop sys.usb.controller "16701000.usb0"
     setprop sys.usb.ffs.aio_compat 1
+
+    # The THP plugins use absolute odm paths; recovery variants live in system.
+    # odm/lib64 and odm/firmware are generated symlinks into /vendor/odm.
+    mkdir /vendor/odm 0755 root root
+    mkdir /vendor/odm/lib64 0755 root root
+    mkdir /vendor/odm/firmware 0755 root root
+    symlink /system/lib64/libtouchreport.so /odm/lib64/libtouchreport.so
+    symlink /system/lib64/libtouchreport_alg.so /odm/lib64/libtouchreport_alg.so
+    symlink /system/lib64/libtouchreport_hal.so /odm/lib64/libtouchreport_hal.so
+    symlink /system/lib64/libtouchreport_sensor.so /odm/lib64/libtouchreport_sensor.so
+    symlink /system/lib64/libtensorflowlite_touch_c.so /odm/lib64/libtensorflowlite_touch_c.so
+    symlink /system/etc/recovery-touch/p10u_nova_tm_thp_config.ini /odm/firmware/p10u_nova_tm_thp_config.ini
+    symlink /system/etc/recovery-touch/p10u_nova_csot_thp_config.ini /odm/firmware/p10u_nova_csot_thp_config.ini
+    symlink /system/etc/recovery-touch/film_model.tflite /odm/firmware/film_model.tflite
+    symlink /system/etc/recovery-touch/smooth.tflite /odm/firmware/smooth.tflite
+    symlink /system/etc/recovery-touch/water_check.tflite /odm/firmware/water_check.tflite
+
+on boot
+    # Readiness runs in the service, independently of the init action queue.
+    start dash-recovery-touch
+
+service dash-recovery-touch /system/bin/dash-recovery-touch-start
+    class core
+    user root
+    group root input
+    seclabel u:r:recovery:s0
+    capabilities SYS_NICE
+    setenv LD_LIBRARY_PATH /odm/lib64:/vendor/lib64:/system/lib64
+    disabled
+    oneshot

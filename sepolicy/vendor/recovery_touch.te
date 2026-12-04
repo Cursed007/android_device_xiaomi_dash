@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# The standalone THP runtime writes processed events to the existing input node.
+# Keep these device-label grants out of the normal Android policy. Optional
+# vendor status properties and userdata debug logging are not enabled here.
+recovery_only(`
+    allow recovery input_device:chr_file rw_file_perms;
+    allow recovery touchfeature_device:chr_file rw_file_perms;
+    allow recovery vendor_sysfs_touch:dir r_dir_perms;
+    allow recovery vendor_sysfs_touch:file rw_file_perms;
+    allow recovery vendor_proc_tp_file:file r_file_perms;
+    allow recovery vendor_proc_tp_lockdown:file r_file_perms;
+    allow recovery self:global_capability_class_set sys_nice;
+')
