@@ -492,9 +492,5 @@ PRODUCT_COPY_FILES += \
 
 $(call inherit-product, vendor/xiaomi/dash/dash-vendor.mk)
 
-# Enable on engineering and test builds while production qualification is pending.
-ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
+# Offer Balanced and Top speed on all Dash builds. The health service defaults to Balanced.
 PRODUCT_VENDOR_PROPERTIES += persist.vendor.dash.charging.speed_enabled=true
-else
-PRODUCT_VENDOR_PROPERTIES += persist.vendor.dash.charging.speed_enabled=false
-endif
