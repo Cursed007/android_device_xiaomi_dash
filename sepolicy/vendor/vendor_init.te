@@ -1,5 +1,6 @@
 get_prop(vendor_init, vendor_esim_state_prop)
 set_prop(vendor_init, vendor_batterysecret_prop)
+set_prop(vendor_init, vendor_dash_charging_prop)
 set_prop(vendor_init, vendor_displayfeature_prop)
 set_prop(vendor_init, vendor_fingerprint_prop)
 set_prop(vendor_init, vendor_touchfeature_prop)
