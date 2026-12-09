@@ -54,6 +54,7 @@ int testIoctl(int,unsigned long,...);
 checks = r'''
 std::vector<int> touch;
 std::vector<int> pressed;
+std::vector<int> nit;
 int testIoctl(int,unsigned long request,...) {
  if(request==TOUCH_IOC_COMMON_DATA){
   va_list args;va_start(args,request);auto* data=va_arg(args,touch_base*);va_end(args);
@@ -63,6 +64,7 @@ int testIoctl(int,unsigned long request,...) {
 }
 int extCmd(fingerprint_device_t*,int command,int value){
  if(command==COMMAND_FOD_PRESS_STATUS)pressed.push_back(value);
+ if(command==COMMAND_NIT)nit.push_back(value);
  return 0;
 }
 int main(){
@@ -79,6 +81,10 @@ int main(){
  expect(touch.back()==0&&pressed.back()==0,"successful match releases both interfaces");
  touch.clear();pressed.clear();handler->onFingerDown(0,0,1,1);
  expect(touch==std::vector<int>{1}&&pressed==std::vector<int>{1},"new attempt after success must not be swallowed by a cooldown flag");
+ handler->onAuthenticationFailed();handler->cancel();
+ expect(touch.back()==0&&pressed.back()==0&&nit.back()==0,"cancel after failed match must release touch, press and illumination");
+ touch.clear();pressed.clear();nit.clear();handler->onFingerDown(0,0,1,1);
+ expect(touch==std::vector<int>{1}&&pressed==std::vector<int>{1}&&nit==std::vector<int>{1},"new session after cancel must accept finger-down");
  if(failures)return 1;
  handler->onFingerUp();handler->cancel();UDFPS_HANDLER_FACTORY.destroy(handler);
  std::cout<<"PASS: failure, finger-up, success, immediate retry and teardown callbacks\n";

@@ -294,13 +294,22 @@ class LightService : Service() {
     }
 
     @Volatile private var keyguardListenerRegistered = false
+    private var pulseObserversDisposed = false
 
     @Synchronized
     private fun registerKeyguardListener(km: KeyguardManager) {
-        if (keyguardListenerRegistered) return
+        if (pulseObserversDisposed || keyguardListenerRegistered) return
         keyguardListenerRegistered = runCatching {
             km.addKeyguardLockedStateListener(mainExecutor, keyguardListener)
         }.isSuccess
+    }
+
+    @Synchronized
+    private fun disposePulseObservers() {
+        pulseObserversDisposed = true
+        runCatching { keyguardManager?.removeKeyguardLockedStateListener(keyguardListener) }
+        runCatching { contentResolver.unregisterContentObserver(pulseSettingObserver) }
+        keyguardListenerRegistered = false
     }
 
     private fun reclaimFromPulse() {
@@ -856,9 +865,7 @@ class LightService : Service() {
         runCatching { appOpsManager?.stopWatchingActive(cameraOpListener) }
         unregisterReceiver(batteryReceiver)
         sharedPreferences.unregisterOnSharedPreferenceChangeListener(prefListener)
-        runCatching { keyguardManager?.removeKeyguardLockedStateListener(keyguardListener) }
-        runCatching { contentResolver.unregisterContentObserver(pulseSettingObserver) }
-        keyguardListenerRegistered = false
+        disposePulseObservers()
 
         try {
             mediaSessionManager?.removeOnActiveSessionsChangedListener(activeSessionsListener)
@@ -1215,9 +1222,10 @@ class LightService : Service() {
         pendingOnset = false
         lastFftMs = android.os.SystemClock.uptimeMillis()
         try {
-            visualizer = Visualizer(0)
-            visualizer?.captureSize = Visualizer.getCaptureSizeRange()[1]
-            visualizer?.setDataCaptureListener(object : Visualizer.OnDataCaptureListener {
+            val effect = Visualizer(0)
+            visualizer = effect
+            check(effect.setCaptureSize(Visualizer.getCaptureSizeRange()[1]) == Visualizer.SUCCESS)
+            check(effect.setDataCaptureListener(object : Visualizer.OnDataCaptureListener {
                 override fun onWaveFormDataCapture(v: Visualizer?, waveform: ByteArray?, samplingRate: Int) {}
 
                 override fun onFftDataCapture(v: Visualizer?, fft: ByteArray?, samplingRate: Int) {
@@ -1306,8 +1314,8 @@ class LightService : Service() {
                         vh.post(vizUpdate)
                     }
                 }
-            }, Visualizer.getMaxCaptureRate() / 2, false, true)
-            visualizer?.enabled = true
+            }, Visualizer.getMaxCaptureRate() / 2, false, true) == Visualizer.SUCCESS)
+            check(effect.setEnabled(true) == Visualizer.SUCCESS)
             isVisualizerActive = true
         } catch (e: Exception) {
             Log.w(TAG, "startVisualizer failed", e)

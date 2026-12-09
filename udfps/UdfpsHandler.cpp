@@ -104,8 +104,9 @@ class DashUdfpsHandler : public UdfpsHandler {
         setFingerDown(false);
     }
 
-    void cancel() {
+    void cancel() override {
         LOG(INFO) << __func__;
+        setFingerDown(false);
     }
 
   private:
