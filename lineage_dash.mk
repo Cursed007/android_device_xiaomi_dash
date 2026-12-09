@@ -5,6 +5,7 @@
 
 # Vanilla bring-up; minimal Google services are qualified separately.
 WITH_GMS := false
+TARGET_FACE_UNLOCK_SUPPORTED := true
 
 # Apply the API 37 replacement only to the exact upstream file it extends.
 dash_safety_config := packages/modules/Permission/SafetyCenter/Resources/res/raw-v37/safety_center_config.xml
