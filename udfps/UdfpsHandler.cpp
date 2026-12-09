@@ -15,9 +15,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-#include <chrono>
 #include <fstream>
-#include <thread>
 
 #include "UdfpsHandler.h"
 
@@ -86,7 +84,6 @@ class DashUdfpsHandler : public UdfpsHandler {
     }
 
     void onFingerDown(uint32_t /*x*/, uint32_t /*y*/, float /*minor*/, float /*major*/) {
-        if (mAuthSuccess) return;
         LOG(DEBUG) << __func__;
         setFingerDown(true);
     }
@@ -104,15 +101,6 @@ class DashUdfpsHandler : public UdfpsHandler {
     }
 
     void onAuthenticationSucceeded() override {
-        mAuthSuccess = true;
-        setFingerDown(false);
-        std::thread([this]() {
-            std::this_thread::sleep_for(std::chrono::milliseconds(500));
-            mAuthSuccess = false;
-        }).detach();
-    }
-
-    void onAuthenticationFailed() override {
         setFingerDown(false);
     }
 
@@ -123,7 +111,6 @@ class DashUdfpsHandler : public UdfpsHandler {
   private:
     fingerprint_device_t* mDevice;
     android::base::unique_fd touch_fd_;
-    bool mAuthSuccess = false;
 
     void setFodStatus(int value) {
         touch_base data = {
