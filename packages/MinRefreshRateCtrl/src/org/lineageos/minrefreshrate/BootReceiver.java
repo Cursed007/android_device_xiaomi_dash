@@ -9,6 +9,7 @@ import android.util.Log;
 public class BootReceiver extends BroadcastReceiver {
     private static final String TAG = "MinRefreshRateCtrl";
     static final float MIN_REFRESH_RATE_HZ = 60.0f;
+    static final float PEAK_REFRESH_RATE_HZ = 120.0f;
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -19,6 +20,7 @@ public class BootReceiver extends BroadcastReceiver {
     }
 
     static void applyFloor(Context context) {
+        enforcePeak(context);
         try {
             float current = Settings.System.getFloat(
                     context.getContentResolver(), "min_refresh_rate", 0f);
@@ -38,6 +40,22 @@ public class BootReceiver extends BroadcastReceiver {
                     : "min_refresh_rate write returned false");
         } catch (Exception e) {
             Log.e(TAG, "Failed to set min_refresh_rate", e);
+        }
+    }
+
+    static void enforcePeak(Context context) {
+        try {
+            float peak = Settings.System.getFloat(
+                    context.getContentResolver(), "peak_refresh_rate", 0f);
+            if (peak <= 0f) {
+                boolean applied = Settings.System.putFloat(
+                        context.getContentResolver(), "peak_refresh_rate", PEAK_REFRESH_RATE_HZ);
+                Log.i(TAG, applied
+                        ? "peak_refresh_rate initialized at " + PEAK_REFRESH_RATE_HZ + "Hz"
+                        : "peak_refresh_rate write returned false");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to set peak_refresh_rate", e);
         }
     }
 }
