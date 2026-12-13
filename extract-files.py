@@ -142,6 +142,10 @@ def blob_fixup_displayconfig(
     if threshold_anchor in data and 'ambientBrightnessChangeThresholds' not in data:
         data = data.replace(threshold_anchor, threshold_anchor + thresholds, 1)
 
+    # Apply after the stock anchors above, keeping the ramp and low-lux floor.
+    data = data.replace(ramp_anchor, ramp_anchor.replace('1500', '10000'), 1)
+    data = data.replace(threshold_anchor, threshold_anchor.replace('1000', '2000'), 1)
+
     with open(file_path, 'w') as f:
         f.write(data)
 
