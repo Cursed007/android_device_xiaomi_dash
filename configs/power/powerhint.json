@@ -287,6 +287,12 @@
   ],
   "Actions": [
     {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "ThermalMessage",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
       "PowerHint": "LAUNCH",
       "Node": "CPUEfficiencyClusterMinFreq",
       "Duration": 0,
