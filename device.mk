@@ -32,6 +32,15 @@ AB_OTA_POSTINSTALL_CONFIG += \
 
 PRODUCT_PACKAGES += checkpoint_gc
 
+# Dash Parts audio experiments for the private userdebug build only.
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.audio.meeting.mode.type=2 \
+    ro.vendor.audio.supervolume.support=true \
+    ro.vendor.audio.volume.boost.supportMtk=15 \
+    ro.vendor.audio.rx.css=true
+endif
+
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.mediatek \
     android.hardware.boot-service.mediatek_recovery

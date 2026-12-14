@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/app_name">
 
     <PreferenceCategory android:title="@string/dash_parts_battery_performance">
@@ -19,6 +20,51 @@
                 android:targetPackage="com.xiaomi.settings"
                 android:targetClass="com.xiaomi.settings.power.PowerProfileActivity" />
         </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dash_audio_title">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_mic_cleanup"
+            android:icon="@drawable/ic_dash_mic"
+            android:title="@string/dash_mic_title"
+            android:enabled="false"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_listen_cleanup"
+            android:icon="@drawable/ic_dash_sound"
+            android:title="@string/dash_listen_title"
+            android:enabled="false"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_speaker_boost"
+            android:icon="@drawable/ic_dash_sound"
+            android:title="@string/dash_boost_title"
+            android:enabled="false"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
+        <ListPreference
+            android:key="dash_speaker_grade"
+            android:title="@string/dash_boost_level"
+            android:dialogTitle="@string/dash_boost_dialog"
+            android:entries="@array/dash_boost_options"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_dual_mic"
+            android:icon="@drawable/ic_dash_mic"
+            android:title="@string/dash_dual_title"
+            android:enabled="false"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_call_boost"
+            android:icon="@drawable/ic_dash_sound"
+            android:title="@string/dash_call_title"
+            android:enabled="false"
+            android:persistent="false"
+            app:isPreferenceVisible="false" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/dash_parts_lights_touch">

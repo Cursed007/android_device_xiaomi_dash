@@ -2,8 +2,11 @@
 package com.xiaomi.settings.power
 
 import android.app.Application
+import com.xiaomi.settings.audio.DashAudio
 
 class PowerProfileApplication : Application() {
+    internal lateinit var dashAudio: DashAudio
+        private set
     internal lateinit var profiles: PowerProfileController
         private set
 
@@ -11,5 +14,6 @@ class PowerProfileApplication : Application() {
         super.onCreate()
         profiles = PowerProfileController(this)
         profiles.start()
+        dashAudio = DashAudio(this)
     }
 }

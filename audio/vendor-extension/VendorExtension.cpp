@@ -32,9 +32,12 @@ class MtkHalAdapterVendorExtension : public BnHalAdapterVendorExtension {
     ::ndk::ScopedAStatus parseVendorParameterIds(const ParameterScope& in_scope,
                                                  const std::string& in_rawKeys,
                                                  std::vector<std::string>* _aidl_return) override {
-        // Reading vendor parameters back needs the HAL's private result parcelable;
-        // only keep the generic key that AOSP understands.
+        // A dual-mic query is a single read-only key. Never pass a value or list here.
         if (in_scope.scope == ScopeType::MODULE) {
+            if (in_rawKeys == "MTK_DUAL_MIC_SUPPORT" || in_rawKeys == "Get_Dual_Mic_Setting") {
+                _aidl_return->push_back(in_rawKeys);
+                return ::ndk::ScopedAStatus::ok();
+            }
             ::android::AudioParameter params(::android::String8(in_rawKeys.c_str()));
             if (params.containsKey(
                         ::android::String8(::android::AudioParameter::keyClipTransitionSupport))) {
@@ -72,6 +75,16 @@ class MtkHalAdapterVendorExtension : public BnHalAdapterVendorExtension {
                                                  const std::vector<VendorParameter>& in_parameters,
                                                  std::string* _aidl_return) override {
         if (in_scope.scope == ScopeType::MODULE) {
+            // Accept only complete, explicit HAL replies. Never infer a value from
+            // an echoed key, a missing result, or an opaque vendor parcelable.
+            if (in_parameters.size() == 1) {
+                const auto& reply = in_parameters.front().id;
+                if (reply == "MTK_DUAL_MIC_SUPPORT=true" || reply == "MTK_DUAL_MIC_SUPPORT=false" ||
+                    reply == "Get_Dual_Mic_Setting=0" || reply == "Get_Dual_Mic_Setting=1") {
+                    *_aidl_return = reply;
+                    return ::ndk::ScopedAStatus::ok();
+                }
+            }
             ::android::AudioParameter result;
             for (const auto& param : in_parameters) {
                 if (param.id == ::android::AudioParameter::keyClipTransitionSupport) {

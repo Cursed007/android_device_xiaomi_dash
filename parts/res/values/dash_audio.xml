@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dash_audio_title">Sound tests</string>
+    <string name="dash_mic_title">Internet call mic noise reduction</string>
+    <string name="dash_mic_idle">Xiaomi default is on. Change during an internet call using the built-in microphone.</string>
+    <string name="dash_mic_ready">Xiaomi default is on. Reduces background noise for the other caller.</string>
+    <string name="dash_mic_off">Off requested for this call. The Xiaomi default returns when the call or audio route changes.</string>
+    <string name="dash_listen_title">Incoming voice cleanup (experimental)</string>
+    <string name="dash_listen_idle">Available during internet calls on speaker or wired headphones</string>
+    <string name="dash_listen_ready">Reduce noise in the voice you hear</string>
+    <string name="dash_listen_on">Incoming voice cleanup requested for this call</string>
+    <string name="dash_boost_title">Speaker boost</string>
+    <string name="dash_boost_idle">Play media at maximum volume on the built-in speaker to enable boost</string>
+    <string name="dash_boost_ready">Starts at the 200% preset. Sound may become much louder.</string>
+    <string name="dash_boost_on">Requested for this playback. Lower the volume to turn it off.</string>
+    <string name="dash_boost_level">Speaker boost level</string>
+    <string name="dash_boost_dialog">Choose a speaker preset</string>
+    <string-array name="dash_boost_options">
+        <item>200%</item>
+        <item>400%</item>
+    </string-array>
+    <string name="dash_reset_failed">Reset pending. Tap to retry restoring the default.</string>
+    <string name="dash_audio_failed">Audio request unavailable. Check the route and try again.</string>
+    <string name="dash_call_title">Phone call volume boost</string>
+    <string name="dash_call_idle">Available at maximum call volume on the earpiece or speaker during a cellular call</string>
+    <string name="dash_call_ready">Test the Xiaomi call preset. Sound may become much louder.</string>
+    <string name="dash_call_on">Boost requested. Lower call volume or switch this off to reset.</string>
+    <string name="dash_dual_title">Cellular mic noise reduction</string>
+    <string name="dash_dual_idle">Available in cellular calls when the phone can confirm the dual-mic setting</string>
+    <string name="dash_dual_ready">Use both microphones during this call</string>
+    <string name="dash_dual_changed">Temporary change confirmed. The original setting returns after this call.</string>
+    <string name="dash_dual_unknown">The audio driver did not confirm its current setting. No change was made.</string>
+</resources>

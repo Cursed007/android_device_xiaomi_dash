@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import androidx.preference.ListPreference
+import com.xiaomi.settings.audio.AudioPreferences
 import com.xiaomi.settings.charging.DashChargingSpeed
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
@@ -25,6 +26,7 @@ class DashPartsActivity : CollapsingToolbarBaseActivity() {
 }
 
 class DashPartsFragment : SettingsBasePreferenceFragment() {
+    private lateinit var audio: AudioPreferences
     private lateinit var chargingSpeed: DashChargingSpeed
     private lateinit var touch: SwitchPreferenceCompat
     private val touchObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -35,6 +37,7 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.dash_parts, rootKey)
+        audio = AudioPreferences(this)
         chargingSpeed = DashChargingSpeed(requireNotNull(findPreference<ListPreference>("charging_speed")))
         touch = requireNotNull(findPreference<SwitchPreferenceCompat>("htsr"))
         touch.setOnPreferenceChangeListener { _, checked ->
@@ -50,10 +53,12 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
         )
         refreshTouch()
         chargingSpeed.refresh()
+        audio.start()
     }
 
     override fun onPause() {
         requireContext().contentResolver.unregisterContentObserver(touchObserver)
+        audio.stop()
         super.onPause()
     }
 
