@@ -28,6 +28,9 @@ internal fun speakerPlayback(
 }
 
 internal data class AudioRoute(
+    val cellularMode: Boolean = false,
+    val micSession: Int = 0,
+    val mediaSession: Int = 0,
     val cellular: Boolean = false,
     val phoneRoute: Boolean = false,
     val callAtMax: Boolean = false,
@@ -70,6 +73,8 @@ internal class DashAudioPolicy(
     private var callDevice = 0
     private val resetDue = mutableSetOf<Effect>()
     fun level(effect: Effect) = requests.get(effect)
+    fun hasPending() = resetDue.isNotEmpty()
+    fun restoreDual(route: AudioRoute) = reset(Effect.DUAL, route)
     fun pending(effect: Effect) = effect in resetDue
     fun hasRequests() = Effect.values().any { level(it) != 0 }
 

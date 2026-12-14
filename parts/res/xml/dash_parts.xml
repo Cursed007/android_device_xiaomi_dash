@@ -22,49 +22,50 @@
         </Preference>
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/dash_audio_title">
-        <androidx.preference.SwitchPreferenceCompat
+    <PreferenceCategory android:key="dash_audio" android:title="@string/dash_audio_title">
+        <ListPreference
             android:key="dash_mic_cleanup"
             android:icon="@drawable/ic_dash_mic"
-            android:title="@string/dash_mic_title"
-            android:enabled="false"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
+            android:title="@string/dash_mic_cleanup_title"
+            android:entries="@array/dash_mic_cleanup_items"
+            android:dialogTitle="@string/dash_mic_cleanup_title"
+            android:persistent="false" />
+        <ListPreference
+            android:key="dash_auto_gain"
+            android:icon="@drawable/ic_dash_mic"
+            android:title="@string/dash_auto_gain_title"
+            android:entries="@array/dash_auto_gain_items"
+            android:dialogTitle="@string/dash_auto_gain_title"
+            android:persistent="false" />
         <androidx.preference.SwitchPreferenceCompat
             android:key="dash_listen_cleanup"
             android:icon="@drawable/ic_dash_sound"
-            android:title="@string/dash_listen_title"
-            android:enabled="false"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
+            android:title="@string/dash_listen_cleanup_title"
+            android:persistent="false" />
         <androidx.preference.SwitchPreferenceCompat
             android:key="dash_speaker_boost"
             android:icon="@drawable/ic_dash_sound"
-            android:title="@string/dash_boost_title"
-            android:enabled="false"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
+            android:title="@string/dash_speaker_boost_title"
+            android:persistent="false" />
         <ListPreference
             android:key="dash_speaker_grade"
-            android:title="@string/dash_boost_level"
-            android:dialogTitle="@string/dash_boost_dialog"
-            android:entries="@array/dash_boost_options"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
-        <androidx.preference.SwitchPreferenceCompat
+            android:icon="@drawable/ic_dash_sound"
+            android:title="@string/dash_speaker_grade_title"
+            android:entries="@array/dash_speaker_grade_items"
+            android:dialogTitle="@string/dash_speaker_grade_title"
+            android:persistent="false" />
+        <ListPreference
             android:key="dash_dual_mic"
             android:icon="@drawable/ic_dash_mic"
-            android:title="@string/dash_dual_title"
-            android:enabled="false"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
+            android:title="@string/dash_dual_mic_title"
+            android:entries="@array/dash_dual_mic_items"
+            android:dialogTitle="@string/dash_dual_mic_title"
+            android:persistent="false" />
         <androidx.preference.SwitchPreferenceCompat
             android:key="dash_call_boost"
             android:icon="@drawable/ic_dash_sound"
-            android:title="@string/dash_call_title"
-            android:enabled="false"
-            android:persistent="false"
-            app:isPreferenceVisible="false" />
+            android:title="@string/dash_call_boost_title"
+            android:persistent="false" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/dash_parts_lights_touch">

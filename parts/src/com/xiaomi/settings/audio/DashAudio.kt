@@ -19,11 +19,17 @@ import android.util.Log
 import android.telecom.TelecomManager
 import java.util.concurrent.Executor
 
+import android.app.ActivityManager
+import android.media.MediaRecorder
+import android.os.Build
+import android.os.UserHandle
+import com.xiaomi.settings.R
+
 internal data class AudioState(
-    val route: AudioRoute,
-    val levels: Map<Effect, Int>,
-    val pending: Set<Effect>,
-    val rejected: Boolean,
+    val values: Map<Choice, Int>,
+    val status: Map<Choice, Int>,
+    val owner: Boolean,
+    val saveError: Boolean,
 )
 
 internal class DashAudio(private val context: Context) {
@@ -41,12 +47,27 @@ internal class DashAudio(private val context: Context) {
         runCatching { AudioSystem.setParameters(command) == 0 }.getOrDefault(false)
     }
     private val observers = mutableSetOf<(AudioState) -> Unit>()
+    private val saved = context.createDeviceProtectedStorageContext()
+        .getSharedPreferences("dash_audio_choices", Context.MODE_PRIVATE)
+    private val effects = SessionEffects()
+    private val values = Choice.values().associateWith {
+        it.valid(saved.getInt(it.key, 0))
+    }.toMutableMap()
+    private val voice = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).build()
     @Volatile private var visible = false
+    private var shuttingDown = false
     private var watching: Boolean? = null
+    private var lastBlock = ""
     private var retryMs = 1000L
+    private var routeRetries = 0
+    private val retry = Runnable { refresh() }
 
     init {
-        if (policy.hasRequests()) worker.post { refresh(clear = true) }
+        if (Build.IS_DEBUGGABLE || policy.hasRequests()) worker.post {
+            // Recover the last driver baseline before applying any saved R8 choices.
+            if (policy.hasRequests()) policy.reconcile(AudioRoute(), true)
+            refresh()
+        }
     }
 
     fun observe(listener: (AudioState) -> Unit) {
@@ -60,27 +81,34 @@ internal class DashAudio(private val context: Context) {
         visible = observers.isNotEmpty()
     }
 
-    fun request(effect: Effect, level: Int) {
-        worker.post { refresh(effect, level) }
+    private fun owner() = Build.IS_DEBUGGABLE && ActivityManager.getCurrentUser() == UserHandle.USER_SYSTEM
+
+    fun save(choice: Choice, value: Int) {
+        worker.post {
+            if (!owner() || choice.valid(value) != value) return@post
+            val success = saved.edit().putInt(choice.key, value).commit()
+            if (success) values[choice] = value
+            refresh(saveError = !success)
+        }
     }
 
-    private fun speakerPlaybackActive(): Boolean {
+    private fun speakerSession(): Int {
         val players = audio.activePlaybackConfigurations.filter {
             it.isActive && it.audioAttributes.usage == AudioAttributes.USAGE_MEDIA
-        }.map { config -> config.audioDeviceInfos.map { it.type } }
-        val external = players.any { it.isEmpty() } &&
+        }
+        val session = players.map { it.sessionId }.distinct().singleOrNull() ?: return 0
+        if (session <= 0 || players.any { UserHandle.getUserId(it.clientUid) != UserHandle.USER_SYSTEM }) return 0
+        val outputs = players.map { config -> config.audioDeviceInfos.map { it.type } }
+        val external = outputs.any { it.isEmpty() } &&
             audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any {
                 it.type != AudioDeviceInfo.TYPE_BUILTIN_SPEAKER &&
                     it.type != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE &&
                     it.type != AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE &&
                     it.type != AudioDeviceInfo.TYPE_TELEPHONY
             }
-        return speakerPlayback(
-            AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
-            audio.getAudioDevicesForAttributes(media).map { it.type },
-            players,
-            external,
-        )
+        return if (speakerPlayback(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
+            audio.getAudioDevicesForAttributes(media).map { it.type }, outputs, external)
+        ) session else 0
     }
 
     private fun readDualMic(): Boolean? = runCatching {
@@ -89,70 +117,161 @@ internal class DashAudio(private val context: Context) {
         parseDualMic(support, AudioSystem.getParameters("Get_Dual_Mic_Setting"))
     }.getOrNull()
 
+    private fun block(reason: String): Boolean {
+        if (reason != lastBlock) Log.i("DashAudio", "Cellular control paused: $reason")
+        lastBlock = reason
+        return false
+    }
+
+    private fun regularCall(): Boolean {
+        val telecom = context.getSystemService(TelecomManager::class.java) ?: return block("no telecom service")
+        return try {
+            when {
+                !telecom.isInCall -> block("no Telecom call")
+                telecom.isInEmergencyCall -> block("restricted call")
+                else -> true
+            }
+        } catch (e: RuntimeException) {
+            block("Telecom check " + e.javaClass.simpleName)
+        }
+    }
+
     private fun route(): AudioRoute {
         val mode = audio.mode
         val call = mode == AudioManager.MODE_IN_COMMUNICATION
-        val cellular = mode == AudioManager.MODE_IN_CALL && runCatching {
-            val telecom = context.getSystemService(TelecomManager::class.java)
-            telecom != null && telecom.isInCall && !telecom.isInEmergencyCall
-        }.getOrDefault(false)
+        val cellMode = mode == AudioManager.MODE_IN_CALL
+        val cellular = cellMode && regularCall()
         val device = if (call || cellular) audio.communicationDevice else null
-        val speaker = device?.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
-        val handset = device?.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
-        val inputs = if (call) audio.activeRecordingConfigurations.filterNot { it.isClientSilenced }
-            else emptyList()
+        // Some modem-managed calls supply only a policy route. Never infer speakerphone
+        // from volume, and never replace a known external device with a fallback.
+        val output = device ?: if (cellular) {
+            audio.getAudioDevicesForAttributes(voice).singleOrNull()
+        } else null
+        val speaker = output?.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
+        val local = speaker || output?.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
+        val input = if (call && local) audio.activeRecordingConfigurations
+            .filterNot { it.isClientSilenced }.singleOrNull() else null
+        val builtIn = input != null && input.clientAudioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION &&
+            input.audioDevice?.type == AudioDeviceInfo.TYPE_BUILTIN_MIC &&
+            UserHandle.getUserId(input.clientUid) == UserHandle.USER_SYSTEM
         val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
         val volume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
-        val mediaOnly = mode == AudioManager.MODE_NORMAL && volume == max &&
+        val playback = if (mode == AudioManager.MODE_NORMAL && volume > 0 &&
             !audio.isStreamMute(AudioManager.STREAM_MUSIC) && audio.isMusicActive &&
-            speakerPlaybackActive()
+            values[Choice.SPEAKER] == 1) speakerSession() else 0
+        val dual = if (cellular && local) readDualMic() else null
+        if (cellular) {
+            when {
+                !local || (output?.id ?: 0) == 0 -> block("no confirmed built-in call device")
+                dual == null -> block("no dual mic readback")
+                else -> lastBlock = ""
+            }
+        } else if (!cellMode) lastBlock = ""
         return AudioRoute(
-            cellular = cellular,
-            phoneRoute = handset || speaker,
+            cellularMode = cellMode, cellular = cellular, phoneRoute = local,
             callAtMax = cellular && !audio.isStreamMute(AudioManager.STREAM_VOICE_CALL) &&
                 audio.getStreamVolume(AudioManager.STREAM_VOICE_CALL) ==
                 audio.getStreamMaxVolume(AudioManager.STREAM_VOICE_CALL),
             callBoostSupported = SystemProperties.getInt("ro.vendor.audio.volume.boost.supportMtk", 0) == 15,
-            dualMic = if (cellular && (handset || speaker)) readDualMic() else null,
-            internetCall = call,
-            phoneMic = (handset || speaker) && inputs.isNotEmpty() &&
-                inputs.all { it.audioDevice?.type == AudioDeviceInfo.TYPE_BUILTIN_MIC },
-            callDevice = device?.id ?: 0,
-            speakerCall = speaker,
-            wiredCall = device?.type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
-                device?.type == AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-            mediaOnly = mediaOnly,
-            mediaVolume = volume,
-            mediaMax = max,
+            dualMic = dual, internetCall = call, phoneMic = builtIn,
+            micSession = if (builtIn) input!!.clientAudioSessionId else 0,
+            callDevice = output?.id ?: 0, speakerCall = speaker,
+            mediaOnly = playback > 0, mediaSession = playback, mediaVolume = volume, mediaMax = max,
             micSupported = SystemProperties.getBoolean("ro.vendor.audio.meeting.mode", false) &&
                 SystemProperties.getInt("ro.vendor.audio.meeting.mode.type", 0) == 2,
-            listenSupported = SystemProperties.getBoolean("ro.vendor.audio.rx.css", false),
+            listenSupported = SystemProperties.getBoolean("ro.vendor.audio.rx.css", false) &&
+                SystemProperties.getInt("ro.vendor.audio.meeting.mode", 0) == 1,
             speakerSupported = SystemProperties.getBoolean("ro.vendor.audio.supervolume.support", false)
         )
     }
 
-    private val retry = Runnable { refresh() }
-    private fun refresh(effect: Effect? = null, level: Int = 0, clear: Boolean = false) {
+    private fun refresh(clear: Boolean = false, saveError: Boolean = false) {
         worker.removeCallbacks(retry)
-        if (!visible && effect == null && !policy.hasRequests()) return
         val ready = watching ?: runCatching { watch() }.onFailure {
             Log.w("DashAudio", "Audio callbacks unavailable", it)
         }.isSuccess.also { watching = it }
-        val current = runCatching { route() }.getOrDefault(AudioRoute())
-        policy.reconcile(current, clear || !ready)
-        val rejected = effect != null && ((!ready && level != 0) ||
-            !policy.change(effect, level, current))
-        if (policy.hasRequests()) {
-            val retryReset = Effect.values().any { policy.pending(it) }
-            worker.postDelayed(retry, if (retryReset) retryMs else 2000L)
-            retryMs = if (retryReset) (retryMs * 2).coerceAtMost(30000L) else 1000L
+        val owner = runCatching { owner() }.getOrDefault(false)
+        val enabled = ready && owner && !clear && !shuttingDown
+        val needed = visible || policy.hasRequests() || values.any { (key, value) ->
+            key != Choice.GRADE && value != 0
         }
+        val current = if (enabled && needed) runCatching { route() }.onFailure {
+            Log.w("DashAudio", "Audio route unavailable: " + it.javaClass.simpleName)
+        }.getOrNull() else null
+        val route = current ?: AudioRoute()
+        policy.reconcile(route, current == null)
+        val target = plan(route, values)
+        val status = mutableMapOf<Choice, Int>()
+        fun apply(effect: Effect, value: Int, choice: Choice) {
+            if (policy.level(effect) == value) return
+            if (!policy.change(effect, value, route)) status[choice] = R.string.dash_audio_stopped
+        }
+        // Drop the previous path before entering a new one. Never layer two preset gains.
+        if (target.xiaomiGrade == 0) apply(Effect.SPEAKER, 0, Choice.SPEAKER)
+        val safe = if (policy.hasPending()) SoundPlan() else target
+        val failed = effects.apply(safe)
+        if (safe.suppression > 0 && Choice.MIC !in failed && route.micSupported) {
+            apply(Effect.MIC, 1, Choice.MIC)
+        } else apply(Effect.MIC, 0, Choice.MIC)
+        apply(Effect.LISTEN, if (safe.listen) 1 else 0, Choice.LISTEN)
+        apply(Effect.CALL, if (safe.callBoost) 1 else 0, Choice.CALL)
+        if (safe.dual != null && route.dualMic != safe.dual) {
+            if (!policy.change(Effect.DUAL, if (safe.dual) 1 else 0, route)) {
+                status[Choice.DUAL] = R.string.dash_audio_stopped
+            }
+        } else if (safe.dual == null && policy.level(Effect.DUAL) != 0) {
+            policy.restoreDual(route)
+        }
+        if (safe.xiaomiGrade > 0) {
+            if (safe.xiaomiGrade == 2 && policy.level(Effect.SPEAKER) == 0) {
+                apply(Effect.SPEAKER, 1, Choice.SPEAKER)
+            }
+            if (Choice.SPEAKER !in status) apply(Effect.SPEAKER, safe.xiaomiGrade, Choice.SPEAKER)
+        }
+        for (key in failed) status[key] = R.string.dash_audio_stopped
+        val settling = route.cellularMode && (!route.cellular || route.callDevice == 0 || route.dualMic == null)
+        if (!settling) routeRetries = 0
+        val pending = policy.hasPending()
+        if (!shuttingDown && (pending || (enabled && (policy.hasRequests() || route.micSession > 0 ||
+            route.mediaSession > 0 || (route.cellularMode && needed) || (current == null && needed))))) {
+            val delay = when {
+                pending -> retryMs
+                settling && routeRetries++ < 4 -> 500L
+                else -> 2000L
+            }
+            worker.postDelayed(retry, delay)
+        }
+        retryMs = if (pending) (retryMs * 2).coerceAtMost(30000L) else 1000L
         if (!visible) return
-        val actual = if (effect == Effect.DUAL || current.dualMic != null) {
-            current.copy(dualMic = if (current.cellular && current.phoneRoute) readDualMic() else null)
-        } else current
-        val state = AudioState(actual, Effect.values().associateWith(policy::level),
-            Effect.values().filter(policy::pending).toSet(), rejected)
+        val dual = if (route.dualMic != null) readDualMic() else null
+        for (key in Choice.values()) {
+            status[key] = when {
+                !owner -> R.string.dash_audio_owner
+                pending -> R.string.dash_audio_retry
+                !ready || current == null -> R.string.dash_audio_unavailable
+                key in status -> status.getValue(key)
+                key == Choice.MIC && safe.suppression > 0 ||
+                    key == Choice.GAIN && safe.gain > 0 ||
+                    key == Choice.SPEAKER && safe.gainMb > 0 -> R.string.dash_audio_active
+                key == Choice.CALL && safe.callBoost || key == Choice.LISTEN && safe.listen ||
+                    key == Choice.SPEAKER && safe.xiaomiGrade > 0 -> R.string.dash_audio_unconfirmed
+                key == Choice.DUAL && dual != null -> if (dual) R.string.dash_audio_on else R.string.dash_audio_off
+                (key == Choice.CALL || key == Choice.DUAL) && route.cellularMode && !route.cellular ->
+                    R.string.dash_audio_call_unknown
+                (key == Choice.CALL || key == Choice.DUAL) && route.cellular &&
+                    (!route.phoneRoute || route.callDevice == 0) -> R.string.dash_audio_call_route
+                key == Choice.DUAL && route.cellular -> R.string.dash_audio_dual_unknown
+                key == Choice.DUAL -> R.string.dash_audio_wait_call
+                key == Choice.CALL -> R.string.dash_audio_wait_call_boost
+                key == Choice.SPEAKER && values.getValue(Choice.GRADE) >= 3 -> R.string.dash_audio_wait_xiaomi
+                key == Choice.SPEAKER -> R.string.dash_audio_wait_media
+                key == Choice.LISTEN && !route.listenSupported -> R.string.dash_audio_stopped
+                key == Choice.LISTEN -> R.string.dash_audio_wait_output
+                values[key] == 0 -> R.string.dash_audio_default
+                else -> R.string.dash_audio_voip
+            }
+        }
+        val state = AudioState(values.toMap(), status, owner, saveError)
         context.mainExecutor.execute { observers.toList().forEach { it(state) } }
     }
 
@@ -175,11 +294,16 @@ internal class DashAudio(private val context: Context) {
             addAction(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
             addAction(Intent.ACTION_USER_SWITCHED)
             addAction(Intent.ACTION_SHUTDOWN)
+            addAction(Intent.ACTION_USER_UNLOCKED)
+            addAction(Intent.ACTION_BOOT_COMPLETED)
         }
         context.registerReceiver(object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                refresh(clear = intent.action != AudioManager.VOLUME_CHANGED_ACTION &&
-                    intent.action != AudioManager.STREAM_MUTE_CHANGED_ACTION)
+                if (intent.action == Intent.ACTION_SHUTDOWN) shuttingDown = true
+                val clear = intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY ||
+                    intent.action == Intent.ACTION_USER_SWITCHED
+                refresh(clear = clear)
+                if (clear) worker.postDelayed(retry, 750)
             }
         }, filter, null, worker, Context.RECEIVER_NOT_EXPORTED)
     }

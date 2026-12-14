@@ -28,7 +28,6 @@ ro.vendor.audio.dolby.dax.support=true
 ro.vendor.audio.hifi=true
 ro.vendor.audio.gain.support=true
 ro.vendor.audio.media.volume.steps=30
-ro.vendor.audio.meeting.mode=true
 ro.vendor.audio.offload_to_music=true
 ro.vendor.audio.reverse_mic=true
 ro.vendor.audio.soundtrigger.support_record_type=0x0011
