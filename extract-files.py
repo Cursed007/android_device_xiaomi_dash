@@ -68,7 +68,20 @@ def blob_fixup_zero_wlan_wakelock_cfg(
 ):
     with open(file_path, 'rb') as f:
         data = f.read()
+    # Match the packaged Dash WLAN settings even when extracting a stock image
+    # that already carries wake-lock overrides. Leave unrelated keys alone.
+    import re
+    for key, value in (
+        (b'ScreenOnBeaconTimeoutCount', b'20'),
+        (b'BcnTimeoutCountBT', b'25'),
+        (b'AisRoamingNumber', b'2'),
+        (b'CoexFddSupport', b'1'),
+    ):
+        data = re.sub(rb'(?m)^(' + key + rb'[ \t]+)[0-9]+(?=[ \t\r]*$)',
+                      lambda match: match[1] + value, data)
     if b'WakeLockThreadTO' in data:
+        with open(file_path, 'wb') as f:
+            f.write(data)
         return
     if not data.endswith(b'\n'):
         data += b'\n'
