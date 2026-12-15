@@ -19,7 +19,7 @@ class PublicSound(unittest.TestCase):
             'dash_mic_cleanup', 'dash_speaker_enhancement', 'dash_listen_cleanup', 'dash_call_boost'])
         self.assertEqual([strings[n.get(ns + 'title').split('/')[1]].text for n in sound], [
             'Microphone noise reduction', 'Speaker enhancement', 'Incoming voice cleanup', 'Call volume boost'])
-        self.assertEqual([n.tag.split('.')[-1] for n in sound], ['ListPreference'] * 2 + ['SwitchPreferenceCompat'] * 2)
+        self.assertEqual([n.tag.split('.')[-1] for n in sound], ['ListPreference'] * 2 + ['SwitchPreferenceCompat', 'ListPreference'])
         self.assertTrue(all(n.get(ns + 'persistent') == 'false' for n in sound))
         items = [[item.text for item in strings[n.get(ns + 'entries').split('/')[1]]] for n in sound[:2]]
         self.assertEqual(items[0], ['Device default', 'Off', 'Low', 'Medium', 'High'])
@@ -28,6 +28,15 @@ class PublicSound(unittest.TestCase):
         for level, item in zip(('200%', '400%'), items[1][4:]):
             self.assertIn('Xiaomi ' + level, item)
             self.assertIn('experimental', item.lower())
+
+    def test_call_routes(self):
+        call = sound[-1]
+        choices = strings[call.get(ns + 'entries').split('/')[1]]
+        self.assertEqual([item.text for item in choices],
+                         ['Off', 'Speakerphone only', 'Earpiece only', 'Speakerphone and earpiece'])
+        self.assertIn('maximum', strings['dash_audio_wait_call_boost'].text)
+        self.assertIn('loud', strings['dash_call_boost_dialog'].text)
+        self.assertEqual(call.get(ns + 'dialogTitle'), '@string/dash_call_boost_dialog')
 
     def test_owner(self):
         for file in ('DashAudio.kt', 'AudioPreferences.kt'):

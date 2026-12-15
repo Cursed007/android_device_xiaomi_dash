@@ -40,6 +40,7 @@ internal data class AudioRoute(
     val phoneMic: Boolean = false,
     val callDevice: Int = 0,
     val speakerCall: Boolean = false,
+    val earpieceCall: Boolean = false,
     val wiredCall: Boolean = false,
     val mediaOnly: Boolean = false,
     val mediaVolume: Int = 0,

@@ -21,6 +21,13 @@
     </string-array>
     <string name="dash_listen_cleanup_title">Incoming voice cleanup</string>
     <string name="dash_call_boost_title">Call volume boost</string>
+    <string name="dash_call_boost_dialog">Call volume boost may be very loud. Start at low volume.</string>
+    <string-array name="dash_call_boost_items">
+        <item>Off</item>
+        <item>Speakerphone only</item>
+        <item>Earpiece only</item>
+        <item>Speakerphone and earpiece</item>
+    </string-array>
     <string name="dash_audio_save_error">Could not save the sound setting. Try again.</string>
     <string name="dash_audio_summary">%1$s · %2$s</string>
     <string name="dash_audio_default">Uses the device settings for internet calls</string>
@@ -29,7 +36,7 @@
     <string name="dash_audio_wait_media">For the phone speaker only. Start at low volume.</string>
     <string name="dash_audio_wait_xiaomi">Experimental preset for speaker playback at maximum volume. May be very loud.</string>
     <string name="dash_audio_wait_call">Applies during regular phone calls on the handset or speaker</string>
-    <string name="dash_audio_wait_call_boost">Experimental. Only for cellular calls on speakerphone at maximum volume. May be very loud.</string>
+    <string name="dash_audio_wait_call_boost">Experimental. Applies to cellular calls at maximum call volume. May be very loud.</string>
     <string name="dash_audio_unconfirmed">Requested from the driver. Effect not confirmed.</string>
     <string name="dash_audio_active">Applied to this session</string>
     <string name="dash_audio_on">Driver reports on</string>

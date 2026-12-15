@@ -169,7 +169,8 @@ internal class DashAudio(private val context: Context) {
             audio.getAudioDevicesForAttributes(voice).singleOrNull()
         } else null
         val speaker = output?.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
-        val local = speaker || output?.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
+        val earpiece = output?.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
+        val local = speaker || earpiece
         val input = if (call && local) audio.activeRecordingConfigurations
             .filterNot { it.isClientSilenced }.singleOrNull() else null
         val builtIn = input != null && input.clientAudioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION &&
@@ -196,7 +197,7 @@ internal class DashAudio(private val context: Context) {
             callBoostSupported = SystemProperties.getInt("ro.vendor.audio.volume.boost.supportMtk", 0) == 15,
             dualMic = dual, internetCall = call, phoneMic = builtIn,
             micSession = if (builtIn) input!!.clientAudioSessionId else 0,
-            callDevice = output?.id ?: 0, speakerCall = speaker,
+            callDevice = output?.id ?: 0, speakerCall = speaker, earpieceCall = earpiece,
             mediaOnly = playback > 0, mediaSession = playback, mediaVolume = volume, mediaMax = max,
             micSupported = SystemProperties.getBoolean("ro.vendor.audio.meeting.mode", false) &&
                 SystemProperties.getInt("ro.vendor.audio.meeting.mode.type", 0) == 2,

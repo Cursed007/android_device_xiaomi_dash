@@ -42,10 +42,12 @@
             android:icon="@drawable/ic_dash_sound"
             android:title="@string/dash_listen_cleanup_title"
             android:persistent="false" />
-        <androidx.preference.SwitchPreferenceCompat
+        <ListPreference
             android:key="dash_call_boost"
             android:icon="@drawable/ic_dash_sound"
             android:title="@string/dash_call_boost_title"
+            android:entries="@array/dash_call_boost_items"
+            android:dialogTitle="@string/dash_call_boost_dialog"
             android:persistent="false" />
     </PreferenceCategory>
 
