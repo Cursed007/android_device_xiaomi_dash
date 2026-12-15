@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="dash_audio_title">Sound</string>
-    <string name="dash_mic_cleanup_title">Internet call mic noise reduction</string>
+    <string name="dash_mic_cleanup_title">Microphone noise reduction</string>
     <string-array name="dash_mic_cleanup_items">
         <item>Device default</item>
         <item>Off</item>
@@ -10,38 +10,26 @@
         <item>Medium</item>
         <item>High</item>
     </string-array>
-    <string name="dash_auto_gain_title">Automatic microphone gain</string>
-    <string-array name="dash_auto_gain_items">
-        <item>Device default</item>
+    <string name="dash_speaker_enhancement_title">Speaker enhancement</string>
+    <string-array name="dash_speaker_enhancement_items">
         <item>Off</item>
-        <item>On</item>
-    </string-array>
-    <string name="dash_listen_cleanup_title">Incoming voice cleanup (experimental)</string>
-    <string name="dash_speaker_boost_title">Speaker boost</string>
-    <string name="dash_speaker_grade_title">Speaker boost level</string>
-    <string-array name="dash_speaker_grade_items">
         <item>Mild (+1.5 dB)</item>
         <item>Moderate (+3 dB)</item>
         <item>Strong (+4.5 dB)</item>
         <item>Xiaomi 200% (experimental)</item>
         <item>Xiaomi 400% (experimental)</item>
     </string-array>
-    <string name="dash_dual_mic_title">Cellular mic noise reduction</string>
-    <string-array name="dash_dual_mic_items">
-        <item>Device default</item>
-        <item>Off</item>
-        <item>On</item>
-    </string-array>
-    <string name="dash_call_boost_title">Speakerphone call boost (experimental)</string>
+    <string name="dash_listen_cleanup_title">Incoming voice cleanup</string>
+    <string name="dash_call_boost_title">Call volume boost</string>
     <string name="dash_audio_save_error">Could not save the sound setting. Try again.</string>
     <string name="dash_audio_summary">%1$s · %2$s</string>
-    <string name="dash_audio_default">Uses the existing call settings</string>
+    <string name="dash_audio_default">Uses the device settings for internet calls</string>
     <string name="dash_audio_voip">Applies during internet calls using the built-in microphone</string>
-    <string name="dash_audio_wait_output">Applies during internet calls on the phone speaker</string>
-    <string name="dash_audio_wait_media">Plays through the phone speaker only. Start at a low volume.</string>
+    <string name="dash_audio_wait_output">Experimental. Cleans up incoming internet calls on the phone speaker.</string>
+    <string name="dash_audio_wait_media">For the phone speaker only. Start at low volume.</string>
     <string name="dash_audio_wait_xiaomi">Experimental preset for speaker playback at maximum volume. May be very loud.</string>
     <string name="dash_audio_wait_call">Applies during regular phone calls on the handset or speaker</string>
-    <string name="dash_audio_wait_call_boost">Only on speakerphone at maximum call volume. May be very loud.</string>
+    <string name="dash_audio_wait_call_boost">Experimental. Only for cellular calls on speakerphone at maximum volume. May be very loud.</string>
     <string name="dash_audio_unconfirmed">Requested from the driver. Effect not confirmed.</string>
     <string name="dash_audio_active">Applied to this session</string>
     <string name="dash_audio_on">Driver reports on</string>

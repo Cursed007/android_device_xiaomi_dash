@@ -31,35 +31,16 @@
             android:dialogTitle="@string/dash_mic_cleanup_title"
             android:persistent="false" />
         <ListPreference
-            android:key="dash_auto_gain"
-            android:icon="@drawable/ic_dash_mic"
-            android:title="@string/dash_auto_gain_title"
-            android:entries="@array/dash_auto_gain_items"
-            android:dialogTitle="@string/dash_auto_gain_title"
+            android:key="dash_speaker_enhancement"
+            android:icon="@drawable/ic_dash_sound"
+            android:title="@string/dash_speaker_enhancement_title"
+            android:entries="@array/dash_speaker_enhancement_items"
+            android:dialogTitle="@string/dash_speaker_enhancement_title"
             android:persistent="false" />
         <androidx.preference.SwitchPreferenceCompat
             android:key="dash_listen_cleanup"
             android:icon="@drawable/ic_dash_sound"
             android:title="@string/dash_listen_cleanup_title"
-            android:persistent="false" />
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="dash_speaker_boost"
-            android:icon="@drawable/ic_dash_sound"
-            android:title="@string/dash_speaker_boost_title"
-            android:persistent="false" />
-        <ListPreference
-            android:key="dash_speaker_grade"
-            android:icon="@drawable/ic_dash_sound"
-            android:title="@string/dash_speaker_grade_title"
-            android:entries="@array/dash_speaker_grade_items"
-            android:dialogTitle="@string/dash_speaker_grade_title"
-            android:persistent="false" />
-        <ListPreference
-            android:key="dash_dual_mic"
-            android:icon="@drawable/ic_dash_mic"
-            android:title="@string/dash_dual_mic_title"
-            android:entries="@array/dash_dual_mic_items"
-            android:dialogTitle="@string/dash_dual_mic_title"
             android:persistent="false" />
         <androidx.preference.SwitchPreferenceCompat
             android:key="dash_call_boost"

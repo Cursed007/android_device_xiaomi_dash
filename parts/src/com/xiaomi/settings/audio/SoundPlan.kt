@@ -14,6 +14,34 @@ internal enum class Choice(val key: String, val max: Int) {
     fun valid(value: Int) = if (value in 0..max) value else 0
 }
 
+// The menu stores one value per control. The audio engine expects a separate
+// speaker enable flag and zero-based grade. Never load hidden debug overrides.
+internal enum class SoundControl(val choice: Choice, val key: String = choice.key, val max: Int = choice.max) {
+    MIC(Choice.MIC),
+    SPEAKER(Choice.SPEAKER, "dash_speaker_enhancement", Choice.GRADE.max + 1),
+    LISTEN(Choice.LISTEN),
+    CALL(Choice.CALL);
+
+    fun selected(values: Map<Choice, Int>): Int {
+        val level = values.getValue(choice)
+        return if (this == SPEAKER && level == 1) values.getValue(Choice.GRADE) + 1 else level
+    }
+}
+
+internal fun loadSoundChoices(read: (String) -> Int): Map<Choice, Int> {
+    val values = Choice.values().associateWith { 0 }.toMutableMap()
+    for (control in SoundControl.values()) {
+        val value = read(control.key).takeIf { it in 0..control.max } ?: 0
+        if (control == SoundControl.SPEAKER) {
+            values[Choice.SPEAKER] = if (value == 0) 0 else 1
+            values[Choice.GRADE] = (value - 1).coerceAtLeast(0)
+        } else {
+            values[control.choice] = value
+        }
+    }
+    return values
+}
+
 internal data class SoundPlan(
     val captureSession: Int = 0,
     val suppression: Int = 0,

@@ -24,7 +24,6 @@ import java.util.concurrent.Executor
 
 import android.app.ActivityManager
 import android.media.MediaRecorder
-import android.os.Build
 import android.os.UserHandle
 import com.xiaomi.settings.R
 
@@ -50,12 +49,13 @@ internal class DashAudio(private val context: Context) {
         runCatching { AudioSystem.setParameters(command) == 0 }.getOrDefault(false)
     }
     private val observers = mutableSetOf<(AudioState) -> Unit>()
+    // Do not silently re-enable boosts selected on a seven-control test build.
+    // Keep the existing, separate driver reset journal for upgrade recovery.
     private val saved = context.createDeviceProtectedStorageContext()
-        .getSharedPreferences("dash_audio_choices", Context.MODE_PRIVATE)
+        .getSharedPreferences("dash_audio_choices_v2", Context.MODE_PRIVATE)
     private val effects = SessionEffects()
-    private val values = Choice.values().associateWith {
-        it.valid(saved.getInt(it.key, 0))
-    }.toMutableMap()
+    private fun readChoices() = loadSoundChoices { saved.getInt(it, 0) }
+    private var values = readChoices()
     private val voice = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).build()
     @Volatile private var visible = false
     private var shuttingDown = false
@@ -66,8 +66,8 @@ internal class DashAudio(private val context: Context) {
     private val retry = Runnable { refresh() }
 
     init {
-        if (Build.IS_DEBUGGABLE || policy.hasRequests()) worker.post {
-            // Recover the last driver baseline before applying any saved R8 choices.
+        if (UserHandle.myUserId() == UserHandle.USER_SYSTEM) worker.post {
+            // Restore any outstanding driver overrides before applying saved choices.
             if (policy.hasRequests()) policy.reconcile(AudioRoute(), true)
             refresh()
         }
@@ -84,13 +84,14 @@ internal class DashAudio(private val context: Context) {
         visible = observers.isNotEmpty()
     }
 
-    private fun owner() = Build.IS_DEBUGGABLE && ActivityManager.getCurrentUser() == UserHandle.USER_SYSTEM
+    private fun owner() = UserHandle.myUserId() == UserHandle.USER_SYSTEM &&
+        ActivityManager.getCurrentUser() == UserHandle.USER_SYSTEM
 
-    fun save(choice: Choice, value: Int) {
+    fun save(control: SoundControl, value: Int) {
         worker.post {
-            if (!owner() || choice.valid(value) != value) return@post
-            val success = saved.edit().putInt(choice.key, value).commit()
-            if (success) values[choice] = value
+            if (!owner() || value !in 0..control.max) return@post
+            val success = saved.edit().putInt(control.key, value).commit()
+            if (success) values = readChoices()
             refresh(saveError = !success)
         }
     }

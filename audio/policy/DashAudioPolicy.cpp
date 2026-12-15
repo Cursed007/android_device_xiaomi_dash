@@ -96,9 +96,8 @@ extern "C" __attribute__((visibility("default"))) AudioPolicyInterface* createAu
     const auto& suffix = config->getEngineLibraryNameSuffix();
     auto engine = fromHal ? loadApmEngineLibraryAndCreateEngine(suffix, hal.engineConfig)
                           : loadApmEngineLibraryAndCreateEngine(suffix);
-    const bool enabled = base::GetBoolProperty("ro.debuggable", false) &&
-                         base::GetProperty("ro.build.type", "") == "userdebug" &&
-                         base::GetProperty("ro.product.device", "") == "dash";
+    // Only Dash supplies the matching MediaTek speaker profiles.
+    const bool enabled = base::GetProperty("ro.product.device", "") == "dash";
     std::unique_ptr<AudioPolicyManager> manager;
     if (enabled) {
         manager = std::make_unique<dash::DashPolicy>(config, std::move(engine), *client);
