@@ -25,13 +25,20 @@ class PowerProfileFragment : SettingsBasePreferenceFragment() {
     private data class Choice(val row: SelectorWithWidgetPreference, val description: CharSequence)
 
     private lateinit var choices: Map<PowerProfile, Choice>
-    private val profiles get() = (requireActivity().application as PowerProfileApplication).profiles
+    private lateinit var profiles: PowerProfileController
     private val main = Handler(Looper.getMainLooper())
     private val refresh = Runnable { refreshSnapshot() }
     private var generation = 0
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.dash_power_profiles, rootKey)
+        // A persistent process may still own the previous APK during a staged update.
+        val owner = requireActivity().application as? PowerProfileApplication
+        if (owner == null) {
+            preferenceScreen.isEnabled = false
+            return
+        }
+        profiles = owner.profiles
         choices = PowerProfile.entries.associateWith { profile ->
             val row = requireNotNull(findPreference<SelectorWithWidgetPreference>(profile.key)).apply {
                 isEnabled = profiles.isOwner
@@ -54,7 +61,7 @@ class PowerProfileFragment : SettingsBasePreferenceFragment() {
 
     override fun onResume() {
         super.onResume()
-        refreshSnapshot()
+        if (::profiles.isInitialized) refreshSnapshot()
     }
 
     override fun onPause() {

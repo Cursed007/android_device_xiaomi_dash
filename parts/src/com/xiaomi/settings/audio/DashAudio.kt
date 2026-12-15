@@ -16,7 +16,10 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.SystemProperties
 import android.util.Log
-import android.telecom.TelecomManager
+import android.os.ServiceManager
+import android.telephony.SubscriptionManager
+import android.telephony.TelephonyManager
+import com.android.internal.telecom.ITelecomService
 import java.util.concurrent.Executor
 
 import android.app.ActivityManager
@@ -123,24 +126,41 @@ internal class DashAudio(private val context: Context) {
         return false
     }
 
-    private fun regularCall(): Boolean {
-        val telecom = context.getSystemService(TelecomManager::class.java) ?: return block("no telecom service")
-        return try {
-            when {
-                !telecom.isInCall -> block("no Telecom call")
-                telecom.isInEmergencyCall -> block("restricted call")
-                else -> true
-            }
-        } catch (e: RuntimeException) {
-            block("Telecom check " + e.javaClass.simpleName)
+    private var lastSignal: String? = null
+
+    private fun regularCall(cellMode: Boolean): Boolean {
+        // TelecomManager masks a failed emergency query as false. Check the service directly.
+        val telecom by lazy {
+            ITelecomService.Stub.asInterface(ServiceManager.checkService(Context.TELECOM_SERVICE))
         }
+        val signal = try {
+            cellularSignal(cellMode, offHook = {
+                val phone = context.getSystemService(TelephonyManager::class.java)
+                val sims = context.getSystemService(SubscriptionManager::class.java)
+                phone != null && sims?.activeSubscriptionInfoList.orEmpty().any {
+                    phone.createForSubscriptionId(it.subscriptionId).callStateForSubscription ==
+                        TelephonyManager.CALL_STATE_OFFHOOK
+                }
+            }, managed = {
+                telecom?.isInManagedCall(context.opPackageName, context.attributionTag) == true
+            }, emergency = { telecom?.isInEmergencyCall })
+        } catch (_: LinkageError) {
+            // A platform API mismatch must never enable call processing.
+            null
+        }
+        if (signal != lastSignal) {
+            lastSignal = signal
+            if (signal != null) Log.i("DashAudio", "Cellular source: $signal")
+        }
+        if (cellMode && signal == null) return block("ordinary call not confirmed")
+        return signal != null
     }
 
     private fun route(): AudioRoute {
         val mode = audio.mode
         val call = mode == AudioManager.MODE_IN_COMMUNICATION
         val cellMode = mode == AudioManager.MODE_IN_CALL
-        val cellular = cellMode && regularCall()
+        val cellular = regularCall(cellMode)
         val device = if (call || cellular) audio.communicationDevice else null
         // Some modem-managed calls supply only a policy route. Never infer speakerphone
         // from volume, and never replace a known external device with a fallback.

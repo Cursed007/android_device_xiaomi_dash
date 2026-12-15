@@ -9,6 +9,8 @@ android_app {
     defaults: ["SettingsLibDefaults"],
     srcs: ["src/**/*.kt"],
     platform_apis: true,
+    // Compile only. Telecom's boot class path supplies the runtime interface.
+    libs: ["dash-telecom-compile-api"],
     privileged: true,
     system_ext_specific: true,
     static_libs: [
@@ -22,4 +24,12 @@ android_app {
         "vendor.xiaomi.hardware.displayfeature_aidl-V2-java",
         "vendor.xiaomi.hw.touchfeature-V1-java",
     ],
+}
+
+// Restricted to this package and never dexed into XiaomiParts.
+java_library {
+    name: "dash-telecom-compile-api",
+    srcs: ["telecom-api/**/*.java"],
+    installable: false,
+    visibility: ["//visibility:private"],
 }

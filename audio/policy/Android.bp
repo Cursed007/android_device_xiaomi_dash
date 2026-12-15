@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Loaded by AudioPolicyService from the system linker namespace.
+cc_library_shared {
+    name: "libaudiopolicymanagercustom",
+    defaults: ["latest_android_media_audio_common_types_cpp_shared"],
+    srcs: ["DashAudioPolicy.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    header_libs: [
+        "libaudiopolicycommon",
+        "libaudiopolicyengine_interface_headers",
+        "libaudiopolicymanager_interface_headers",
+    ],
+    shared_libs: [
+        "audioclient-types-aidl-cpp",
+        "audiopolicy-aidl-cpp",
+        "framework-permission-aidl-cpp",
+        "libaudiofoundation",
+        "libaudiopolicy",
+        "libaudiopolicycomponents",
+        "libaudiopolicymanagerdefault",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "liblog",
+        "libmedia_helper",
+        "libutils",
+    ],
+}

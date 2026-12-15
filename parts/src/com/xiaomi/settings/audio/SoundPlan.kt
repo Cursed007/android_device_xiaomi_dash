@@ -47,3 +47,24 @@ internal fun plan(route: AudioRoute, prefs: Map<Choice, Int>): SoundPlan {
         xiaomiGrade = if (media && grade >= 3 && route.allows(Effect.SPEAKER)) grade - 2 else 0,
     )
 }
+
+// MODE_IN_CALL is necessary but does not establish an ordinary call on its own.
+// Obtain emergency status last. A missing or failed service must never count as "false".
+internal fun cellularSignal(
+    inCallMode: Boolean,
+    offHook: () -> Boolean,
+    managed: () -> Boolean,
+    emergency: () -> Boolean?,
+): String? {
+    if (!inCallMode) return null
+    val signal = when {
+        try { offHook() } catch (_: Exception) { false } -> "modem"
+        try { managed() } catch (_: Exception) { false } -> "managed"
+        else -> return null
+    }
+    return try {
+        signal.takeIf { emergency() == false }
+    } catch (_: Exception) {
+        null
+    }
+}

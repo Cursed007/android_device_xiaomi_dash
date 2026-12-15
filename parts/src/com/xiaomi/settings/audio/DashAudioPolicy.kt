@@ -144,8 +144,8 @@ internal class DashAudioPolicy(
         Effect.SPEAKER -> {
             // Stock media steps are 30. Xiaomi's two extra grades use HAL indices 16 and 17.
             val index = if (level == 0) route.mediaVolume.coerceIn(0, 30) / 2 else 15 + level
-            val action = if (level == 0) "off" else "on"
-            "SuperVolume=super_speaker_$action;SuperGrade=$level;SpkVolIdx=$index;SuperStream=3"
+            // MTK consumes this pair. Playback lifecycle belongs to the actual output in APM.
+            "SpkVolIdx=$index;SuperStream=3"
         }
     }
 }

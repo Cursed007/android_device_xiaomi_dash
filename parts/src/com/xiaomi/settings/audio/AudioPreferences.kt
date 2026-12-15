@@ -11,13 +11,17 @@ import com.xiaomi.settings.R
 import com.xiaomi.settings.power.PowerProfileApplication
 
 internal class AudioPreferences(private val screen: PreferenceFragmentCompat) {
-    private val controller = (screen.requireActivity().application as PowerProfileApplication).dashAudio
+    private val controller = (screen.requireActivity().application as? PowerProfileApplication)?.dashAudio
     private val controls = Choice.values().associateWith { choice ->
         requireNotNull(screen.findPreference<Preference>(choice.key)).apply {
             isEnabled = false
             if (this is ListPreference) {
                 entryValues = Array<CharSequence>(choice.max + 1) { it.toString() }
                 isPersistent = false
+                // ListPreference treats a summary as a format string. Show percentages literally.
+                if (choice == Choice.GRADE) {
+                    setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance())
+                }
             }
             setOnPreferenceChangeListener { _, new ->
                 val value = when (new) {
@@ -25,14 +29,14 @@ internal class AudioPreferences(private val screen: PreferenceFragmentCompat) {
                     is String -> new.toIntOrNull()
                     else -> null
                 }
-                if (value != null && value in 0..choice.max) controller.save(choice, value)
+                if (value != null && value in 0..choice.max) controller?.save(choice, value)
                 false // reflect the saved value only after the worker has committed it
             }
         }
     }
 
     init {
-        screen.findPreference<Preference>("dash_audio")?.isVisible = Build.IS_DEBUGGABLE
+        screen.findPreference<Preference>("dash_audio")?.isVisible = Build.IS_DEBUGGABLE && controller != null
     }
 
     private val listener: (AudioState) -> Unit = { state ->
@@ -46,8 +50,9 @@ internal class AudioPreferences(private val screen: PreferenceFragmentCompat) {
             when (pref) {
                 is ListPreference -> {
                     pref.value = value.toString()
-                    pref.summary = if (key == Choice.GRADE) pref.entry
-                        else screen.getString(R.string.dash_audio_summary, pref.entry, status)
+                    if (key != Choice.GRADE) {
+                        pref.summary = screen.getString(R.string.dash_audio_summary, pref.entry, status)
+                    }
                 }
                 is SwitchPreferenceCompat -> {
                     pref.isChecked = value == 1
@@ -58,7 +63,7 @@ internal class AudioPreferences(private val screen: PreferenceFragmentCompat) {
     }
 
     fun start() {
-        if (Build.IS_DEBUGGABLE) controller.observe(listener)
+        if (Build.IS_DEBUGGABLE) controller?.observe(listener)
     }
-    fun stop() = controller.remove(listener)
+    fun stop() = controller?.remove(listener)
 }

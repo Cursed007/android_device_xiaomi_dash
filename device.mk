@@ -34,9 +34,12 @@ PRODUCT_PACKAGES += checkpoint_gc
 
 # Dash Parts audio experiments for the private userdebug build only.
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+PRODUCT_PACKAGES += libaudiopolicymanagercustom
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.audio.meeting.mode=1 \
     ro.vendor.audio.meeting.mode.type=2 \
+    ro.vendor.audio.volume_super_customsetstreamtype=true \
+    ro.vendor.audio.volume_super_boost=true \
     ro.vendor.audio.supervolume.support=true \
     ro.vendor.audio.volume.boost.supportMtk=15 \
     ro.vendor.audio.rx.css=true
