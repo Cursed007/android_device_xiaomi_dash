@@ -40,6 +40,9 @@ allow parts_app media_session_service:service_manager find;
 allow parts_app audioserver_service:service_manager find;
 allow parts_app radio_service:service_manager find;
 
+# DashAudio must check Telecom for emergency calls before enabling call effects.
+allow parts_app telecom_service:service_manager find;
+
 # Global profiles use the registered power HAL extension for all writes.
 hal_client_domain(parts_app, hal_power)
 allow parts_app sysfs_devices_system_cpu:dir search;

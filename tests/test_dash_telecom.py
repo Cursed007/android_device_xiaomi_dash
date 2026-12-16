@@ -22,6 +22,16 @@ assert 'static native ITelecomService asInterface(IBinder binder)' in stub
 print('PASS Telecom Binder API matches the Android source')
 
 
+# A matching Binder interface cannot detect a service hidden from parts_app.
+# Check the private rule in the Dash source even when there is no built image.
+policy = device / 'sepolicy/private/parts_app.te'
+rules = re.sub(r'#.*', '', policy.read_text())
+assert re.search(r'(?m)^\s*allow\s+parts_app\s+telecom_service:service_manager\s+find\s*;', rules), (
+    'Dash Parts cannot look up Telecom to confirm an ordinary call'
+)
+print('PASS Dash Parts has the targeted Telecom lookup rule')
+
+
 def classes(dex):
     # A reference is expected. A definition would shadow the boot class path.
     assert dex.startswith(b'dex\n')
