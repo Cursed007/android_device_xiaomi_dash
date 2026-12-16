@@ -1,1 +1,4 @@
 attribute dash_native_app_zygote;
+
+# Only Dash Parts may traverse the vendor thermal tree for its game hint.
+attribute dash_game_charging_client;

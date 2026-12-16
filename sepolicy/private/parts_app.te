@@ -51,3 +51,4 @@ allow parts_app sysfs_devices_system_cpu:file r_file_perms;
 # One write-only renewable workload hint. No battery or thermal control access.
 type sysfs_dash_game_hint, fs_type, sysfs_type;
 allow parts_app sysfs_dash_game_hint:file { getattr open write };
+typeattribute parts_app dash_game_charging_client;

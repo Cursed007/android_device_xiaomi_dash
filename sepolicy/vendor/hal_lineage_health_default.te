@@ -8,3 +8,6 @@ set_prop(hal_lineage_health_default, vendor_dash_charging_prop)
 # Write the owned speed grade through the same node watched by Xiaomi.
 allow hal_lineage_health_default sysfs_therm:dir search;
 allow hal_lineage_health_default vendor_sysfs_dash_grade:file { getattr open read write };
+
+# Permit lookup of the hint path without reading or changing thermal files.
+allow dash_game_charging_client sysfs_therm:dir search;
