@@ -1,2 +1,4 @@
 # Touch
 genfscon proc /xm_htc_report_rate u:object_r:proc_touch_file:s0
+
+genfscon sysfs /devices/virtual/thermal/thermal_message/dash_smart_charge u:object_r:sysfs_dash_game_hint:s0

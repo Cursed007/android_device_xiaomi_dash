@@ -6,4 +6,6 @@
     <string name="dash_speed_top">Top speed</string>
     <string name="dash_charging_unavailable">Unavailable</string>
     <string name="dash_speed_failed">Could not apply charging speed</string>
+    <string name="dash_smart_title">Smart charging</string>
+    <string name="dash_smart_summary">Reduce charging heat while gaming between 40% and 90% battery. Your charge limit still applies.</string>
 </resources>

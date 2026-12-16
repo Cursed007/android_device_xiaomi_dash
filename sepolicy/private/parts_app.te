@@ -47,3 +47,7 @@ allow parts_app telecom_service:service_manager find;
 hal_client_domain(parts_app, hal_power)
 allow parts_app sysfs_devices_system_cpu:dir search;
 allow parts_app sysfs_devices_system_cpu:file r_file_perms;
+
+# One write-only renewable workload hint. No battery or thermal control access.
+type sysfs_dash_game_hint, fs_type, sysfs_type;
+allow parts_app sysfs_dash_game_hint:file { getattr open write };

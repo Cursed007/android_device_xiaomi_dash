@@ -202,7 +202,7 @@ int main(int argc, char** argv) {
             *io, "/sys/class/power_supply/battery/charge_control_start_threshold",
             "/sys/class/power_supply/battery/charge_control_end_threshold");
     const dh::SpeedPaths paths{
-            "/sys/class/power_supply/usb/dash_sic_mode",
+            "/sys/devices/virtual/thermal/thermal_message/charger_temp",
             "/sys/class/power_supply/usb/dash_sic_mode",
             "/sys/class/power_supply/usb/smart_sic_mode_raw",
             "/sys/class/power_supply/usb/online"};

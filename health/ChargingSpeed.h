@@ -47,6 +47,7 @@ class ChargingSpeedController {
     struct FailedRequest {
         int desired;
         int observed;
+        int thermal;
         std::string error;
         SpeedFailure failure;
     };

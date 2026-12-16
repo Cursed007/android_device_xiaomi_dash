@@ -46,3 +46,5 @@ type vendor_sysfs_touch, fs_type, sysfs_type;
 
 # Touchfeature
 type vendor_touchfeature_device, dev_type;
+
+type vendor_sysfs_dash_grade, fs_type, sysfs_type;

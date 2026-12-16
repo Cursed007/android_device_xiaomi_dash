@@ -182,24 +182,37 @@ bool ChargingSpeedController::apply(int mode, bool explicitRequest, std::string*
         desired = 0x10 | (*raw == kNoSic ? kTopSic : *raw);
     }
 
-    if (*actual == desired) {
+    // A USB grade by itself does not guarantee that mi_thermald saw the request.
+    const int grade = desired & 0xf;
+    const auto thermal = readSic(io_, paths_.request, error);
+    if (!thermal) {
+        if (failure) *failure = SpeedFailure::StateUnavailable;
+        return false;
+    }
+    if (*actual == desired && *thermal == grade) {
         failedRequest_.reset();
         return true;
     }
     // A failed request can itself cause a USB event. Retry when the driver
     // state or target changes, on reconnect, or on explicit user selection.
     if (!explicitRequest && failedRequest_ && failedRequest_->desired == desired &&
-        failedRequest_->observed == *actual) {
+        failedRequest_->observed == *actual && failedRequest_->thermal == *thermal) {
         if (failure) *failure = failedRequest_->failure;
         *error = failedRequest_->error;
         return false;
     }
 
     std::string writeError;
-    const bool written = io_.write(paths_.request, std::to_string(desired), &writeError);
+    // One real write triggers the stock IN_MODIFY listener. Only the driver sees
+    // the origin suffix. The read interface always returns the plain grade.
+    const auto request = std::to_string(grade) + (mode == kTopMode ? ":smart" : ":manual");
+    const bool written = io_.write(paths_.request, request, &writeError);
     const auto readback = observeApplied(error);
+    const auto published = readSic(io_, paths_.request, error);
     if (!written) {
         *error = std::move(writeError);
+    } else if (published != grade) {
+        if (published) *error = paths_.request + " failed thermal grade verification";
     } else if (readback == desired) {
         failedRequest_.reset();
         return true;
@@ -208,9 +221,10 @@ bool ChargingSpeedController::apply(int mode, bool explicitRequest, std::string*
                  ", expected " + std::to_string(desired);
     }
     const auto kind = !written ? SpeedFailure::Io
-            : (!readback || *readback == kNoSic) ? SpeedFailure::StateUnavailable : SpeedFailure::Io;
+            : (!published || !readback || *readback == kNoSic) ? SpeedFailure::StateUnavailable : SpeedFailure::Io;
     if (failure) *failure = kind;
-    failedRequest_ = FailedRequest{desired, readback.value_or(*actual), *error, kind};
+    failedRequest_ = FailedRequest{desired, readback.value_or(*actual),
+                                   published.value_or(*thermal), *error, kind};
     return false;
 }
 

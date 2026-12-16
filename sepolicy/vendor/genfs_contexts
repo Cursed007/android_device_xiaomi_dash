@@ -169,3 +169,5 @@ genfscon sysfs /devices/virtual/gpsmdl-mpets/gpsmdl-mpets/wakeup u:object_r:sysf
 genfscon sysfs /devices/virtual/gpsmdl-nmea/gpsmdl-nmea/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/gpsmdl-pmtk/gpsmdl-pmtk/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/gpsmdl-scpts/gpsmdl-scpts/wakeup u:object_r:sysfs_wakeup:s0
+
+genfscon sysfs /devices/virtual/thermal/thermal_message/charger_temp u:object_r:vendor_sysfs_dash_grade:s0

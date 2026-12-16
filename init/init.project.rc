@@ -67,6 +67,9 @@ on post-fs-data
     chown system system /sys/class/thermal/thermal_message/temp_state
     chown system system /sys/class/thermal/thermal_message/balance_mode
     chown system system /sys/class/thermal/thermal_message/charger_temp
+    chown system system /sys/class/thermal/thermal_message/dash_smart_charge
+    restorecon /sys/devices/virtual/thermal/thermal_message/dash_smart_charge
+    restorecon /sys/devices/virtual/thermal/thermal_message/charger_temp
     chown system system /sys/class/power_supply/battery/constant_charge_current
     chown system system /sys/class/power_supply/usb/revchg_bcl
     chmod 0664 /sys/class/power_supply/usb/revchg_bcl

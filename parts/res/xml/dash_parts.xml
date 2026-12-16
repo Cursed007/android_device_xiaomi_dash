@@ -5,6 +5,13 @@
     android:title="@string/app_name">
 
     <PreferenceCategory android:title="@string/dash_parts_battery_performance">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="dash_smart_charging"
+            android:icon="@drawable/ic_dash_charging"
+            android:title="@string/dash_smart_title"
+            android:summary="@string/dash_smart_summary"
+            android:persistent="false" />
+
         <ListPreference
             android:key="charging_speed"
             android:icon="@drawable/ic_dash_charging"

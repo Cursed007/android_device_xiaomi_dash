@@ -3,6 +3,7 @@ package com.xiaomi.settings
 
 import android.database.ContentObserver
 import android.os.Bundle
+import com.xiaomi.settings.power.PowerProfileApplication
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -27,6 +28,8 @@ class DashPartsActivity : CollapsingToolbarBaseActivity() {
 
 class DashPartsFragment : SettingsBasePreferenceFragment() {
     private lateinit var audio: AudioPreferences
+    private lateinit var smart: SwitchPreferenceCompat
+    private val smartController get() = (requireActivity().application as PowerProfileApplication).charging
     private lateinit var chargingSpeed: DashChargingSpeed
     private lateinit var touch: SwitchPreferenceCompat
     private val touchObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -39,6 +42,8 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
         setPreferencesFromResource(R.xml.dash_parts, rootKey)
         audio = AudioPreferences(this)
         chargingSpeed = DashChargingSpeed(requireNotNull(findPreference<ListPreference>("charging_speed")))
+        smart = requireNotNull(findPreference<SwitchPreferenceCompat>("dash_smart_charging"))
+        smart.setOnPreferenceChangeListener { _, enabled -> smartController.select(enabled as Boolean) }
         touch = requireNotNull(findPreference<SwitchPreferenceCompat>("htsr"))
         touch.setOnPreferenceChangeListener { _, checked ->
             TouchReportRateService.setForced(requireContext(), checked as Boolean)
@@ -53,6 +58,9 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
         )
         refreshTouch()
         chargingSpeed.refresh()
+        smart.isEnabled = smartController.available
+        smart.isChecked = smart.isEnabled && smartController.enabled
+        smart.setSummary(if (smart.isEnabled) R.string.dash_smart_summary else R.string.dash_charging_unavailable)
         audio.start()
     }
 

@@ -4,3 +4,7 @@ allow hal_lineage_health_default sysfs_batteryinfo:file rw_file_perms;
 get_prop(hal_lineage_health_default, vendor_dash_charging_prop)
 allow hal_lineage_health_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 set_prop(hal_lineage_health_default, vendor_dash_charging_prop)
+
+# Write the owned speed grade through the same node watched by Xiaomi.
+allow hal_lineage_health_default sysfs_therm:dir search;
+allow hal_lineage_health_default vendor_sysfs_dash_grade:file { getattr open read write };
