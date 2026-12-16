@@ -5,8 +5,8 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.xiaomi.settings"
-    android:versionCode="2"
-    android:versionName="1.1"
+    android:versionCode="3"
+    android:versionName="1.2"
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />

@@ -2,18 +2,19 @@
 package com.xiaomi.settings.charging
 
 import android.app.ActivityManager
-import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.hardware.display.DisplayManager
 import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.HandlerThread
-import android.os.PowerManager
 import android.os.UserHandle
 import android.util.Log
+import android.view.Display
+import android.view.WindowManagerGlobal
 import com.xiaomi.settings.touch.GameState
 import java.io.File
 import java.io.FileOutputStream
@@ -28,6 +29,8 @@ internal class SmartCharging(private val context: Context) {
     private var registered = false
     private var requested = false
     private var failed = false
+    private var reportedError = false
+    private var lastState: Pair<Boolean, Boolean>? = null
     private var wired = false
     private var level = -1
     private val check = Runnable { update() }
@@ -83,16 +86,34 @@ internal class SmartCharging(private val context: Context) {
 
     private fun update() {
         worker.removeCallbacks(check)
-        val monitor = enabled && wired && level in 40..90 &&
-            context.getSystemService(PowerManager::class.java)?.isInteractive == true
+        // PowerManager construction also resolves thermalservice, which Parts
+        // cannot access on R14. Only an awake primary panel is eligible.
+        val monitor = enabled && wired && level in 40..90 && runCatching {
+            context.getSystemService(DisplayManager::class.java)
+                ?.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON
+        }.getOrDefault(false)
         val active = monitor && runCatching {
             SmartState(
                 enabled, wired, true, ActivityManager.getCurrentUser() == UserHandle.USER_SYSTEM,
-                context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false,
+                // The framework keyguard helper also looks up TrustManager.
+                // Use the same window service query and fail closed if unavailable.
+                WindowManagerGlobal.getWindowManagerService()?.isKeyguardLocked == false,
                 context.getSystemService(AudioManager::class.java)?.mode == AudioManager.MODE_NORMAL,
                 level,
             ).shouldLimit { GameState.isGameActive(context) }
+        }.onFailure {
+            if (android.os.Build.IS_DEBUGGABLE && !reportedError) {
+                Log.w("DashCharging", "Cannot verify workload eligibility", it)
+                reportedError = true
+            }
         }.getOrDefault(false)
+        if (android.os.Build.IS_DEBUGGABLE) {
+            val state = monitor to active
+            if (state != lastState) {
+                Log.d("DashCharging", "Monitoring=$monitor requested=$active")
+                lastState = state
+            }
+        }
         if (active || requested || failed) {
             try {
                 FileOutputStream(node).use { it.write(if (active) 49 else 48) }

@@ -29,7 +29,7 @@ class DashPartsActivity : CollapsingToolbarBaseActivity() {
 class DashPartsFragment : SettingsBasePreferenceFragment() {
     private lateinit var audio: AudioPreferences
     private lateinit var smart: SwitchPreferenceCompat
-    private val smartController get() = (requireActivity().application as PowerProfileApplication).charging
+    private val smartController get() = (requireActivity().application as? PowerProfileApplication)?.charging
     private lateinit var chargingSpeed: DashChargingSpeed
     private lateinit var touch: SwitchPreferenceCompat
     private val touchObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -43,7 +43,7 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
         audio = AudioPreferences(this)
         chargingSpeed = DashChargingSpeed(requireNotNull(findPreference<ListPreference>("charging_speed")))
         smart = requireNotNull(findPreference<SwitchPreferenceCompat>("dash_smart_charging"))
-        smart.setOnPreferenceChangeListener { _, enabled -> smartController.select(enabled as Boolean) }
+        smart.setOnPreferenceChangeListener { _, enabled -> smartController?.select(enabled as Boolean) == true }
         touch = requireNotNull(findPreference<SwitchPreferenceCompat>("htsr"))
         touch.setOnPreferenceChangeListener { _, checked ->
             TouchReportRateService.setForced(requireContext(), checked as Boolean)
@@ -58,8 +58,9 @@ class DashPartsFragment : SettingsBasePreferenceFragment() {
         )
         refreshTouch()
         chargingSpeed.refresh()
-        smart.isEnabled = smartController.available
-        smart.isChecked = smart.isEnabled && smartController.enabled
+        val controller = smartController
+        smart.isEnabled = controller?.available == true
+        smart.isChecked = smart.isEnabled && controller?.enabled == true
         smart.setSummary(if (smart.isEnabled) R.string.dash_smart_summary else R.string.dash_charging_unavailable)
         audio.start()
     }
