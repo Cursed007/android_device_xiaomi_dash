@@ -117,6 +117,13 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 
+# Standalone WLAN diagnostics are for development builds only.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.wlan.standalone.log=n
+else
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.wlan.standalone.log=y
+endif
+
 # Bluetooth
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.mediatek

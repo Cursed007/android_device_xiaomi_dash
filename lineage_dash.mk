@@ -7,6 +7,11 @@
 WITH_GMS := false
 TARGET_FACE_UNLOCK_SUPPORTED := true
 
+# Exclude MatLog and its extra kernel log buffer from release builds.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+TARGET_DISABLE_MATLOG := true
+endif
+
 # Apply the API 37 replacement only to the exact upstream file it extends.
 dash_safety_config := packages/modules/Permission/SafetyCenter/Resources/res/raw-v37/safety_center_config.xml
 ifneq ($(wildcard $(dash_safety_config)),)

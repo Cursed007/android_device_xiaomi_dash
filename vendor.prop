@@ -100,7 +100,6 @@ ro.vendor.bt.platform=6639
 ro.vendor.gps.chrdev=gps_drv_dl_v062
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi_connac3
 ro.vendor.wlan.gen=gen4m_6991_6653
-ro.vendor.wlan.standalone.log=y
 vendor.connsys.driver.ready=no
 
 # ConsumerIR
