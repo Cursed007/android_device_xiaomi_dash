@@ -1,5 +1,5 @@
-# All proprietary files from this list, unless pinned and noted otherwise,
-# are from POCO X8 Pro Max (OS3.0.304.0.WPLMIXM).
+# Global OS4.0.2.0.XPLMIXM. SHA-256 checked by dash_firmware.py.
+# LK and preloader are excluded pending boot-chain qualification.
 
 apusys.img;AB
 audio_dsp.img;AB
@@ -20,9 +20,3 @@ spmfw.img;AB
 sspm.img;AB
 tee.img;AB
 vcp.img;AB
-
-# ENG
-preloader_dash.bin:preloader_raw.img;AB|16f73709c9ebf12828a40dc977a593a4a9573665
-
-# LK
-dash-fenrir.bin:lk.img;AB|d25118309fe0f77ae26ba0473592ad62fbf80d99

@@ -2,6 +2,7 @@
 """Run with a normalized OS4.0.2.0.XPLMIXM dump and a fresh vendor/xiaomi/dash."""
 import argparse
 import hashlib
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -38,9 +39,23 @@ def check(dump, vendor):
     make = (vendor / 'Android.bp').read_text() + (vendor / 'dash-vendor.mk').read_text()
     for dest in expected:
         assert 'proprietary/' + dest in make, dest
-    assert 'add-radio-file' not in (vendor / 'Android.mk').read_text()
-    assert 'AB_OTA_PARTITIONS' not in (vendor / 'BoardConfigVendor.mk').read_text()
-    assert not (vendor / 'radio').exists()
+    mk = (vendor / 'Android.mk').read_text()
+    board = (vendor / 'BoardConfigVendor.mk').read_text()
+    radio = vendor / 'radio'
+    if radio.exists() or radio.is_symlink():
+        sys.path.insert(0, str(DEVICE))
+        from dash_firmware import check_directory, inventory
+
+        check_directory(radio)
+        assert mk.count('add-radio-file') == len(inventory())
+        for name in inventory():
+            sha1 = hashlib.sha1((radio / name).read_bytes()).hexdigest()
+            assert f'add-radio-file-sha1-checked,radio/{name},{sha1})' in mk
+        entries = board.split('AB_OTA_PARTITIONS +=', 1)[1].replace(chr(92), ' ').split()
+        assert sorted(entries) == sorted(Path(p).stem for p in inventory())
+    else:
+        assert 'add-radio-file' not in mk
+        assert 'AB_OTA_PARTITIONS' not in board
 
     euicc = 'mi_ext/product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk'
     assert sha256(dump / euicc) == sha256(blobs / files[euicc])

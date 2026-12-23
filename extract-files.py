@@ -6,6 +6,8 @@
 
 import hashlib
 import os
+import sys
+from pathlib import Path
 
 from extract_utils.file import File
 from extract_utils.fixups_blob import (
@@ -423,17 +425,21 @@ blob_fixups: blob_fixups_user_type = {
 module = ExtractUtilsModule(
     'dash',
     'xiaomi',
-    # Keep R16's proprietary-firmware.txt out of the OS4 vendor makefiles.
-    # Radio, bootloader and DSP firmware are still under qualification.
-    add_firmware_proprietary_file=False,
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
 
 if __name__ == '__main__':
-    # extract-utils normally cleans the entire vendor destination.
-    if os.path.lexists(os.path.join(module.vendor_path, 'radio')):
-        raise SystemExit('Use a separate OS4 vendor checkout without an existing radio directory')
+    # Never clean a vendor directory with staged firmware. Only allow
+    # regeneration after verifying every Global image, including DTBO.
+    radio = Path(module.vendor_path) / 'radio'
+    if os.path.lexists(radio):
+        if len(sys.argv) < 2 or sys.argv[1] not in ('-m', '--regenerate_makefiles'):
+            raise SystemExit('Extract into a fresh vendor tree without radio/')
+        from dash_firmware import check_directory
+
+        check_directory(radio)
+        module.add_firmware_proprietary_file()
     utils = ExtractUtils.device(module)
     utils.run()
