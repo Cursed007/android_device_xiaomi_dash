@@ -20,8 +20,8 @@ vendor.rild.libpath=mtk-ril.so
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
 # Version
-ro.mi.os.version.code=3
-ro.mi.os.version.incremental=OS3.0.302.0.WPLMIXM
+ro.mi.os.version.code=4
+ro.mi.os.version.incremental=OS4.0.2.0.XPLMIXM
 ro.product.marketname=POCO X8 Pro Max
 
 # Wifi
