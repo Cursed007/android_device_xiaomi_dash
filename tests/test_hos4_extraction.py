@@ -38,6 +38,9 @@ def check(dump, vendor):
     assert actual == expected, sorted(actual ^ expected)
     make = (vendor / 'Android.bp').read_text() + (vendor / 'dash-vendor.mk').read_text()
     for dest in expected:
+        # All three OS4 partitions store bin/ entries with mode 0755.
+        if '/bin/' in dest:
+            assert (blobs / dest).stat().st_mode & 0o111 == 0o111, dest
         assert 'proprietary/' + dest in make, dest
     mk = (vendor / 'Android.mk').read_text()
     board = (vendor / 'BoardConfigVendor.mk').read_text()
