@@ -4,10 +4,12 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import hashlib
+import os
+
 from extract_utils.file import File
 from extract_utils.fixups_blob import (
     BlobFixupCtx,
-    File,
     blob_fixup,
     blob_fixups_user_type,
 )
@@ -19,12 +21,6 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
-from extract_utils.tools import (
-    llvm_objdump_path,
-)
-from extract_utils.utils import (
-    run_cmd,
-)
 
 namespace_imports = [
     'device/xiaomi/dash',
@@ -34,6 +30,29 @@ namespace_imports = [
 ]
 
 
+# Raw OS4.0.2.0.XPLMIXM hashes and file offsets. Only resize operator new
+# calls that construct android::GraphicBuffer. In libmicamera_hal_core.so
+# 0x43f280 allocates a RequestThread with the same immediate.
+GRAPHIC_BUFFER_ALLOCATIONS = {
+    'libcodec2_fsr.so': (
+        'fa8895fcf1de0e7627095a1d9e7bec2936db005265e0b2f221d2cdf2823b2804',
+        (0x211f8, 0x216a8),
+    ),
+    'libcom.xiaomi.grallocutils.so': (
+        '92a20abf64058e330e152aedc078971519cc221574887a3829351dc7e435603a',
+        (0x407c, 0x4200, 0x4430),
+    ),
+    'libswtcc.so': (
+        '2d0eccfec5989c40ef37f2b08fdbc8d2ea733b9de7b32b20ff12fe75f6e88c43',
+        (0x1997c,),
+    ),
+    'libmicamera_hal_core.so': (
+        '8b38b916c5b2e755aeadb4185dfe60300d013fc44288047fafab9f1c3f56ea97',
+        (0x3113c4, 0x313d78),
+    ),
+}
+
+
 def blob_fixup_graphic_buffer_size(
     ctx: BlobFixupCtx,
     file: File,
@@ -41,22 +60,17 @@ def blob_fixup_graphic_buffer_size(
     *args,
     **kwargs,
 ):
-    for line in run_cmd(
-        [
-            llvm_objdump_path,
-            '--disassemble-all',
-            file_path,
-        ]
-    ).splitlines():
-        line = line.split(maxsplit=5)
-        if len(line) != 6:
-            continue
-        # The size of GraphicBuffer changed from 0x100 to 0xd30
-        offset, _, instruction, register, value, _ = line
-        if instruction == 'mov' and register[:-1] == 'w0' and value == '#0x100':
-            with open(file_path, 'rb+') as f:
-                f.seek(int(offset[:-1], 16))
-                f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
+    expected, offsets = GRAPHIC_BUFFER_ALLOCATIONS[file.basename]
+    with open(file_path, 'r+b') as f:
+        data = f.read()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f'{file.dst}: review GraphicBuffer sites for this build')
+        for offset in offsets:
+            if data[offset:offset + 4] != bytes.fromhex('00208052'):  # mov w0, #0x100
+                raise ValueError(f'{file.dst}: unexpected instruction at {offset:#x}')
+        for offset in offsets:
+            f.seek(offset)
+            f.write(bytes.fromhex('00a68152'))  # mov w0, #0xd30
 
 
 def blob_fixup_zero_wlan_wakelock_cfg(
@@ -409,12 +423,17 @@ blob_fixups: blob_fixups_user_type = {
 module = ExtractUtilsModule(
     'dash',
     'xiaomi',
-    add_firmware_proprietary_file=True,
+    # Keep R16's proprietary-firmware.txt out of the OS4 vendor makefiles.
+    # Radio, bootloader and DSP firmware are still under qualification.
+    add_firmware_proprietary_file=False,
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
 
 if __name__ == '__main__':
+    # extract-utils normally cleans the entire vendor destination.
+    if os.path.lexists(os.path.join(module.vendor_path, 'radio')):
+        raise SystemExit('Use a separate OS4 vendor checkout without an existing radio directory')
     utils = ExtractUtils.device(module)
     utils.run()

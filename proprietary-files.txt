@@ -1,10 +1,11 @@
 # All proprietary files from this list, unless pinned and noted otherwise,
-# are from POCO X8 Pro Max (OS3.0.304.0.WPLMIXM).
+# are from POCO X8 Pro Max (OS4.0.2.0.XPLMIXM).
 
 # ADSP-Modules
 odm/lib/rfsa/adsp/libaisupernight_ellc_cdsp_skel.so
 
 # AEE
+system_ext/lib64/libaed.so
 vendor/lib64/libladder.so
 
 # Audio
@@ -245,7 +246,6 @@ vendor/lib64/libbluetooth_mtk_pure.so
 vendor/lib64/libbt-vendor.so
 
 # Bluetooth firmware
-vendor/firmware/BT_FW.cfg
 vendor/firmware/BT_FW.cfg
 vendor/firmware/BT_RAM_CODE_MT6639_1_1_hdr.bin
 vendor/firmware/BT_RAM_CODE_MT6639_dx3_1_hdr.bin
@@ -1474,7 +1474,7 @@ vendor/lib64/libion_ulit.so
 vendor/lib64/mt6991/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
-vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V2-ndk.so
 
 # Display - AAL
 vendor/lib64/libaal_cust.so
@@ -1718,7 +1718,7 @@ odm/lib64/libmfido_mitee.so
 vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so
 
 # eUICC
-mi_ext/product/priv-app/EuiccGoogle/EuiccGoogle.apk:product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
+mi_ext/product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk:product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED;TRYSRCFIRST
 
 # Fingerprint
 odm/lib64/hw/fingerprint.goodix_us2.so:odm/lib64/hw/fingerprint.goodix_us2.default.so;FIX_SONAME
@@ -1836,12 +1836,6 @@ vendor/bin/fuelgauged
 vendor/etc/init/fuelgauged_init.rc
 vendor/lib64/libfgauge_gm30.so
 
-# Identity
-vendor/bin/hw/android.hardware.identity-service.mitee@5.0
-vendor/etc/init/android.hardware.identity@5.0-service.mitee.rc
-vendor/etc/permissions/android.hardware.identity_credential.mitee.xml
-vendor/etc/vintf/manifest/android.hardware.identity@5.0-service.mitee.xml
-
 # ID manager
 odm/bin/idmanager
 odm/etc/init/vendor.xiaomi.hardware.idmanager.rc
@@ -1950,12 +1944,9 @@ vendor/etc/public.libraries.txt
 # Neural Networks
 system_ext/lib64/libapu_mdw_ext.mtk.so
 system_ext/lib64/libapuwareaiste.mtk.so
-system_ext/lib64/libapuwareapusys.mtk.so
 system_ext/lib64/libapuwareapusys_v2.mtk.so
 system_ext/lib64/libapuwarehmp.mtk.so
-system_ext/lib64/libapuwareutils.mtk.so
 system_ext/lib64/libapuwareutils_v2.mtk.so
-system_ext/lib64/libapuwarexrp.mtk.so
 system_ext/lib64/libapuwarexrp_v2.mtk.so
 system_ext/lib64/libarmnn_ndk.mtk.so
 system_ext/lib64/libcmdl_ndk.mtk.so
@@ -1987,14 +1978,12 @@ system_ext/lib64/libmvpu_runtime_25.mtk.so
 system_ext/lib64/libmvpu_runtime_25_pub.mtk.so
 system_ext/lib64/libmvpu_runtime_30.mtk.so
 system_ext/lib64/libmvpu_runtime_builtin.mtk.so
-system_ext/lib64/libmvpu_runtime_builtin_25.mtk.so
 system_ext/lib64/libmvpu_runtime_pub.mtk.so
 system_ext/lib64/libmvpuop25_mtk_cv.mtk.so
 system_ext/lib64/libmvpuop25_mtk_nn.mtk.so
 system_ext/lib64/libmvpuop30_mtk_nn.mtk.so
 system_ext/lib64/libmvpuop_mtk_cv.mtk.so
 system_ext/lib64/libmvpuop_mtk_nn.mtk.so
-system_ext/lib64/libneuron_graph_delegate.mtk.so
 system_ext/lib64/libneuron_sys_util.mtk.so
 system_ext/lib64/libneuronservice_adapter.mtk.so
 system_ext/lib64/libneuronusdk_adapter.9.mtk.so;FIX_SONAME
@@ -2003,15 +1992,12 @@ system_ext/lib64/libnir_neon_driver_ndk.mtk.so
 system_ext/lib64/libtflite_mtk.mtk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.aiste-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.hmp@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.utils@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.neuropilot.neuronservice-V1-ndk.so
 vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
@@ -2505,7 +2491,7 @@ vendor/firmware/aw8697_haptic.bin
 vendor/firmware/fs3002_haptic.bin
 
 # Widevine
-vendor/apex/com.google.android.widevine.nonupdatable.apex
+vendor/apex/com.google.android.widevine.lazy.apex
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libwvkeybox.so
 
