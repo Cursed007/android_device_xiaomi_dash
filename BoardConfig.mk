@@ -155,12 +155,9 @@ ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/lineage/sepolicy/common/private/adbroot_debug
 endif
 
-# Verified Boot
+# Keep verity enabled on user and userdebug. The platform handles eng.
 BOARD_AVB_ENABLE := true
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
-ifneq ($(TARGET_BUILD_VARIANT),user)
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --set_hashtree_disabled_flag
-endif
 
 BOARD_AVB_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_ALGORITHM := SHA256_RSA4096
