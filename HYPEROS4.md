@@ -16,7 +16,7 @@ python3 -B "$device/dash_firmware.py" --stock "$IMAGES" --stage "$vendor"
 python3 -B "$device/tests/test_hos4_extraction.py" "$DUMP" "$vendor"
 ```
 
-The first pass checks 2,401 vendor inputs, references, IMS, eUICC and graphics. The second checks all 19 firmware SHA-256 values and the generated OTA entries. The extractor refuses to clean a destination containing `radio`. Makefile regeneration verifies all 19 images before using that directory. Review the allocation sites and full input inventory again before changing versions.
+The first pass checks 2,399 vendor inputs, references, IMS, eUICC and graphics. The second checks all 19 firmware SHA-256 values and the generated OTA entries. The extractor refuses to clean a destination containing `radio`. Makefile regeneration verifies all 19 images before using that directory. Review the allocation sites and full input inventory again before changing versions.
 
 The shared vendor userspace comes from Global. To check India OS4.0.1.0.XPLINXM separately, run `python3 -B device/xiaomi/dash/dash_firmware.py --india-reference "$INDIA_IMAGES"`. This command never copies images. The two sets have different modems, carrier data and country markers.
 

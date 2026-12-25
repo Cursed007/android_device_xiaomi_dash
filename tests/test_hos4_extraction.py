@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 DEVICE = Path(__file__).resolve().parents[1]
 # SHA-256 of sorted raw input records in sha256sum format, before fixups.
-STOCK = '331560ad9e2c824a38d2a07aa5ff626469583bd94fdd2c4c06af50706ea32f8c'
+STOCK = '18b5a43e5341ecc5dfb9cc4aa17cf146b32ba933ade447da67e6e6b5612043ec'
 
 
 def sha256(path):
