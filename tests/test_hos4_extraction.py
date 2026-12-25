@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 DEVICE = Path(__file__).resolve().parents[1]
 # SHA-256 of sorted raw input records in sha256sum format, before fixups.
-STOCK = '18b5a43e5341ecc5dfb9cc4aa17cf146b32ba933ade447da67e6e6b5612043ec'
+STOCK = '19d78ca4677e9ec098262b76d4466cf21e33c82a6f6dc23657ead0c1d284eb8e'
 
 
 def sha256(path):
@@ -37,6 +37,11 @@ def check(dump, vendor):
     expected = set(files.values())
     assert actual == expected, sorted(actual ^ expected)
     make = (vendor / 'Android.bp').read_text() + (vendor / 'dash-vendor.mk').read_text()
+    for source_owned in ('odm/etc/init.panel_info.sh',
+                         'vendor/etc/wifi/p2p_supplicant_overlay.conf',
+                         'vendor/etc/wifi/wpa_supplicant_overlay.conf'):
+        assert source_owned not in expected, source_owned
+        assert 'proprietary/' + source_owned not in make, source_owned
     for dest in expected:
         # All three OS4 partitions store bin/ entries with mode 0755.
         if '/bin/' in dest:

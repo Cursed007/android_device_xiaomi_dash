@@ -2364,7 +2364,6 @@ vendor/etc/thermald-devices.conf
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/touch_report_debug
 odm/bin/toucheventcheck
-odm/etc/init.panel_info.sh
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/touch/dynamicrate.json
 odm/etc/touch/gameturbotool-control.json

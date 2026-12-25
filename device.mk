@@ -230,6 +230,10 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,fal
 $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
 
 # Init
+# Started by the existing ODM touchfeature service in vendor_touch_init_shell.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/init.panel_info.sh:$(TARGET_COPY_OUT_ODM)/etc/init.panel_info.sh
+
 PRODUCT_PACKAGES += \
     chipinfo \
     fstab.enableswap \
