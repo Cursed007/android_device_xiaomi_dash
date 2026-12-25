@@ -4,8 +4,7 @@
 //
 
 // IHalAdapterVendorExtension for the MediaTek AIDL audio HAL.
-// Loaded by android.hardware.audio.parameter_parser.service through
-// ro.audio.ihaladaptervendorextension_libname.
+// The Dash parser host links this adapter for its entire lifetime.
 cc_library_shared {
     name: "libaudiohaladaptervendorext.mediatek",
     system_ext_specific: true,
@@ -24,6 +23,25 @@ cc_library_shared {
         "libutils",
     ],
 
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.audio.parameter_parser.service",
+    system_ext_specific: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["service.cpp"],
+    init_rc: ["android.hardware.audio.parameter_parser.service.rc"],
+    shared_libs: [
+        "libaudiohaladaptervendorext.mediatek",
+        "libbase",
+        "libbinder_ndk",
+    ],
     cflags: [
         "-Wall",
         "-Werror",

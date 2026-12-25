@@ -69,6 +69,7 @@ PRODUCT_PACKAGES += \
     audio.usb.default
 
 PRODUCT_PACKAGES += \
+    android.hardware.audio.parameter_parser.service \
     libaudiohaladaptervendorext.mediatek
 
 PRODUCT_PACKAGES += \

@@ -16,7 +16,7 @@ python3 -B "$device/dash_firmware.py" --stock "$IMAGES" --stage "$vendor"
 python3 -B "$device/tests/test_hos4_extraction.py" "$DUMP" "$vendor"
 ```
 
-The first pass checks 2,398 vendor inputs, references, IMS, eUICC and graphics. The second checks all 19 firmware SHA-256 values and the generated OTA entries. The extractor refuses to clean a destination containing `radio`. Makefile regeneration verifies all 19 images before using that directory. Review the allocation sites and full input inventory again before changing versions.
+The first pass checks 2,396 vendor inputs, references, IMS, eUICC and graphics. The second checks all 19 firmware SHA-256 values and the generated OTA entries. The extractor refuses to clean a destination containing `radio`. Makefile regeneration verifies all 19 images before using that directory. Review the allocation sites and full input inventory again before changing versions.
 
 The shared vendor userspace comes from Global. To check India OS4.0.1.0.XPLINXM separately, run `python3 -B device/xiaomi/dash/dash_firmware.py --india-reference "$INDIA_IMAGES"`. This command never copies images. The two sets have different modems, carrier data and country markers.
 
@@ -27,6 +27,30 @@ The device tree owns the P2P and WPA supplicant overlays and the ODM panel helpe
 The panel helper implements the touch driver contract under `/sys/class/touch/touch_dev/`. Read each of the four codes in order, allowing five attempts with one second after each unsuccessful read for an absent or empty value. Preserve the original spelling of the color names, reserved gaps and UNKNOWN fallback. Attempt every property write and report a failure if any write fails. The helper makes no persistent changes. It supersedes the extracted Linux Foundation helper in this evaluation tree. The previous implementation remains in the OS4 control vendor commit `365a30eb1cda`.
 
 Before adopting this variant, verify the built overlay hashes, the root-owned 0644 helper at `/odm/etc/init.panel_info.sh`, its file label and the service launch. Check the four properties, touch and brightness after cold boot and sleep on both panels. Repeat Wi-Fi connect, reconnect, disconnect wake and hotspot tests with real clients. Keep the existing consumer IR module selected until the hardware comparison passes.
+
+## Audio parser trial
+
+The device tree now builds the 64-bit host and installs its init rule under
+`system_ext`. The entry point is adapted from the Android Open Source Project
+`frameworks/av/services/audioparameterparser/main.cpp` at `ed3905a8ac8f`.
+Dash links the existing MediaTek adapter directly. Its factory registers the
+default Binder instance once. Registration failure exits the host so init can
+retry. Keep the adapter selection properties in sync with the library name.
+The MediaTek audio HAL, vendor parser library, DSP firmware and tuning remain
+stock. The host does not provide a fallback parser.
+
+From the Android root, run these checks before building and after packaging.
+
+```sh
+python3 -B device/xiaomi/dash/tests/test_audio_parser.py
+python3 -B device/xiaomi/dash/tests/test_audio_parser.py --product out/target/product/dash --evidence "$JOB/audio-files.json"
+```
+
+The first check compiles the entry point with stubbed registration and Binder.
+The second compares the installed files with the Soong outputs and verifies
+the factory import and export. Check all three hashes inside the OTA before
+testing. On device, compare the running domain, service count, query responses,
+call routes, recording and Bluetooth behavior against 1798203090.
 
 ## Ownership and release checks
 

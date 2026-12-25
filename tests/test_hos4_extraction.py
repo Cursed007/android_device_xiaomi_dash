@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 DEVICE = Path(__file__).resolve().parents[1]
 # SHA-256 of sorted raw input records in sha256sum format, before fixups.
-STOCK = '19d78ca4677e9ec098262b76d4466cf21e33c82a6f6dc23657ead0c1d284eb8e'
+STOCK = '2af119b7df7025d512af74c6412d540fba0708f77648d9ef6114462ce8e95e77'
 
 
 def sha256(path):
@@ -38,6 +38,8 @@ def check(dump, vendor):
     assert actual == expected, sorted(actual ^ expected)
     make = (vendor / 'Android.bp').read_text() + (vendor / 'dash-vendor.mk').read_text()
     for source_owned in ('odm/etc/init.panel_info.sh',
+                         'system_ext/bin/hw/android.hardware.audio.parameter_parser.service',
+                         'system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc',
                          'vendor/etc/wifi/p2p_supplicant_overlay.conf',
                          'vendor/etc/wifi/wpa_supplicant_overlay.conf'):
         assert source_owned not in expected, source_owned
