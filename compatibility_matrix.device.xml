@@ -33,6 +33,14 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
+        <name>vendor.xiaomi.hardware.framemaster</name>
+        <version>1</version>
+        <interface>
+            <name>IFrameMaster</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
         <name>xiaomi.system.hypsys.common</name>
         <interface>
             <name>IHypSysSsi</name>

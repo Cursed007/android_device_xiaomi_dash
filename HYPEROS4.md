@@ -28,6 +28,27 @@ The panel helper implements the touch driver contract under `/sys/class/touch/to
 
 Before adopting this variant, verify the built overlay hashes, the root-owned 0644 helper at `/odm/etc/init.panel_info.sh`, its file label and the service launch. Check the four properties, touch and brightness after cold boot and sleep on both panels. Repeat Wi-Fi connect, reconnect, disconnect wake and hotspot tests with real clients. Keep the existing consumer IR module selected until the hardware comparison passes.
 
+## FrameMaster registration
+
+Global OS4 declares `vendor.xiaomi.hardware.framemaster.IFrameMaster/default`
+as AIDL V1 in the ODM manifest. Dash already ships its libraries. On build
+`1798237485`, the DisplayFeature HAL tried to register the instance under
+`default_android_service` and SELinux rejected the request. The device manifest
+now owns this instance. Keep the stock ODM fragment out of the blob list to
+avoid a duplicate declaration. Only the DisplayFeature HAL server may publish it.
+
+Run these checks from the Android root before and after packaging.
+
+```sh
+python3 -B device/xiaomi/dash/tests/test_framemaster.py
+python3 -B device/xiaomi/dash/tests/test_framemaster.py --compiled out/target/product/dash out/host/linux-x86/bin/sepolicy-analyze
+```
+
+Run the full VINTF compatibility check. On an enforcing boot, check this exact
+service using `adb shell service check vendor.xiaomi.hardware.framemaster.IFrameMaster/default`.
+Confirm registration, review startup denials and test refresh rate changes,
+screen off and wake, and display color controls.
+
 ## Audio parser trial
 
 The device tree now builds the 64-bit host and installs its init rule under

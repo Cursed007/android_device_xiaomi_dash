@@ -7,6 +7,7 @@ vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default u:object
 
 # DisplayFeature
 vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default u:object_r:vendor_hal_displayfeature_service:s0
+vendor.xiaomi.hardware.framemaster.IFrameMaster/default u:object_r:vendor_hal_framemaster_service:s0
 
 # Dolby
 android.hardware.media.c2.IComponentStore/default9    u:object_r:hal_codec2_service:s0

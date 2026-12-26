@@ -7,3 +7,6 @@ vndbinder_use(vendor_hal_displayfeature)
 
 add_service(vendor_hal_displayfeature_server, vendor_hal_displayfeature_service)
 allow vendor_hal_displayfeature_client vendor_hal_displayfeature_service:service_manager find;
+
+# Global OS4 publishes FrameMaster from the existing DisplayFeature HAL.
+hal_attribute_service(vendor_hal_displayfeature, vendor_hal_framemaster_service)
