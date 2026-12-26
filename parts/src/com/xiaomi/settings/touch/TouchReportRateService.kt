@@ -11,13 +11,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.database.ContentObserver
+import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
+import android.view.Display
 import com.xiaomi.settings.utils.FileUtils
 
 class TouchReportRateService : Service() {
@@ -41,6 +42,7 @@ class TouchReportRateService : Service() {
             override fun onReceive(context: Context, intent: Intent) {
                 if (DEBUG) Log.d(TAG, "onReceive: ${intent.action}")
                 if (intent.action == Intent.ACTION_SCREEN_ON) {
+                    screenOn = true
                     // The touch driver resets the rate on resume after this
                     // broadcast is delivered; re-asserting here (and again
                     // after RESUME_SETTLE_DELAY_MS so the reset cannot win)
@@ -55,6 +57,7 @@ class TouchReportRateService : Service() {
                         RESUME_SETTLE_DELAY_MS,
                     )
                 } else if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                    screenOn = false
                     // Screen off: full HTSR off (proc + touchfeature) so the
                     // touch IC is not held at max through sleep. Screen-on
                     // re-asserts per the toggle. Silent.
@@ -124,11 +127,8 @@ class TouchReportRateService : Service() {
         // Boot restore: if the screen is already off, stay fully off until
         // the first SCREEN_ON (spec). Otherwise restore the stored toggle.
         // Silent: Settings queries on page open, no need to blink it.
-        val interactive =
-            runCatching {
-                getSystemService(PowerManager::class.java)?.isInteractive
-            }.getOrNull() ?: true
-        if (interactive) {
+        screenOn = isPrimaryDisplayOn(this)
+        if (screenOn == true) {
             applyReportRate(this, notify = false)
         } else {
             if (DEBUG) Log.d(TAG, "onCreate with screen off, staying off")
@@ -148,6 +148,7 @@ class TouchReportRateService : Service() {
         contentResolver.unregisterContentObserver(gameSpaceObserver)
         unregisterReceiver(screenStateReceiver)
         unregisterReceiver(packageReceiver)
+        screenOn = null
         super.onDestroy()
     }
 
@@ -163,6 +164,21 @@ class TouchReportRateService : Service() {
         private const val VALUE_NORMAL = "120"
         private const val VALUE_HIGH = "240"
         private const val RESUME_SETTLE_DELAY_MS = 2000L
+
+        // Broadcasts are authoritative during transitions. The switch provider
+        // can also run on a binder thread before the service starts.
+        @Volatile private var screenOn: Boolean? = null
+        private val rateLock = Any()
+
+        // PowerManager construction also looks up thermalservice, which Parts
+        // cannot access. Keep the baseline until the panel is known to be on.
+        private fun isPrimaryDisplayOn(context: Context): Boolean =
+            try {
+                context.getSystemService(DisplayManager::class.java)
+                    ?.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON
+            } catch (_: RuntimeException) {
+                false
+            }
 
         fun isReportRateWritable(): Boolean = FileUtils.isFileWritable(PROC_PATH)
 
@@ -200,16 +216,25 @@ class TouchReportRateService : Service() {
          * Settings page does not blink.
          */
         fun applyReportRate(context: Context, notify: Boolean = true) {
-            val forced = isForced(context)
-            val gameActive = GameState.isGameActive(context)
-            if (DEBUG) Log.d(TAG, "applyReportRate: $forced notify=$notify game=$gameActive")
-            FileUtils.writeLine(PROC_PATH, if (forced) VALUE_HIGH else VALUE_NORMAL)
-            if (!gameActive) {
-                TouchFeatureCompat.setGameMode(forced)
-            }
+            // Save and publish toggle changes during sleep without undoing
+            // applyScreenOff(). SCREEN_ON restores the latest saved choice.
+            if (screenOn ?: isPrimaryDisplayOn(context)) applyAwakeRate(context)
             if (notify) {
                 HtsrSwitchProvider.notifyChanged(context)
                 TouchReportRateTileService.requestUpdate(context)
+            }
+        }
+
+        private fun applyAwakeRate(context: Context) {
+            val forced = isForced(context)
+            val gameActive = GameState.isGameActive(context)
+            // SCREEN_OFF can arrive during either query. Serialize only the
+            // proc write and queued touchfeature request with the sleep reset.
+            synchronized(rateLock) {
+                if (screenOn == false) return
+                if (DEBUG) Log.d(TAG, "applyAwakeRate: $forced game=$gameActive")
+                FileUtils.writeLine(PROC_PATH, if (forced) VALUE_HIGH else VALUE_NORMAL)
+                if (!gameActive) TouchFeatureCompat.setGameMode(forced)
             }
         }
 
@@ -219,8 +244,10 @@ class TouchReportRateService : Service() {
          * re-asserts per the toggle. Never notifies.
          */
         fun applyScreenOff() {
-            FileUtils.writeLine(PROC_PATH, VALUE_NORMAL)
-            TouchFeatureCompat.setGameMode(false)
+            synchronized(rateLock) {
+                FileUtils.writeLine(PROC_PATH, VALUE_NORMAL)
+                TouchFeatureCompat.setGameMode(false)
+            }
         }
 
         fun startService(context: Context) {
